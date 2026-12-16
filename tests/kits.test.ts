@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Battle } from '../src/engine/battle';
 import { planTurn } from '../src/engine/ai';
-import { WEAPONS } from '../src/data/roster';
 import { unitFromCharacter, type Unit } from '../src/engine/unit';
 import { newCharacter } from '../src/engine/character';
 import { Rng } from '../src/engine/rng';
@@ -12,7 +11,7 @@ import mapJson from '../src/data/maps/proving-grounds.json';
 const flat = { width: 8, depth: 8, heights: Array.from({ length: 8 }, () => Array(8).fill(0)), terrain: 'grass' };
 let rng = new Rng(3);
 function mk(team: 'player' | 'enemy', x: number, y: number, job: string, learned: string[] = [], id = 0, extra: Partial<Parameters<typeof newCharacter>[1]> = {}): Unit {
-  const c = newCharacter(rng, { name: `${job}${id}`, gender: 'male', level: 20, weapon: WEAPONS.levySword, job, faith: 70, brave: 70, ...extra });
+  const c = newCharacter(rng, { name: `${job}${id}`, gender: 'male', level: 20, equip: { rh: 'levySword' }, job, faith: 70, brave: 70, ...extra });
   c.learned.push(...learned);
   const u = unitFromCharacter(c, id, team, x, y);
   u.sign = 'Serpentarius';
@@ -30,7 +29,7 @@ describe('kits', () => {
   });
 
   it('Leap: airborne while charging, untargetable, lands and strikes', () => {
-    const l = mk('player', 0, 0, 'skylancer', ['leapReach3', 'leapHeight2'], 0, { weapon: { name: 'Pike', type: 'polearm', wp: 9, range: 2 } });
+    const l = mk('player', 0, 0, 'skylancer', ['leapReach3', 'leapHeight2'], 0, { equip: { rh: 'spear' } });
     const foe = mk('enemy', 3, 0, 'recruit', [], 1);
     const b = new Battle(flat, [l, foe], {}, 1);
     turn(b, l);
@@ -70,11 +69,12 @@ describe('kits', () => {
     expect(b.loot.recruits).toContain(foe.char);
     for (let i = 0; i < 30 && foe2.weapon.type !== 'unarmed'; i++) { turn(b, r); foe2.fx = -1; foe2.fy = 0; b.use('liftWeapon', 1, 1); b.wait(1, 0); }
     expect(foe2.weapon.type).toBe('unarmed');
-    expect(b.loot.weapons.length).toBe(1);
+    expect(foe2.char.equip.rh).toBeUndefined();
+    expect(b.loot.items).toEqual(['levySword']);
   });
 
   it('Songs repeat until the singer\'s next turn', () => {
-    const bard = mk('player', 0, 0, 'troubadour', ['lifeBallad'], 0, { weapon: { name: 'Lyre', type: 'harp', wp: 3, range: 3 } });
+    const bard = mk('player', 0, 0, 'troubadour', ['lifeBallad'], 0, { equip: { rh: 'lyre' } });
     const ally = mk('player', 5, 5, 'recruit', [], 1);
     const foe = mk('enemy', 7, 7, 'recruit', [], 2);
     const b = new Battle(flat, [bard, ally, foe], {}, 5);
@@ -137,7 +137,7 @@ describe('kits', () => {
 describe('stress', () => {
   it('random jobs with full kits fight to a finish without errors', () => {
     const jobs = JOBS.map((j) => j.id);
-    const weaponFor: Record<string, keyof typeof WEAPONS> = { ranger: 'ashBow', brawler: 'fists', evoker: 'emberRod', cleric: 'oakStaff', chronomancer: 'oakStaff', seer: 'oakStaff', conjurer: 'emberRod' };
+    const weaponFor: Record<string, string> = { ranger: 'ashBow', evoker: 'emberRod', cleric: 'oakStaff', chronomancer: 'oakStaff', seer: 'oakStaff', conjurer: 'emberRod', skylancer: 'spear', bladesworn: 'katIron', shadowblade: 'shadowKnife', troubadour: 'lyre', dervish: 'silkScarf', numerist: 'warLexicon', envoy: 'pistol' };
     for (let seed = 1; seed <= 25; seed++) {
       rng = new Rng(seed);
       const units: Unit[] = [];
@@ -146,7 +146,7 @@ describe('stress', () => {
         const team = i < 4 ? 'player' : 'enemy';
         const gender = job === 'dervish' ? 'female' : 'male';
         const learned = ABILITIES.filter((a) => a.job === job || a.job === 'apothecary').map((a) => a.id);
-        const u = mk(team, team === 'player' ? i : 9 - (i - 4), team === 'player' ? 0 : 9, job, learned, i, { gender, weapon: WEAPONS[weaponFor[job] ?? 'levySword'] });
+        const u = mk(team, team === 'player' ? i : 9 - (i - 4), team === 'player' ? 0 : 9, job, learned, i, { gender, equip: job === 'brawler' || job === 'mirror' ? {} : { rh: weaponFor[job] ?? 'levySword' } });
         u.char.secondary = 'apothecary';
         const passives = ABILITIES.filter((a) => a.job === job && a.kind !== 'action');
         for (const p of passives) (u.char as unknown as Record<string, string>)[p.kind] = p.id;

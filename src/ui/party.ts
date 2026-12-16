@@ -1,6 +1,7 @@
 import { JOBS, JOB } from '../data/jobs';
-import { ABILITIES, ABILITY, ITEM_NAMES } from '../data/abilities';
-import { canLearn, changeJob, derived, isUnlocked, jobLevelOf, learn, type Character } from '../engine/character';
+import { ABILITIES, ABILITY } from '../data/abilities';
+import { ITEM, ITEM_NAME, itemSummary } from '../data/items';
+import { canEquip, canLearn, changeJob, derived, equipItem, isUnlocked, jobLevelOf, learn, validateEquip, SLOTS, SLOT_LABEL, type Character } from '../engine/character';
 import { JOB_LEVEL_JP } from '../engine/formulas';
 import type { SaveData } from '../game/save';
 
@@ -23,14 +24,21 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
 
     root.innerHTML = `
-      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil ?? 0} coin</b>${data.stash?.length ? ` · Stash: ${data.stash.map((w) => w.name).join(', ')}` : ''} · ${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAMES[k] ?? k} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
+      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> · ${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAME(k)} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
       <div class="pbody">
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
           <div class="pstats">
             <h3>${c.name} <small>${c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
             <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
-            <div>Brave ${c.brave} · Faith ${c.faith} · Weapon: ${c.weapon.name} (WP ${c.weapon.wp})</div>
+            <div>Brave ${c.brave} · Faith ${c.faith} · ${d.weapon.name} (WP ${d.weapon.wp}${d.offhand ? ` + ${d.offhand.name}` : ''}) · Shield ${d.shieldEv}%/${d.shieldMev}% · Cape ${d.accEv}%/${d.accMev}%</div>
+            <div class="slots">${SLOTS.map((slot) => {
+              const cur = c.equip[slot];
+              const options = Object.entries(data.pack).filter(([id, n]) => n > 0 && canEquip(c, id, slot)).map(([id]) => id);
+              return `<label>${SLOT_LABEL[slot]}<select data-equip="${slot}" title="${cur ? itemSummary(ITEM[cur]) : ''}">
+                <option value="">${cur ? '— remove —' : '—'}</option>${cur ? `<option value="${cur}" selected>${ITEM_NAME(cur)}</option>` : ''}
+                ${options.filter((id) => id !== cur).map((id) => `<option value="${id}" title="${itemSummary(ITEM[id])}">${ITEM_NAME(id)} (${itemSummary(ITEM[id])})</option>`).join('')}</select></label>`;
+            }).join('')}</div>
             <div class="slots">
               <label>Secondary<select data-slot="secondary">${opt(null, '—', c.secondary)}${secondaryJobs.map((j) => opt(j, JOB[j].command, c.secondary)).join('')}</select></label>
               ${slot('Reaction', 'reaction', c.reaction)}${slot('Support', 'support', c.support)}${slot('Movement', 'movement', c.movement)}
@@ -57,11 +65,13 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
     root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
     root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));
-    root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); browseJob = c.job; onChange(); render(); }));
+    root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); validateEquip(c, data.pack); browseJob = c.job; onChange(); render(); }));
+    root.querySelectorAll<HTMLSelectElement>('[data-equip]').forEach((sel) => (sel.onchange = () => { equipItem(c, sel.dataset.equip as typeof SLOTS[number], sel.value || null, data.pack); onChange(); render(); }));
     root.querySelectorAll<HTMLElement>('[data-learn]').forEach((b) => (b.onclick = () => { learn(c, b.dataset.learn!); onChange(); render(); }));
     root.querySelectorAll<HTMLSelectElement>('[data-slot]').forEach((s) => (s.onchange = () => {
       const v = s.value || null;
       (c as unknown as Record<string, string | null>)[s.dataset.slot!] = v;
+      if (s.dataset.slot === 'support') validateEquip(c, data.pack);
       onChange(); render();
     }));
   };

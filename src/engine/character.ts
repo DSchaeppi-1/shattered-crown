@@ -1,4 +1,6 @@
-import { JOB, type StatKey } from '../data/jobs';
+import { JOB, WEAR, type StatKey } from '../data/jobs';
+import { ITEM, type ItemDef } from '../data/items';
+import type { Element, StatusId } from '../data/abilities';
 import { ABILITY } from '../data/abilities';
 import { JOB_LEVEL_JP } from './formulas';
 import type { Rng } from './rng';
@@ -6,7 +8,13 @@ import type { Gender, Sign } from './zodiac';
 import { SIGNS } from './zodiac';
 
 export type Raw = Record<StatKey, number>;
-export interface WeaponItem { name: string; type: import('./formulas').WeaponType; wp: number; range: number }
+export interface WeaponItem { name: string; type: import('./formulas').WeaponType; wp: number; range: number; wev?: number; element?: Element; onHit?: { status: StatusId; pct: number }; id?: string; twoHanded?: boolean }
+export type GearSlot = 'rh' | 'lh' | 'head' | 'body' | 'acc';
+export type Equip = Partial<Record<GearSlot, string>>;
+export const SLOTS: GearSlot[] = ['rh', 'lh', 'head', 'body', 'acc'];
+export const SLOT_LABEL: Record<GearSlot, string> = { rh: 'Right hand', lh: 'Left hand', head: 'Head', body: 'Body', acc: 'Accessory' };
+export const FISTS: WeaponItem = { name: 'Bare fists', type: 'unarmed', wp: 0, range: 1 };
+export const weaponFromItem = (i: ItemDef): WeaponItem => ({ id: i.id, name: i.name, type: i.cat as WeaponItem['type'], wp: i.wp ?? 0, range: i.range ?? 1, wev: i.wev, element: i.element, onHit: i.onHit, twoHanded: i.twoHanded });
 
 /** Persistent company member. Battle units are derived from this. */
 export interface Character {
@@ -27,19 +35,34 @@ export interface Character {
   reaction: string | null;
   support: string | null;
   movement: string | null;
-  weapon: WeaponItem;
-  shieldEv: number;
+  equip: Equip;
 }
 
 /** Displayed stat from raw value and the current job's multiplier. */
 export const stat = (raw: number, mult: number) => Math.floor((raw * mult) / 1638400);
 
+/** Stats from job, gear and movement abilities. */
 export function derived(c: Character) {
   const job = JOB[c.job];
   const s = {
     maxHp: stat(c.raw.hp, job.mult.hp), maxMp: stat(c.raw.mp, job.mult.mp), speed: stat(c.raw.speed, job.mult.speed),
     pa: stat(c.raw.pa, job.mult.pa), ma: stat(c.raw.ma, job.mult.ma), move: job.move, jump: job.jump, classEv: job.cev,
+    shieldEv: 0, shieldMev: 0, accEv: 0, accMev: 0,
+    weapon: FISTS, offhand: null as WeaponItem | null,
+    absorb: [] as Element[], nullify: [] as Element[], half: [] as Element[], weak: [] as Element[], strengthen: [] as Element[],
+    immune: [] as StatusId[], always: [] as StatusId[],
   };
+  for (const slot of SLOTS) {
+    const it = c.equip[slot] ? ITEM[c.equip[slot]!] : undefined;
+    if (!it) continue;
+    s.maxHp += it.hp ?? 0; s.maxMp += it.mp ?? 0; s.pa += it.pa ?? 0; s.ma += it.ma ?? 0; s.speed += it.speed ?? 0; s.move += it.move ?? 0; s.jump += it.jump ?? 0;
+    if (it.slot === 'shield') { s.shieldEv += it.pev ?? 0; s.shieldMev += it.mev ?? 0; }
+    if (it.slot === 'accessory') { s.accEv += it.pev ?? 0; s.accMev += it.mev ?? 0; }
+    if (it.slot === 'weapon') { if (slot === 'rh') s.weapon = weaponFromItem(it); else s.offhand = weaponFromItem(it); }
+    for (const k of ['absorb', 'nullify', 'half', 'weak', 'strengthen'] as const) s[k].push(...(it[k] ?? []));
+    s.immune.push(...(it.immune ?? [])); s.always.push(...(it.always ?? []));
+  }
+  if (s.weapon === FISTS && s.offhand) { s.weapon = s.offhand; s.offhand = null; }
   const mv: Record<string, [number, number]> = { movePlus1: [1, 0], movePlus2: [2, 0], movePlus3: [3, 0], jumpPlus1: [0, 1], jumpPlus2: [0, 2] };
   if (c.movement && mv[c.movement]) { s.move += mv[c.movement][0]; s.jump += mv[c.movement][1]; }
   return s;
@@ -92,14 +115,50 @@ export function changeJob(c: Character, job: string): boolean {
   return true;
 }
 
+const EQUIP_SUPPORT: Record<string, string[]> = { equipAxe: ['axe'], equipCrossbow: ['crossbow'], equipGun: ['gun'], equipSpear: ['polearm'], equipSword: ['sword'], equipShield: ['shield'], equipArmor: ['helmet', 'armor'] };
+
+/** Whether this character's current job (plus Equip supports) allows the item in the slot. */
+export function canEquip(c: Character, id: string, slot: GearSlot): boolean {
+  const it = ITEM[id];
+  if (!it || c.job === 'mirror') return false;
+  const extra = EQUIP_SUPPORT[c.support ?? ''] ?? [];
+  const job = JOB[c.job];
+  const weaponOk = it.slot === 'weapon' && ((job.weapons as string[]).includes(it.cat) || extra.includes(it.cat));
+  switch (slot) {
+    case 'rh': return weaponOk;
+    case 'lh': {
+      const rh = c.equip.rh ? ITEM[c.equip.rh] : undefined;
+      if (rh?.twoHanded) return false;
+      if (it.slot === 'shield') return job.shield || extra.includes('shield');
+      return weaponOk && !it.twoHanded && c.support === 'twoSwords';
+    }
+    case 'head': case 'body': return (it.slot === slot) && ((WEAR[c.job] as string[]).includes(it.cat) || extra.includes(it.cat));
+    case 'acc': return it.slot === 'accessory';
+  }
+}
+
+/** Equip from (or return to) the shared inventory. Pass id null to unequip. */
+export function equipItem(c: Character, slot: GearSlot, id: string | null, inv: Record<string, number>): boolean {
+  if (id && (!(inv[id] > 0) || !canEquip(c, id, slot))) return false;
+  const old = c.equip[slot];
+  if (old) inv[old] = (inv[old] ?? 0) + 1;
+  if (id) { inv[id]--; c.equip[slot] = id; } else delete c.equip[slot];
+  if (slot === 'rh' && id && ITEM[id].twoHanded && c.equip.lh) equipItem(c, 'lh', null, inv);
+  return true;
+}
+
+/** After a job or support change, return anything no longer allowed to the inventory. */
+export function validateEquip(c: Character, inv: Record<string, number>) {
+  for (const slot of SLOTS) { const id = c.equip[slot]; if (id && !canEquip(c, id, slot)) equipItem(c, slot, null, inv); }
+}
+
 let counter = 0;
-const FISTS: WeaponItem = { name: 'Bare fists', type: 'unarmed', wp: 0, range: 1 };
 
 /**
  * New recruit: randomized raw stats by gender (the classic ranges), Brave and
  * Faith 40-70, random sign, grown to `level` with Recruit growth.
  */
-export function newCharacter(rng: Rng, opts: { name: string; gender: 'male' | 'female'; level?: number; job?: string; sign?: Sign; brave?: number; faith?: number; weapon?: WeaponItem }): Character {
+export function newCharacter(rng: Rng, opts: { name: string; gender: 'male' | 'female'; level?: number; job?: string; sign?: Sign; brave?: number; faith?: number; equip?: Equip }): Character {
   const male = opts.gender === 'male';
   const raw: Raw = male
     ? { hp: 491520 + rng.int(0, 32767), mp: 229376 + rng.int(0, 16383), speed: 98304, pa: 81920, ma: 65536 }
@@ -109,7 +168,7 @@ export function newCharacter(rng: Rng, opts: { name: string; gender: 'male' | 'f
     sign: opts.sign ?? SIGNS[rng.int(0, 11)], level: 1, exp: 0,
     brave: opts.brave ?? rng.int(40, 70), faith: opts.faith ?? rng.int(40, 70),
     raw, job: 'recruit', jobs: { recruit: { jp: 0, total: 0 }, apothecary: { jp: 0, total: 0 } }, learned: [],
-    secondary: null, reaction: null, support: null, movement: null, weapon: opts.weapon ?? FISTS, shieldEv: 0,
+    secondary: null, reaction: null, support: null, movement: null, equip: { ...(opts.equip ?? {}) },
   };
   while (c.level < (opts.level ?? 1)) levelUp(c);
   if (opts.job) { c.jobs[opts.job] ??= { jp: 0, total: 0 }; c.job = opts.job; }

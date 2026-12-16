@@ -1,5 +1,5 @@
 import type { ClockUnit } from './clock';
-import type { StatusId } from '../data/abilities';
+import type { Element, StatusId } from '../data/abilities';
 import { derived, type Character, type WeaponItem } from './character';
 import type { Gender, Sign } from './zodiac';
 
@@ -21,7 +21,11 @@ export interface Unit extends ClockUnit {
   brave: number; faith: number;
   move: number; jump: number;
   classEv: number; shieldEv: number; accessoryEv: number;
+  shieldMev: number; accessoryMev: number;
   weapon: WeaponItem;
+  offhand: WeaponItem | null;
+  elements: { absorb: Element[]; nullify: Element[]; half: Element[]; weak: Element[]; strengthen: Element[] };
+  immune: StatusId[];
   x: number; y: number;
   fx: number; fy: number;
   /** null while alive; counts down 3..0 while KO'd, then the unit crystallizes. */
@@ -43,13 +47,31 @@ export const faithOf = (u: Unit) => (has(u, 'devout') ? 100 : has(u, 'atheist') 
 
 export function unitFromCharacter(c: Character, id: number, team: Team, x: number, y: number, fx = 0, fy = 1): Unit {
   const d = derived(c);
+  const statuses: Unit['statuses'] = {};
+  if (c.movement === 'floatMove') statuses.float = Infinity;
+  for (const s of d.always) statuses[s] = Infinity;
   return {
     id, char: c, name: c.name, team, job: c.job, level: c.level, gender: c.gender, sign: c.sign,
     maxHp: d.maxHp, hp: d.maxHp, maxMp: d.maxMp, mp: d.maxMp, pa: d.pa, ma: d.ma, speed: d.speed,
     brave: c.brave, faith: c.faith, move: d.move, jump: d.jump, classEv: d.classEv,
-    shieldEv: c.shieldEv, accessoryEv: 0, weapon: c.weapon,
-    x, y, fx, fy, ct: 0, deathCount: null, crystal: false, statuses: c.movement === 'floatMove' ? { float: Infinity } : {}, charge: null,
+    shieldEv: d.shieldEv, accessoryEv: d.accEv, shieldMev: d.shieldMev, accessoryMev: d.accMev,
+    weapon: d.weapon, offhand: d.offhand,
+    elements: { absorb: d.absorb, nullify: d.nullify, half: d.half, weak: d.weak, strengthen: d.strengthen }, immune: d.immune,
+    x, y, fx, fy, ct: 0, deathCount: null, crystal: false, statuses, charge: null,
   };
+}
+
+/** Re-derive gear stats mid-battle after something was stolen or broken, keeping buffs and damage taken. */
+export function refreshGear(u: Unit, before: ReturnType<typeof derived>) {
+  const d = derived(u.char);
+  u.maxHp += d.maxHp - before.maxHp; u.hp = Math.min(u.hp, u.maxHp);
+  u.maxMp += d.maxMp - before.maxMp; u.mp = Math.min(u.mp, u.maxMp);
+  u.pa += d.pa - before.pa; u.ma += d.ma - before.ma; u.speed += d.speed - before.speed;
+  u.move += d.move - before.move; u.jump += d.jump - before.jump;
+  u.shieldEv = d.shieldEv; u.accessoryEv = d.accEv; u.shieldMev = d.shieldMev; u.accessoryMev = d.accMev;
+  u.weapon = d.weapon; u.offhand = d.offhand; u.immune = d.immune;
+  u.elements = { absorb: d.absorb, nullify: d.nullify, half: d.half, weak: d.weak, strengthen: d.strengthen };
+  for (const s of before.always) if (!d.always.includes(s)) delete u.statuses[s];
 }
 
 export function faceToward(u: Unit, tx: number, ty: number): void {

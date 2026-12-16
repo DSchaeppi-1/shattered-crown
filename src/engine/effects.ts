@@ -95,7 +95,7 @@ export function hitChance(a: Unit, t: Unit, h: HitSpec): number {
 /** Physical hit chance from facing, with Parry, Concentration, Blind and disabled targets. */
 export function evadeHit(a: Unit, t: Unit, facing: 'front' | 'side' | 'back'): number {
   if (a.char.support === 'concentrate' || has(t, 'sleep') || has(t, 'stop') || has(t, 'charging') || has(t, 'performing') || has(t, 'disable')) return 100;
-  const parry = t.char.reaction === 'parry' ? 20 : 0;
+  const parry = t.char.reaction === 'parry' ? t.weapon.wev ?? 0 : 0;
   const abandon = t.char.reaction === 'abandon' ? 2 : 1;
   let hit = 1;
   if (facing === 'front') hit *= 1 - t.classEv / 100;
@@ -105,4 +105,19 @@ export function evadeHit(a: Unit, t: Unit, facing: 'front' | 'side' | 'back'): n
   let pct = Math.round(hit * 100);
   if (has(a, 'blind')) pct = Math.floor(pct / 2);
   return pct;
+}
+
+/**
+ * Elemental multiplier for damage of `el` from a to t: attacker's boosting
+ * gear x1.25, target weak x2, half x1/2, null 0, absorb -1 (heals).
+ */
+export function elementMod(a: Unit, t: Unit, el?: string): number {
+  if (!el || el === 'none') return 1;
+  const e = el as import('../data/abilities').Element;
+  let m = a.elements.strengthen.includes(e) ? 1.25 : 1;
+  if (t.elements.absorb.includes(e)) return -m;
+  if (t.elements.nullify.includes(e)) return 0;
+  if (t.elements.half.includes(e)) m /= 2;
+  if (t.elements.weak.includes(e)) m *= 2;
+  return m;
 }

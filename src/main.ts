@@ -12,6 +12,8 @@ import { ABILITY, type ActionAbility } from './data/abilities';
 import { JOB } from './data/jobs';
 import { load, save, reset, type SaveData } from './game/save';
 import { openParty } from './ui/party';
+import { openShop } from './ui/shop';
+import { ITEM_NAME } from './data/items';
 import * as hud from './ui/hud';
 
 type Mode = 'busy' | 'menu' | 'move' | 'target' | 'facing' | 'over' | 'prep';
@@ -37,6 +39,7 @@ function prep() {
   hud.banner('Ashfall Proving Grounds', [
     { label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log('Rout the brigands!'); advance(); } },
     { label: 'Company', onClick: () => { hud.hideBanner(); openParty(data, prep, () => save(data)); } },
+    { label: 'Outfitter', onClick: () => { hud.hideBanner(); openShop(data, prep, () => save(data)); } },
     { label: 'New game', onClick: () => { if (confirm('Start over with a new company?')) { data = reset(); prep(); } } },
   ]);
 }
@@ -60,11 +63,11 @@ function finish() {
   hud.menu(null);
   if (battle.outcome === 'victory') {
     data.battlesWon++;
-    const { gil, weapons, recruits } = battle.loot;
-    data.gil = (data.gil ?? 0) + gil;
-    data.stash = [...(data.stash ?? []), ...weapons];
+    const { gil, items, recruits } = battle.loot;
+    data.gil += gil;
+    for (const id of items) data.pack[id] = (data.pack[id] ?? 0) + 1;
     for (const c of recruits) if (!data.company.includes(c)) { c.id = `c${Date.now().toString(36)}${data.company.length}`; data.company.push(c); }
-    hud.log(`Spoils: ${gil} coin${weapons.length ? `, ${weapons.map((w) => w.name).join(', ')}` : ''}${recruits.length ? `; ${recruits.map((r) => r.name).join(', ')} joined the company` : ''}.`);
+    hud.log(`Spoils: ${gil} coin${items.length ? `, ${items.map(ITEM_NAME).join(', ')}` : ''}${recruits.length ? `; ${recruits.map((r) => r.name).join(', ')} joined the company` : ''}.`);
   }
   save(data);
   hud.banner(battle.outcome === 'victory' ? 'Victory' : 'Defeat', [

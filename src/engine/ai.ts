@@ -49,6 +49,7 @@ function effectValue(b: Battle, c: Unit, t: Unit, ab: ActionAbility, e: Effect, 
     }
     case 'setCt': return (e.value >= 100 ? (foe ? -40 : 40) : (foe ? t.ct * 0.6 : -t.ct * 0.6)) * p;
     case 'steal': return foe ? (e.what === 'gil' ? 6 : 20) * p : 0;
+    case 'rend': return foe && t.char.equip[e.slot] ? 28 * p : 0;
     case 'invite': return foe ? (t.hp + 80) * p : 0;
     case 'buff': {
       const per = { pa: 9, ma: 8, speed: 16, brave: 1, faith: 1 }[e.stat];

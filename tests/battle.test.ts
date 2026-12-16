@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { reachable, attackTiles } from '../src/engine/grid';
 import { Battle } from '../src/engine/battle';
 import { planTurn } from '../src/engine/ai';
-import { battleUnits, newCompany, enemyUnits, WEAPONS } from '../src/data/roster';
+import { battleUnits, newCompany, enemyUnits } from '../src/data/roster';
 import { unitFromCharacter, type Unit } from '../src/engine/unit';
 import { newCharacter, addJp } from '../src/engine/character';
 import { Rng } from '../src/engine/rng';
@@ -12,7 +12,7 @@ import mapJson from '../src/data/maps/proving-grounds.json';
 const flat = { width: 6, depth: 6, heights: Array.from({ length: 6 }, () => [0, 0, 0, 0, 0, 0]) };
 const rng = new Rng(7);
 function mk(team: 'player' | 'enemy', x: number, y: number, opts: Partial<Parameters<typeof newCharacter>[1]> = {}, id = 0): Unit {
-  const c = newCharacter(rng, { name: `${team}${id}`, gender: 'male', level: 10, weapon: WEAPONS.levySword, ...opts });
+  const c = newCharacter(rng, { name: `${team}${id}`, gender: 'male', level: 10, equip: { rh: 'levySword' }, ...opts });
   return unitFromCharacter(c, id, team, x, y);
 }
 
@@ -33,7 +33,7 @@ describe('movement', () => {
     expect(r.dest.has('2,0')).toBe(true);
   });
   it('bows reach further from high ground', () => {
-    const archer = mk('player', 0, 0, { weapon: WEAPONS.ashBow });
+    const archer = mk('player', 0, 0, { equip: { rh: 'ashBow' } });
     const hill = { ...flat, heights: flat.heights.map((r) => [...r]) };
     hill.heights[0][0] = 4;
     expect(attackTiles(hill, archer).some((t) => t.x === 5 && t.y === 2)).toBe(true); // distance 7 = 5 + 2 height bonus

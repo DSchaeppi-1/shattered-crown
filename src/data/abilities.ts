@@ -15,7 +15,8 @@ export type Effect =
   | { kind: 'pctDamage'; pct: number }
   | { kind: 'drain'; stat: 'hp' | 'mp'; pct: number; hit: HitSpec }
   | { kind: 'setCt'; value: number; hit?: HitSpec }
-  | { kind: 'steal'; what: 'gil' | 'weapon' | 'shield' | 'exp'; hit: HitSpec }
+  | { kind: 'steal'; what: 'gil' | 'weapon' | 'shield' | 'head' | 'body' | 'acc' | 'exp'; hit: HitSpec }
+  | { kind: 'rend'; slot: 'rh' | 'lh' | 'head' | 'body'; hit: HitSpec }
   | { kind: 'invite'; hit: HitSpec }
   | { kind: 'randomStatus'; pool: StatusId[]; hit: HitSpec }
   | { kind: 'addStatus'; status: StatusId[]; hit: HitSpec }
@@ -51,6 +52,10 @@ export interface ActionAbility {
   terrain?: string[];
   /** Charge time is derived from Speed (Leap). */
   leap?: boolean;
+  /** Hurl: throws the strongest item of this weapon category from the inventory. */
+  throwCat?: string;
+  /** Needs this item in the inventory; it may shatter on use (blade arts). */
+  needs?: string;
   aoe: number;          // radius of the diamond around the target tile (0 = single)
   vert: number;         // vertical tolerance of the area
   target: TargetKind;
@@ -106,7 +111,12 @@ export const ABILITIES: Ability[] = [
   A({ id: 'sunderPower', name: 'Crush Arm', job: 'vanguard', jp: 250, desc: 'Lower PA by 3.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'buff', stat: 'pa', amount: -3, hit: { base: 'pa', y: 50 } }] }),
   A({ id: 'sunderMind', name: 'Crush Mind', job: 'vanguard', jp: 250, desc: 'Lower MA by 3.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'buff', stat: 'ma', amount: -3, hit: { base: 'pa', y: 50 } }] }),
   A({ id: 'sunderMagic', name: 'Sap Mana', job: 'vanguard', jp: 250, desc: 'Destroy half of the target\'s MP.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'mpDamage', pct: 50, hit: { base: 'pa', y: 50 } }] }),
-  P('reaction', 'parry', 'Parry', 'vanguard', 200, 'Adds weapon evasion (+20%) against front and side attacks.'),
+  A({ id: 'rendHelm', name: 'Rend Helm', job: 'vanguard', jp: 300, desc: 'Destroy the target\'s headgear.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'rend', slot: 'head', hit: { base: 'pa', y: 45 } }] }),
+  A({ id: 'rendArmor', name: 'Rend Armor', job: 'vanguard', jp: 400, desc: 'Destroy the target\'s body armor.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'rend', slot: 'body', hit: { base: 'pa', y: 40 } }] }),
+  A({ id: 'rendShield', name: 'Rend Shield', job: 'vanguard', jp: 300, desc: 'Destroy the target\'s shield.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'rend', slot: 'lh', hit: { base: 'pa', y: 55 } }] }),
+  A({ id: 'rendWeapon', name: 'Rend Weapon', job: 'vanguard', jp: 400, desc: 'Destroy the target\'s weapon.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'rend', slot: 'rh', hit: { base: 'pa', y: 30 } }] }),
+  P('support', 'equipSword', 'Sword Training', 'vanguard', 400, 'Equip swords in any job.'),
+  P('reaction', 'parry', 'Parry', 'vanguard', 200, 'Adds your weapon\'s evasion against front and side attacks.'),
   P('support', 'equipShield', 'Shield Training', 'vanguard', 250, 'Equip shields in any job.'),
   P('support', 'equipArmor', 'Armor Training', 'vanguard', 500, 'Equip heavy armor in any job.'),
 
@@ -168,6 +178,9 @@ export const ABILITIES: Ability[] = [
   A({ id: 'stealHeart', name: 'Steal Heart', job: 'rogue', jp: 150, desc: 'Charm a foe so it fights for you for a while.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'addStatus', status: ['charm'], hit: { base: 'ma', y: 50 } }] }),
   A({ id: 'liftShield', name: 'Lift Shield', job: 'rogue', jp: 350, desc: 'Steal the target\'s shield.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'shield', hit: { base: 'speed', y: 35 } }] }),
   A({ id: 'liftWeapon', name: 'Lift Weapon', job: 'rogue', jp: 600, desc: 'Steal the target\'s weapon.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'weapon', hit: { base: 'speed', y: 30 } }] }),
+  A({ id: 'liftHelm', name: 'Lift Helm', job: 'rogue', jp: 350, desc: 'Steal the target\'s headgear.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'head', hit: { base: 'speed', y: 40 } }] }),
+  A({ id: 'liftArmor', name: 'Lift Armor', job: 'rogue', jp: 450, desc: 'Steal the target\'s body armor.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'body', hit: { base: 'speed', y: 35 } }] }),
+  A({ id: 'liftTrinket', name: 'Lift Trinket', job: 'rogue', jp: 500, desc: 'Steal the target\'s accessory.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'acc', hit: { base: 'speed', y: 40 } }] }),
   A({ id: 'stealExp', name: 'Steal Experience', job: 'rogue', jp: 250, desc: 'Take experience from the target.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'exp', hit: { base: 'speed', y: 70 } }] }),
   P('reaction', 'coinSnatch', 'Coin Snatch', 'rogue', 200, 'Brave% chance to lift coin from whoever hits you.'),
   P('reaction', 'quickHands', 'Quick Hands', 'rogue', 200, 'Brave% chance to catch thrown objects.'),
@@ -299,7 +312,8 @@ export const ABILITIES: Ability[] = [
       kind === 'confuse' ? [{ kind: 'magicDamage', q, nofaith: true }, { kind: 'addStatus', status: ['confuse'], hit: { base: 'flat', y: 50 } }] :
       kind === 'ward' ? [{ kind: 'addStatus', status: ['protect', 'shell'], hit: { base: 'flat', y: 100 } }] :
       [{ kind: 'addStatus', status: ['regen', 'haste'], hit: { base: 'flat', y: 100 } }];
-    return A({ id, name, job: 'bladesworn', jp, desc, range: id === 'longReach' ? 4 : 0, aoe: id === 'longReach' ? 1 : 2, vert: 3, target: allies ? 'ally' : 'enemy', smart: allies ? 'allies' : 'foes', effects });
+    const needs = { crimsonOath: 'katCrimson', ironVow: 'katIron', gravetide: 'katGrave', mercyEdge: 'katMercy', cloudcleaver: 'katCloud', twinWard: 'katTwin', wailingBlade: 'katWail', longReach: 'katLong', dawnbringer: 'katDawn', finalVerdict: 'katVerdict' }[id];
+    return A({ id, name, job: 'bladesworn', jp, needs, desc: `${desc} Needs the blade in the pack; it may shatter.`, range: id === 'longReach' ? 4 : 0, aoe: id === 'longReach' ? 1 : 2, vert: 3, target: allies ? 'ally' : 'enemy', smart: allies ? 'allies' : 'foes', effects });
   }),
   P('reaction', 'catchBlade', 'Catch Blade', 'bladesworn', 700, 'Brave% chance to catch melee attacks barehanded.'),
   P('support', 'twoHands', 'Two-Handed Grip', 'bladesworn', 900, 'Without a shield, weapon power doubles.'),
@@ -310,6 +324,10 @@ export const ABILITIES: Ability[] = [
     ['hurlStar', 'Hurl Star', 'shuriken', 4, 50, 'none'], ['hurlFangstar', 'Hurl Fangstar', 'fangstar', 7, 100, 'none'], ['hurlMoonstar', 'Hurl Moonstar', 'moonstar', 10, 200, 'none'],
     ['hurlFirebomb', 'Hurl Firebomb', 'firebomb', 8, 70, 'fire'], ['hurlFrostbomb', 'Hurl Frostbomb', 'frostbomb', 8, 70, 'ice'], ['hurlStormbomb', 'Hurl Stormbomb', 'stormbomb', 8, 70, 'lightning'],
   ] as const).map(([id, name, item, wp, jp, el]) => A({ id, name, job: 'shadowblade', jp, desc: `Throw a ${name.slice(5)} (WP ${wp}) up to Move tiles away.`, item, range: 'move', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'physical', formula: 'throw', wp, element: el }] })),
+  ...([['hurlDagger', 'Hurl Knife', 'dagger', 100], ['hurlSword', 'Hurl Sword', 'sword', 100], ['hurlNinja', 'Hurl Shadow Blade', 'ninjaBlade', 100], ['hurlKatana', 'Hurl Katana', 'katana', 100],
+       ['hurlAxe', 'Hurl Axe', 'axe', 120], ['hurlFlail', 'Hurl Flail', 'flail', 100], ['hurlSpear', 'Hurl Polearm', 'polearm', 100], ['hurlPole', 'Hurl Pole', 'pole', 100],
+       ['hurlKnightSword', 'Hurl Greatsword', 'knightSword', 100], ['hurlBook', 'Hurl Tome', 'book', 100]] as const)
+    .map(([id, name, cat, jp]) => A({ id, name, job: 'shadowblade', jp, desc: `Throw the strongest ${cat} in the pack (Speed x WP) up to Move tiles away.`, throwCat: cat, range: 'move', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'physical', formula: 'throw' }] })),
   P('reaction', 'abandon', 'Vanish Step', 'shadowblade', 200, 'Evasion doubled.'),
   P('support', 'twoSwords', 'Twin Fangs', 'shadowblade', 900, 'Attack strikes twice.'),
 
@@ -347,11 +365,6 @@ export const ABILITY = Object.fromEntries(ABILITIES.map((a) => [a.id, a])) as Re
 export const actionsOf = (job: string) => ABILITIES.filter((a): a is ActionAbility => a.job === job && a.kind === 'action');
 export const ticksFor = (a: ActionAbility) => (a.speed ? Math.ceil(100 / a.speed) : 0);
 
-/** Starting pack for a new company. */
-export const ITEM_NAMES: Record<string, string> = {
-  tonic: 'Tonic', strongTonic: 'Strong Tonic', grandTonic: 'Grand Tonic', manaDraught: 'Mana Draught', strongDraught: 'Strong Draught',
-  panacea: 'Panacea', antivenom: 'Antivenom', clearsight: 'Clearsight Drops', voiceLeaf: 'Voice Leaf', trueformBalm: 'Trueform Balm',
-  cureAll: 'Cure-All', emberFeather: 'Ember Feather',
-  shuriken: 'Star', fangstar: 'Fangstar', moonstar: 'Moonstar', firebomb: 'Firebomb', frostbomb: 'Frostbomb', stormbomb: 'Stormbomb',
-};
-export const STARTING_PACK: Record<string, number> = { tonic: 8, strongTonic: 2, manaDraught: 3, antivenom: 3, clearsight: 2, voiceLeaf: 2, emberFeather: 3, cureAll: 1, shuriken: 6, firebomb: 2 };
+/** Starting inventory for a new company (consumables and spare gear). */
+export const STARTING_PACK: Record<string, number> = { tonic: 8, strongTonic: 2, manaDraught: 3, antivenom: 3, clearsight: 2, voiceLeaf: 2, emberFeather: 3, cureAll: 1, shuriken: 6, firebomb: 2, longSword: 1, bucklerS: 1, oakStaff: 1, plainRod: 1 };
+export { ITEM_NAME } from './items';

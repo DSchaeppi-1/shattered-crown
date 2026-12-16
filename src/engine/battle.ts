@@ -2,10 +2,11 @@ import { Rng } from './rng';
 import { effectiveSpeed, endTurn } from './clock';
 import { attackFacing, expGain, jpGain, type Facing } from './formulas';
 import { attackTiles, height, inBounds, pathTo, reachable, terrainAt, type Grid, type Reach, type Tile } from './grid';
-import { faceToward, has, isActive, side, type Unit } from './unit';
+import { faceToward, has, isActive, refreshGear, side, type Unit } from './unit';
 import { ABILITY, ABILITIES, actionsOf, type ActionAbility, type Effect, type StatusId } from '../data/abilities';
-import { addJp, derived, jobLevelOf, levelUp, type Character, type WeaponItem } from './character';
-import { STATUS_TICKS, BAD, GOOD, effPa, evadeHit, hitChance, magicDamage, magicHeal, physicalBase, physicalDamage } from './effects';
+import { addJp, derived, jobLevelOf, levelUp, type Character, type GearSlot } from './character';
+import { ITEM } from '../data/items';
+import { STATUS_TICKS, BAD, GOOD, effPa, elementMod, evadeHit, hitChance, magicDamage, magicHeal, physicalBase, physicalDamage } from './effects';
 import { JOB } from '../data/jobs';
 
 /** The basic Attack command, expressed as an ability so it shares the resolution path. */
@@ -37,7 +38,7 @@ export type BattleEvent =
 
 export interface Preview { hit: number; amount: number; facing?: Facing; kind: 'damage' | 'heal' | 'status' | 'other' }
 export interface Command { label: string; job: string; abilities: ActionAbility[]; reckoning?: boolean }
-export interface Loot { gil: number; weapons: WeaponItem[]; recruits: Character[] }
+export interface Loot { gil: number; items: string[]; recruits: Character[] }
 
 export const GAUGES = { gaugeCt: 'CT', gaugeLevel: 'Level', gaugeExp: 'EXP', gaugeHeight: 'Height' } as const;
 export const FACTORS = { factorPrime: 'Prime', factor5: '5', factor4: '4', factor3: '3' } as const;
@@ -51,7 +52,7 @@ export class Battle {
   locked = false;
   outcome: 'victory' | 'defeat' | null = null;
   clock = 0;
-  loot: Loot = { gil: 0, weapons: [], recruits: [] };
+  loot: Loot = { gil: 0, items: [], recruits: [] };
   private listeners: ((e: BattleEvent) => void)[] = [];
   private echoing = false;
   readonly rng: Rng;
@@ -88,7 +89,7 @@ export class Battle {
   /** A charged ability goes off. Performances queue their next verse. */
   private release(c: Unit) {
     const { ability, tx, ty } = c.charge!;
-    const a = this.leapAbility(c, ability) ?? getAction(ability);
+    const a = this.concrete(this.leapAbility(c, ability) ?? getAction(ability));
     c.charge = null; delete c.statuses.charging;
     if (a.leap) { delete c.statuses.airborne; this.land(c, tx, ty); }
     this.resolve(c, a, tx, ty);
@@ -222,7 +223,27 @@ export class Battle {
     if ((a.repeat || a.job === 'troubadour') && has(u, 'silence')) return 'Silenced';
     if (has(u, 'frog') && a.id !== 'attack') return 'Frog';
     if (a.item && !(this.pack[a.item] > 0)) return 'None left';
+    if (a.throwCat && !this.bestThrowable(a.throwCat)) return 'Nothing to throw';
+    if (a.needs && !(this.pack[a.needs] > 0)) return `Needs ${ITEM[a.needs]?.name ?? a.needs}`;
     return null;
+  }
+
+  /** Strongest item of a weapon category in the shared inventory. */
+  bestThrowable(cat: string): string | null {
+    let best: string | null = null;
+    for (const [id, n] of Object.entries(this.pack)) {
+      const it = ITEM[id];
+      if (n > 0 && it?.slot === 'weapon' && it.cat === cat && (!best || (it.wp ?? 0) > (ITEM[best].wp ?? 0))) best = id;
+    }
+    return best;
+  }
+
+  /** Concrete version of an ability for this use (thrown weapon's WP filled in). */
+  private concrete(a: ActionAbility): ActionAbility {
+    if (!a.throwCat) return a;
+    const id = this.bestThrowable(a.throwCat);
+    const wp = id ? ITEM[id].wp ?? 0 : 0;
+    return { ...a, item: id ?? undefined, effects: [{ kind: 'physical', formula: 'throw', wp, element: id ? ITEM[id].element : undefined }] };
   }
 
   rangeTiles(u: Unit, a: ActionAbility, fromX = u.x, fromY = u.y): Tile[] {
@@ -268,13 +289,14 @@ export class Battle {
 
   /** Expected outcome on one target, for the UI and AI. */
   preview(a: Unit, t: Unit, ab: ActionAbility = ATTACK, fromX = a.x, fromY = a.y): Preview {
+    ab = this.concrete(ab);
     const facing = attackFacing({ x: fromX, y: fromY }, t);
     let hit = ab.evadable ? evadeHit(a, t, facing) : 100;
     let amount = 0; let kind: Preview['kind'] = 'other';
     for (const e of ab.effects) {
       switch (e.kind) {
         case 'physical': if (!amount) { amount = this.physAmount(a, t, e, null); kind = 'damage'; } break;
-        case 'magicDamage': if (!amount) { amount = has(t, 'float') && e.element === 'earth' ? 0 : magicDamage(a, t, e.q, e.nofaith); kind = 'damage'; } break;
+        case 'magicDamage': if (!amount) { amount = has(t, 'float') && e.element === 'earth' ? 0 : Math.floor(magicDamage(a, t, e.q, e.nofaith) * elementMod(a, t, e.element)); kind = 'damage'; } break;
         case 'magicHeal': amount = magicHeal(a, t, e.q, e.nofaith); kind = 'heal'; break;
         case 'item': amount = e.full ? t.maxHp : e.hp ?? 0; kind = 'heal'; break;
         case 'chakra': amount = effPa(a, true) * 5; kind = 'heal'; break;
@@ -283,23 +305,27 @@ export class Battle {
           if ('hit' in e && e.hit && kind !== 'damage') { hit = Math.floor((hit * hitChance(a, t, e.hit)) / 100); kind = kind === 'other' ? 'status' : kind; }
       }
     }
-    if (ab.id === 'attack' && a.char.support === 'twoSwords') amount *= 2;
+    if (ab.id === 'attack' && a.char.support === 'twoSwords' && a.offhand) amount *= 2;
+    if (ab.magic && kind === 'status' && side(t) !== side(a)) hit = Math.floor(hit * (1 - t.shieldMev / 100) * (1 - t.accessoryMev / 100));
     return { hit, amount, facing, kind };
   }
 
   private physAmount(a: Unit, t: Unit, e: Extract<Effect, { kind: 'physical' }>, rng: Rng | null): number {
     if (has(t, 'float') && e.element === 'earth') return 0;
-    return physicalDamage(a, t, physicalBase(a, e.formula, rng, e.bonusPa, e.wp));
+    const el = e.element ?? (e.formula === 'weapon' || e.formula === 'leap' ? a.weapon.element : undefined);
+    return Math.floor(physicalDamage(a, t, physicalBase(a, e.formula, rng, e.bonusPa, e.wp)) * elementMod(a, t, el));
   }
 
   /** Use an action ability (or Attack) on a target tile. Charged abilities start charging. */
   use(id: string, tx: number, ty: number): boolean {
     const u = this.active!;
-    const a = this.leapAbility(u, id) ?? getAction(id);
-    if (this.acted || this.blocked(u, a)) return false;
+    const base = this.leapAbility(u, id) ?? getAction(id);
+    if (this.acted || this.blocked(u, base)) return false;
+    const a = this.concrete(base);
     if (!this.rangeTiles(u, a).some((t) => t.x === tx && t.y === ty)) return false;
     u.mp -= this.mpCost(u, a);
     if (a.item) this.pack[a.item]--;
+    if (a.needs && this.rng.chance(12)) { this.pack[a.needs]--; this.emit({ type: 'status', unit: u, text: `${ITEM[a.needs].name} shatters!` }); }
     if (tx !== u.x || ty !== u.y) faceToward(u, tx, ty);
     this.acted = true;
     const ticks = this.chargeTicks(u, a);
@@ -313,7 +339,12 @@ export class Battle {
       return true;
     }
     this.resolve(u, a, tx, ty);
-    if (id === 'attack' && u.char.support === 'twoSwords' && !this.outcome && this.unitAt(tx, ty) && isActive(this.unitAt(tx, ty)!)) this.resolve(u, a, tx, ty, 'Twin Fangs');
+    const second = this.unitAt(tx, ty);
+    if (id === 'attack' && u.char.support === 'twoSwords' && u.offhand && !this.outcome && second && isActive(second)) {
+      const main = u.weapon; u.weapon = u.offhand;
+      this.resolve(u, a, tx, ty, 'Twin Fangs');
+      u.weapon = main;
+    }
     return true;
   }
 
@@ -390,6 +421,8 @@ export class Battle {
       const facing = attackFacing(a, t);
       if (!this.rng.chance(evadeHit(a, t, facing))) { o.miss = true; return o; }
     }
+    const statusMagic = ab.magic && !ab.effects.some((e) => e.kind === 'magicDamage' || e.kind === 'magicHeal');
+    if (statusMagic && side(t) !== side(a) && !this.rng.chance(100 * (1 - t.shieldMev / 100) * (1 - t.accessoryMev / 100))) { o.miss = true; o.text = 'Evaded'; return o; }
     for (const e of ab.effects) { this.applyEffect(a, t, e, o); if (o.miss && e === ab.effects[0]) break; }
     if ((o.hp ?? 0) < 0) { delete t.statuses.sleep; delete t.statuses.confuse; delete t.statuses.charm; }
     return o;
@@ -403,12 +436,14 @@ export class Battle {
         if (has(t, 'float') && e.element === 'earth') { o.text = 'Float'; break; }
         let base = physicalBase(a, e.formula, rng, e.bonusPa, e.wp);
         if (e.formula === 'weapon' && rng.chance(5)) { base += Math.floor((base * rng.int(1, Math.max(1, a.pa - 1))) / Math.max(1, a.pa)); o.text = 'Critical'; }
-        this.damage(t, physicalDamage(a, t, base), o);
+        const weaponHit = e.formula === 'weapon' || e.formula === 'leap';
+        this.elemental(a, t, physicalDamage(a, t, base), e.element ?? (weaponHit ? a.weapon.element : undefined), o);
+        if (weaponHit && a.weapon.onHit && isActive(t) && rng.chance(a.weapon.onHit.pct) && this.addStatus(t, a.weapon.onHit.status)) o.added = [...(o.added ?? []), a.weapon.onHit.status];
         break;
       }
       case 'magicDamage':
         if (has(t, 'float') && e.element === 'earth') { o.text = 'Float'; break; }
-        this.damage(t, magicDamage(a, t, e.q, e.nofaith), o); break;
+        this.elemental(a, t, magicDamage(a, t, e.q, e.nofaith), e.element, o); break;
       case 'magicHeal': o.hp = (o.hp ?? 0) + this.heal(t, magicHeal(a, t, e.q, e.nofaith)); break;
       case 'pctDamage': this.damage(t, Math.max(1, Math.floor((t.maxHp * e.pct) / 100)), o); break;
       case 'item': {
@@ -431,13 +466,13 @@ export class Battle {
       case 'addStatus': {
         if (!roll(e.hit)) { o.miss = !o.hp; break; }
         o.added = [...(o.added ?? [])];
-        for (const s of e.status) { this.addStatus(t, s); o.added.push(s); }
+        for (const s of e.status) if (this.addStatus(t, s)) o.added.push(s); else o.text = 'Immune';
         break;
       }
       case 'randomStatus': {
         if (!roll(e.hit)) break;
         const s = e.pool[rng.int(0, e.pool.length - 1)];
-        this.addStatus(t, s); o.added = [...(o.added ?? []), s];
+        if (this.addStatus(t, s)) o.added = [...(o.added ?? []), s];
         break;
       }
       case 'buff': {
@@ -478,11 +513,20 @@ export class Battle {
         if (!roll(e.hit)) { o.miss = true; break; }
         if (e.what === 'gil') { const g = t.level * a.speed * 10; this.loot.gil += g; o.text = `${g} coin`; }
         if (e.what === 'exp') { const x = Math.min(t.char.exp, 30); t.char.exp -= x; a.char.exp += x; o.text = `${x} EXP`; }
-        if (e.what === 'shield') { if (t.shieldEv > 0) { t.shieldEv = 0; o.text = 'Shield stolen'; } else { o.miss = true; o.text = 'No shield'; } }
-        if (e.what === 'weapon') {
-          if (t.weapon.type === 'unarmed') { o.miss = true; o.text = 'Empty-handed'; }
-          else { this.loot.weapons.push(t.weapon); o.text = `${t.weapon.name} stolen`; t.weapon = { name: 'Bare fists', type: 'unarmed', wp: 0, range: 1 }; }
+        if (e.what !== 'gil' && e.what !== 'exp') {
+          const slot: GearSlot = e.what === 'weapon' ? 'rh' : e.what === 'shield' ? 'lh' : e.what;
+          const id = this.removeGear(t, slot, e.what === 'shield');
+          if (!id) { o.miss = true; o.text = 'Nothing to take'; break; }
+          if (side(a) === 'player') this.loot.items.push(id);
+          o.text = `${ITEM[id].name} stolen`;
         }
+        break;
+      }
+      case 'rend': {
+        if (!roll(e.hit)) { o.miss = true; break; }
+        const id = this.removeGear(t, e.slot, e.slot === 'lh');
+        if (!id) { o.miss = true; o.text = 'Nothing to break'; break; }
+        o.text = `${ITEM[id].name} destroyed`;
         break;
       }
       case 'invite': {
@@ -506,6 +550,25 @@ export class Battle {
     }
   }
 
+  /** Take a piece of gear off a unit (persistent for the company). Maintenance protects it. */
+  private removeGear(t: Unit, slot: GearSlot, shieldOnly = false): string | null {
+    if (t.char.support === 'maintenance') return null;
+    const id = t.char.equip[slot];
+    if (!id || (shieldOnly && ITEM[id].slot !== 'shield') || (slot === 'lh' && !shieldOnly && ITEM[id].slot !== 'weapon')) return null;
+    const before = derived(t.char);
+    delete t.char.equip[slot];
+    refreshGear(t, before);
+    return id;
+  }
+
+  /** Apply damage after elemental resistances: absorb heals, null blocks. */
+  private elemental(a: Unit, t: Unit, amount: number, el: string | undefined, o: Outcome) {
+    const m = elementMod(a, t, el);
+    if (m < 0) { o.hp = (o.hp ?? 0) + this.heal(t, Math.floor(amount * -m)); o.text = 'Absorbed'; return; }
+    if (m === 0) { o.text = 'Nullified'; return; }
+    this.damage(t, Math.max(1, Math.floor(amount * m)), o);
+  }
+
   private damage(t: Unit, amount: number, o: Outcome) {
     if (t.char.reaction === 'mpSwitch' && t.mp > 0 && this.rng.chance(t.brave)) {
       const m = Math.min(t.mp, amount); t.mp -= m; o.mp = (o.mp ?? 0) - m; o.text = 'Mana Shield'; amount -= m;
@@ -524,13 +587,15 @@ export class Battle {
     t.hp = 0; t.deathCount = 3; t.charge = null; t.statuses = keep ? { reraise: Infinity } : {};
     if (t.team === 'enemy' && t.char) this.loot.gil += t.level * (this.units.some((u) => u.team === 'player' && u.char.support === 'treasureSense') ? 40 : 20);
   }
-  addStatus(t: Unit, s: StatusId) {
+  addStatus(t: Unit, s: StatusId): boolean {
+    if (t.immune.includes(s)) return false;
     if (s === 'haste') delete t.statuses.slow;
     if (s === 'slow') delete t.statuses.haste;
     if (s === 'devout') delete t.statuses.atheist;
     if (s === 'atheist') delete t.statuses.devout;
     if (s === 'petrify' || s === 'stop') { t.charge = null; delete t.statuses.charging; delete t.statuses.performing; }
     t.statuses[s] = STATUS_TICKS[s];
+    return true;
   }
 
   // ------------------------------------------------------------ reactions (Brave% unless noted)

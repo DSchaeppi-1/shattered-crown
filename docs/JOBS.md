@@ -57,11 +57,9 @@ ally's action automatically, free of MP and items.
 - **Ballad**: Ballad of Life = Life Song, Ballad of Mana = Angel Song, Swift Refrain = Cheer Song, War Chant = Battle Song, Arcane Air = Magic Song, Wordless Hymn = Nameless Song; Muse's Spark = MA Save, Wingstep = Fly.
 - **Dance**: Hex Dance = Witch Hunt, Blade Dance = Wiznaibus, Leaden Steps = Slow Dance, Wilting Reel = Polka, Dulling Waltz = Disillusion, Wordless Dance = Nameless Dance, Final Step = Last Dance; Adrenaline = PA Save.
 
-### Simplified for now (revisit with equipment and more maps)
+### Simplified for now (revisit with more maps)
 
-- Steal Helmet/Armor/Accessory and Vanguard's gear breaks wait for armor and accessories.
-- Blade arts don't consume katanas yet; Long Reach is a range-4 burst instead of a line.
-- Throw uses pack items (stars and bombs) instead of any weapon in the inventory.
+- Long Reach is a range-4 burst instead of a line.
 - Water, swamp, lava and snow terrain exist for abilities but no map uses them yet, so Water Stride and Surefoot have no effect so far.
 - Stone Warden grants Protect instead of absorbing a damage pool; Treasure Sense adds coin instead of finding hidden items.
 - Petrified units count as defeated. Charm wears off after a while or when the unit takes damage.
