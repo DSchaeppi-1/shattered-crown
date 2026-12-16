@@ -121,6 +121,7 @@ const EQUIP_SUPPORT: Record<string, string[]> = { equipAxe: ['axe'], equipCrossb
 export function canEquip(c: Character, id: string, slot: GearSlot): boolean {
   const it = ITEM[id];
   if (!it || c.job === 'mirror') return false;
+  if (it.female && c.gender !== 'female') return false;
   const extra = EQUIP_SUPPORT[c.support ?? ''] ?? [];
   const job = JOB[c.job];
   const weaponOk = it.slot === 'weapon' && ((job.weapons as string[]).includes(it.cat) || extra.includes(it.cat));

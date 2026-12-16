@@ -2,6 +2,7 @@ import type { Unit } from '../engine/unit';
 import type { Preview } from '../engine/battle';
 import { JOB } from '../data/jobs';
 import { jobLevelOf } from '../engine/character';
+import { ITEM_NAME } from '../data/items';
 
 const $ = (id: string) => document.getElementById(id)!;
 const STATUS_LABEL: Record<string, string> = { poison: 'Poison', regen: 'Regen', protect: 'Protect', shell: 'Shell', haste: 'Haste', slow: 'Slow', stop: 'Stop', blind: 'Blind', silence: 'Silence', frog: 'Frog', doom: 'Doom', sleep: 'Sleep', charging: 'Charging', immobilize: 'Immobilize', disable: 'Disable', float: 'Float', reflect: 'Reflect', berserk: 'Berserk', confuse: 'Confuse', charm: 'Charm', petrify: 'Stone', reraise: 'Reraise', devout: 'Devout', atheist: 'Atheist', airborne: 'Airborne', performing: 'Performing' };
@@ -15,10 +16,17 @@ export function unitCard(u: Unit, label: string): string {
     <div>HP ${u.hp}/${u.maxHp} &nbsp; MP ${u.mp}/${u.maxMp} &nbsp; CT ${Math.max(0, u.ct)}</div>
     <div>Br ${u.brave} · Fa ${u.faith} · ${u.sign} · Mv ${u.move} Jp ${u.jump} Sp ${u.speed}</div>
     <div>PA ${u.pa} · MA ${u.ma} · ${u.weapon.name} (WP ${u.weapon.wp})</div>
+    ${gearLine(u)}
     ${st.length ? `<div class="status">${st.join(' · ')}</div>` : ''}
     ${u.charge ? `<div class="status">${u.statuses.performing ? 'Performing' : 'Charging'} (${u.charge.ticks})</div>` : ''}
     ${u.team === 'player' ? `<div class="small">EXP ${u.char.exp} · JP ${jp}</div>` : ''}
   </div>`;
+}
+
+function gearLine(u: Unit): string {
+  const e = u.char.equip;
+  const names = (['lh', 'head', 'body', 'acc'] as const).map((k) => e[k] && ITEM_NAME(e[k]!)).filter(Boolean);
+  return names.length ? `<div class="small">${names.join(' · ')}</div>` : '';
 }
 
 export function showActive(u: Unit | null) { $('active').innerHTML = u ? unitCard(u, 'Turn:') : ''; }
