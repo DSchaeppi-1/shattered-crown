@@ -5,7 +5,7 @@ export type WeaponType =
   | 'axe' | 'rod' | 'staff' | 'flail' | 'gun' | 'crossbow' | 'bow' | 'polearm'
   | 'pole' | 'harp' | 'book' | 'cloth' | 'bag';
 
-export interface Attacker { pa: number; ma: number; sp: number; brave: number; faith: number }
+export interface Attacker { pa: number; ma: number; speed: number; brave: number; faith: number }
 export interface Weapon { type: WeaponType; wp: number }
 
 /**
@@ -18,7 +18,7 @@ export function weaponDamage(a: Attacker, w: Weapon, rng: Rng): number {
     case 'unarmed': return Math.floor(a.pa * br * a.pa);
     case 'knuckle': return Math.floor(a.pa * br * w.wp);
     case 'dagger': case 'ninjaBlade': case 'bow':
-      return Math.floor((a.pa + a.sp) / 2) * w.wp;
+      return Math.floor((a.pa + a.speed) / 2) * w.wp;
     case 'sword': case 'rod': case 'crossbow': case 'polearm':
       return a.pa * w.wp;
     case 'knightSword': case 'katana': return Math.floor(a.pa * br) * w.wp;

@@ -21,7 +21,7 @@ describe('CT clock', () => {
 });
 
 describe('formulas', () => {
-  const a = { pa: 10, ma: 8, sp: 8, brave: 70, faith: 60 };
+  const a = { pa: 10, ma: 8, speed: 8, brave: 70, faith: 60 };
   const rng = new Rng(1);
   it('weapon types', () => {
     expect(weaponDamage(a, { type: 'sword', wp: 8 }, rng)).toBe(80);
