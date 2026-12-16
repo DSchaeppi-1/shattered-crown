@@ -1,23 +1,54 @@
-import type { Unit } from '../engine/unit';
+import { Rng } from '../engine/rng';
+import { addJp, newCharacter, type Character, type WeaponItem } from '../engine/character';
+import { unitFromCharacter, type Unit } from '../engine/unit';
 
-type Base = Omit<Unit, 'id' | 'ct' | 'hp' | 'mp' | 'deathCount' | 'crystal' | 'exp' | 'jp' | 'fx' | 'fy'>;
-let nextId = 0;
-function mk(b: Base, face: { fx: number; fy: number }): Unit {
-  return { ...b, id: nextId++, ct: 0, hp: b.maxHp, mp: b.maxMp, deathCount: null, crystal: false, exp: 0, jp: 0, ...face };
+export const WEAPONS: Record<string, WeaponItem> = {
+  levySword: { name: 'Levy Sword', type: 'sword', wp: 6, range: 1 },
+  oathblade: { name: 'Oathblade', type: 'knightSword', wp: 8, range: 1 },
+  ashBow: { name: 'Ashwood Bow', type: 'bow', wp: 4, range: 5 },
+  fists: { name: 'Bare fists', type: 'unarmed', wp: 0, range: 1 },
+  dirk: { name: 'Dirk', type: 'dagger', wp: 4, range: 1 },
+  hatchet: { name: 'Hatchet', type: 'axe', wp: 9, range: 1 },
+  emberRod: { name: 'Ember Rod', type: 'rod', wp: 3, range: 1 },
+  oakStaff: { name: 'Oak Staff', type: 'staff', wp: 3, range: 1 },
+};
+
+/** The starting company: four original characters with a little JP banked. */
+export function newCompany(seed = Date.now()): Character[] {
+  const rng = new Rng(seed);
+  const rowan = newCharacter(rng, { name: 'Rowan', gender: 'male', level: 4, sign: 'Leo', brave: 72, faith: 58, weapon: WEAPONS.levySword });
+  const ilse = newCharacter(rng, { name: 'Ilse', gender: 'female', level: 4, sign: 'Sagittarius', brave: 65, faith: 55, weapon: WEAPONS.ashBow });
+  const teodor = newCharacter(rng, { name: 'Teodor', gender: 'male', level: 4, sign: 'Taurus', brave: 78, faith: 45, weapon: WEAPONS.hatchet });
+  const mara = newCharacter(rng, { name: 'Mara', gender: 'female', level: 4, sign: 'Pisces', brave: 60, faith: 68, weapon: WEAPONS.dirk, job: 'apothecary' });
+  for (const c of [rowan, ilse, teodor, mara]) { addJp(c, 'recruit', 150); addJp(c, 'apothecary', 60); }
+  rowan.learned.push('shoulderRush'); teodor.learned.push('stoneToss');
+  mara.learned.push('useTonic', 'useEmberFeather');
+  return [rowan, ilse, teodor, mara];
 }
 
-/** Prologue skirmish: the Ashfall levy against a brigand band. Original cast. */
-export function prologueUnits(): Unit[] {
-  nextId = 0;
-  const east = { fx: 0, fy: 1 }, west = { fx: 0, fy: -1 };
-  return [
-    mk({ name: 'Rowan', team: 'player', job: 'Vanguard', level: 3, gender: 'male', sign: 'Leo', maxHp: 118, maxMp: 18, pa: 9, ma: 6, speed: 7, brave: 72, faith: 58, move: 3, jump: 3, classEv: 10, shieldEv: 15, accessoryEv: 0, weapon: { type: 'knightSword', wp: 8, range: 1, name: 'Oathblade' }, x: 1, y: 1 }, east),
-    mk({ name: 'Ilse', team: 'player', job: 'Ranger', level: 3, gender: 'female', sign: 'Sagittarius', maxHp: 92, maxMp: 20, pa: 7, ma: 6, speed: 7, brave: 65, faith: 55, move: 3, jump: 3, classEv: 10, shieldEv: 0, accessoryEv: 0, weapon: { type: 'bow', wp: 4, range: 5, name: 'Ashwood Bow' }, x: 2, y: 0 }, east),
-    mk({ name: 'Teodor', team: 'player', job: 'Brawler', level: 3, gender: 'male', sign: 'Taurus', maxHp: 125, maxMp: 12, pa: 9, ma: 5, speed: 7, brave: 78, faith: 45, move: 3, jump: 4, classEv: 20, shieldEv: 0, accessoryEv: 0, weapon: { type: 'unarmed', wp: 0, range: 1, name: 'Bare fists' }, x: 0, y: 2 }, east),
-    mk({ name: 'Mara', team: 'player', job: 'Recruit', level: 3, gender: 'female', sign: 'Pisces', maxHp: 98, maxMp: 15, pa: 7, ma: 6, speed: 7, brave: 66, faith: 62, move: 4, jump: 3, classEv: 5, shieldEv: 10, accessoryEv: 0, weapon: { type: 'sword', wp: 6, range: 1, name: 'Levy Sword' }, x: 2, y: 2 }, east),
-    mk({ name: 'Brigand', team: 'enemy', job: 'Recruit', level: 3, gender: 'male', sign: 'Scorpio', maxHp: 95, maxMp: 10, pa: 7, ma: 5, speed: 6, brave: 60, faith: 50, move: 4, jump: 3, classEv: 5, shieldEv: 0, accessoryEv: 0, weapon: { type: 'axe', wp: 9, range: 1, name: 'Hatchet' }, x: 8, y: 9 }, west),
-    mk({ name: 'Brigand', team: 'enemy', job: 'Recruit', level: 2, gender: 'female', sign: 'Gemini', maxHp: 90, maxMp: 10, pa: 7, ma: 5, speed: 6, brave: 58, faith: 50, move: 4, jump: 3, classEv: 5, shieldEv: 10, accessoryEv: 0, weapon: { type: 'sword', wp: 6, range: 1, name: 'Rusty Sword' }, x: 9, y: 8 }, west),
-    mk({ name: 'Cutpurse', team: 'enemy', job: 'Rogue', level: 3, gender: 'male', sign: 'Capricorn', maxHp: 84, maxMp: 10, pa: 7, ma: 5, speed: 8, brave: 55, faith: 50, move: 4, jump: 4, classEv: 25, shieldEv: 0, accessoryEv: 0, weapon: { type: 'dagger', wp: 4, range: 1, name: 'Dirk' }, x: 7, y: 8 }, west),
-    mk({ name: 'Poacher', team: 'enemy', job: 'Ranger', level: 2, gender: 'female', sign: 'Aquarius', maxHp: 80, maxMp: 12, pa: 6, ma: 5, speed: 6, brave: 60, faith: 50, move: 3, jump: 3, classEv: 10, shieldEv: 0, accessoryEv: 0, weapon: { type: 'bow', wp: 4, range: 5, name: 'Short Bow' }, x: 9, y: 9 }, west),
-  ];
+interface EnemySpec { name: string; gender: 'male' | 'female'; job: string; level: number; weapon: WeaponItem; learned?: string[]; x: number; y: number; brave?: number; faith?: number }
+
+/** Build an enemy squad as characters so they use the same stat model as the party. */
+export function enemyUnits(specs: EnemySpec[], firstId: number, seed: number): Unit[] {
+  const rng = new Rng(seed);
+  return specs.map((s, i) => {
+    const c = newCharacter(rng, { name: s.name, gender: s.gender, level: s.level, weapon: s.weapon, job: s.job, brave: s.brave, faith: s.faith });
+    c.learned.push(...(s.learned ?? []));
+    const u = unitFromCharacter(c, firstId + i, 'enemy', s.x, s.y, -1, 0);
+    return u;
+  });
+}
+
+/** The prologue skirmish at the Ashfall proving grounds. */
+export const PROLOGUE_ENEMIES: EnemySpec[] = [
+  { name: 'Brigand', gender: 'male', job: 'recruit', level: 2, weapon: WEAPONS.hatchet, learned: ['shoulderRush'], x: 8, y: 9, brave: 55 },
+  { name: 'Brigand', gender: 'female', job: 'recruit', level: 1, weapon: WEAPONS.levySword, learned: ['stoneToss'], x: 9, y: 8, brave: 50 },
+  { name: 'Hedge Evoker', gender: 'male', job: 'evoker', level: 1, weapon: WEAPONS.emberRod, learned: ['fire1'], x: 9, y: 9, faith: 45 },
+  { name: 'Cutpurse', gender: 'female', job: 'recruit', level: 1, weapon: WEAPONS.dirk, learned: ['stoneToss'], x: 7, y: 8, brave: 50 },
+];
+const PLAYER_START = [[1, 1], [2, 0], [0, 2], [2, 2], [1, 3], [3, 1]];
+
+export function battleUnits(company: Character[], seed: number): Unit[] {
+  const party = company.slice(0, 5).map((c, i) => unitFromCharacter(c, i, 'player', PLAYER_START[i][0], PLAYER_START[i][1], 0, 1));
+  return [...party, ...enemyUnits(PROLOGUE_ENEMIES, party.length, seed)];
 }

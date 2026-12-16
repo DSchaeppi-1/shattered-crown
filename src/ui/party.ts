@@ -1,0 +1,71 @@
+import { JOBS, JOB } from '../data/jobs';
+import { ABILITIES, ABILITY, ITEM_NAMES } from '../data/abilities';
+import { canLearn, changeJob, derived, isUnlocked, jobLevelOf, learn, type Character } from '../engine/character';
+import { JOB_LEVEL_JP } from '../engine/formulas';
+import type { SaveData } from '../game/save';
+
+/** Full-screen company screen: change jobs, learn abilities with JP, set ability slots. */
+export function openParty(data: SaveData, onClose: () => void, onChange: () => void) {
+  const root = document.getElementById('party')!;
+  root.style.display = 'block';
+  let sel = 0;
+  let browseJob = data.company[0].job;
+
+  const render = () => {
+    const c = data.company[sel];
+    const d = derived(c);
+    const reqText = (job: string) => Object.entries(JOB[job].requires).map(([j, lv]) => `${JOB[j].name} ${lv}`).join(', ') || 'None';
+    const nextJp = (job: string) => { const t = c.jobs[job]?.total ?? 0; const n = JOB_LEVEL_JP.find((x) => x > t); return n ? `${n - t} to next` : 'Mastered'; };
+    const learnedOf = (kind: string) => c.learned.filter((id) => ABILITY[id]?.kind === kind);
+    const secondaryJobs = [...new Set(c.learned.filter((id) => ABILITY[id]?.kind === 'action').map((id) => ABILITY[id].job))].filter((j) => j !== c.job);
+    const opt = (v: string | null, label: string, cur: string | null) => `<option value="${v ?? ''}" ${v === cur ? 'selected' : ''}>${label}</option>`;
+    const slot = (name: string, kind: string, cur: string | null) =>
+      `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
+
+    root.innerHTML = `
+      <div class="ptop"><h2>Company</h2><div class="pack">${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAMES[k] ?? k} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
+      <div class="pbody">
+        <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
+        <div class="pdetail">
+          <div class="pstats">
+            <h3>${c.name} <small>${c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
+            <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
+            <div>Brave ${c.brave} · Faith ${c.faith} · Weapon: ${c.weapon.name} (WP ${c.weapon.wp})</div>
+            <div class="slots">
+              <label>Secondary<select data-slot="secondary">${opt(null, '—', c.secondary)}${secondaryJobs.map((j) => opt(j, JOB[j].command, c.secondary)).join('')}</select></label>
+              ${slot('Reaction', 'reaction', c.reaction)}${slot('Support', 'support', c.support)}${slot('Movement', 'movement', c.movement)}
+            </div>
+          </div>
+          <h4>Jobs <small>click a job to view its abilities; "Become" to change</small></h4>
+          <div class="jobs">${JOBS.map((j) => {
+            const unlocked = isUnlocked(c, j.id);
+            const lv = jobLevelOf(c, j.id);
+            return `<div class="job ${unlocked ? '' : 'locked'} ${j.id === c.job ? 'cur' : ''} ${j.id === browseJob ? 'browse' : ''}" data-browse="${j.id}" title="${j.blurb}\nRequires: ${reqText(j.id)}">
+              <b>${j.name}</b><small>${unlocked ? `Lv ${lv} · JP ${c.jobs[j.id]?.jp ?? 0}` : `Needs ${reqText(j.id)}`}</small>
+              ${unlocked && j.id !== c.job ? `<button data-job="${j.id}">Become</button>` : j.id === c.job ? '<em>current</em>' : ''}
+            </div>`;
+          }).join('')}</div>
+          <h4>${JOB[browseJob].name} abilities <small>${JOB[browseJob].command} · JP ${c.jobs[browseJob]?.jp ?? 0} · ${nextJp(browseJob)}</small></h4>
+          <div class="abils">${ABILITIES.filter((a) => a.job === browseJob).map((a) => {
+            const known = c.learned.includes(a.id);
+            const extra = a.kind === 'action' ? [a.mp ? `MP ${a.mp}` : '', a.speed ? `CT ${Math.ceil(100 / a.speed)}` : '', a.item ? 'item' : ''].filter(Boolean).join(' · ') : a.kind;
+            return `<div class="ab ${known ? 'known' : ''}" title="${a.desc}"><b>${a.name}</b> <small>${extra}</small><span>${known ? 'Learned' : `<button data-learn="${a.id}" ${canLearn(c, a.id) ? '' : 'disabled'}>${a.jp} JP</button>`}</span><div class="desc">${a.desc}</div></div>`;
+          }).join('') || '<i>This job\'s abilities arrive in a later update.</i>'}</div>
+        </div>
+      </div>`;
+
+    root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
+    root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
+    root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));
+    root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); browseJob = c.job; onChange(); render(); }));
+    root.querySelectorAll<HTMLElement>('[data-learn]').forEach((b) => (b.onclick = () => { learn(c, b.dataset.learn!); onChange(); render(); }));
+    root.querySelectorAll<HTMLSelectElement>('[data-slot]').forEach((s) => (s.onchange = () => {
+      const v = s.value || null;
+      (c as unknown as Record<string, string | null>)[s.dataset.slot!] = v;
+      onChange(); render();
+    }));
+  };
+  render();
+}
+
+export type { Character };
