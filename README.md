@@ -26,6 +26,17 @@ procedural Three.js (`src/render/fx.ts`), chosen from each ability's data (`src/
 - `docs/EQUIPMENT.md`: items, shop and enemy gear.
 - `docs/DESIGN.md`: mechanics reference and roadmap.
 
+## Image generation (optional)
+
+`.mcp.json` registers the `mcp-image` MCP server (pinned to 0.20.1) so Claude Code can generate art into
+`assets/generated/`. It needs a Gemini API key, which is never committed. Provide it in one of two ways:
+
+- **Network secret** in the cloud environment's settings: host `generativelanguage.googleapis.com`, header
+  `x-goog-api-key`. The config's placeholder key is then replaced by the proxy.
+- **Environment variable** `GEMINI_API_KEY` (cloud environment settings, or your shell when running locally).
+
+Claude Code asks once to approve a project MCP server; it loads when a session starts.
+
 ## Development
 
 `npm test` runs the suite. `BALANCE=1 npx vitest run tests/balance.test.ts` prints AI-vs-AI win rates for every story battle.
