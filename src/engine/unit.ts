@@ -34,6 +34,10 @@ export interface Unit extends ClockUnit {
   /** Status -> clock ticks remaining (Infinity = until cured; doom counts turns). */
   statuses: Partial<Record<StatusId, number>>;
   charge: Charge | null;
+  /** Story ally the AI controls (a protect-target or a visiting fighter). */
+  guest?: boolean;
+  /** Defeating this unit wins a "defeat the leader" battle. */
+  leader?: boolean;
 }
 
 export const has = (u: Unit, s: StatusId) => (u.statuses[s] ?? 0) > 0;

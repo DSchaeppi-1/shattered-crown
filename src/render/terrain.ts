@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export interface MapData { name: string; width: number; depth: number; heights: number[][]; terrain?: string; terrainRows?: string[] }
 
-const TOP: Record<string, [number, number, number]> = { g: [0.25, 0.55, 0.25], d: [0.5, 0.38, 0.22], s: [0.5, 0.5, 0.52], a: [0.78, 0.7, 0.45], w: [0.2, 0.4, 0.7], n: [0.9, 0.92, 0.95] };
+const TOP: Record<string, [number, number, number]> = { g: [0.25, 0.55, 0.25], d: [0.5, 0.38, 0.22], s: [0.5, 0.5, 0.52], a: [0.78, 0.7, 0.45], w: [0.2, 0.4, 0.7], n: [0.9, 0.92, 0.95], m: [0.32, 0.4, 0.25], l: [0.85, 0.3, 0.1], t: [0.55, 0.4, 0.25] };
 
 const STEP = 0.5; // one height unit = half a tile, like the jump scale
 

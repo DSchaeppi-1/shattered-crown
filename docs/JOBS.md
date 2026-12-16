@@ -34,6 +34,10 @@ appear in the game.
 All 20 jobs have their kits. Mirror learns nothing: it copies every
 ally's action automatically, free of MP and items.
 
+### Story-only job
+
+- **Oathknight** (Sera Voss) mirrors the reference game's holy-knight role: knight-sword user whose five arts deal weapon damage at range 2–4 with a 40% binding status (Stillward Edge = Stop, Verdict Blade = Doom, Sundered Vow = 20% instant KO, Storm Oath = lightning + Silence, Dawnbreak = holy + Confuse). Innate, never unlocked by others.
+
 ## Ability name mapping (implemented kits)
 
 - **Fundaments**: Focus = Accumulate, Shoulder Rush = Dash, Stone Toss = Throw Stone, First Aid = Heal, Rally = Tailwind/Yell, Hearten = Cheer Up/Steel; Counter Rush = Counter Tackle, JP Boost = Gained JP Up, Axe Training = Equip Axe, Stride +1 = Move +1.
@@ -60,7 +64,8 @@ ally's action automatically, free of MP and items.
 ### Simplified for now (revisit with more maps)
 
 - Long Reach is a range-4 burst instead of a line.
-- Water, swamp, lava and snow terrain exist for abilities but no map uses them yet, so Water Stride and Surefoot have no effect so far.
+- Water and swamp are one depth: wading in ends the move (Surefoot, Water Stride, Float and flight ignore it). Deeper water and lava are not used yet.
+- Crystallized units are restored after battle; there is no permanent loss yet.
 - Stone Warden grants Protect instead of absorbing a damage pool; Treasure Sense adds coin instead of finding hidden items.
 - Petrified units count as defeated. Charm wears off after a while or when the unit takes damage.
 

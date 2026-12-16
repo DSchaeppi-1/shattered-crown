@@ -44,7 +44,11 @@ export const GAUGES = { gaugeCt: 'CT', gaugeLevel: 'Level', gaugeExp: 'EXP', gau
 export const FACTORS = { factorPrime: 'Prime', factor5: '5', factor4: '4', factor3: '3' } as const;
 const isPrime = (n: number) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
 
+/** Win/lose condition, as story battles set them. Routing every foe always wins. */
+export type Objective = { kind: 'rout' } | { kind: 'leader'; unitId: number } | { kind: 'protect'; unitId: number };
+
 export class Battle {
+  objective: Objective = { kind: 'rout' };
   active: Unit | null = null;
   moved = false;
   acted = false;
@@ -678,9 +682,13 @@ export class Battle {
 
   private checkOutcome(): boolean {
     if (this.outcome) return true;
-    const alive = (team: string) => this.units.some((u) => u.team === team && isActive(u));
-    if (!alive('enemy')) this.outcome = 'victory';
+    const alive = (team: string) => this.units.some((u) => u.team === team && !u.guest && isActive(u));
+    const down = (id: number) => { const u = this.units.find((x) => x.id === id); return !u || !isActive(u); };
+    const o = this.objective;
+    // A fallen guest loses the battle at once; the company falling always loses.
+    if (o.kind === 'protect' && down(o.unitId)) this.outcome = 'defeat';
     else if (!alive('player')) this.outcome = 'defeat';
+    else if (!alive('enemy') || (o.kind === 'leader' && down(o.unitId))) this.outcome = 'victory';
     if (this.outcome) this.emit({ type: 'end', outcome: this.outcome });
     return !!this.outcome;
   }

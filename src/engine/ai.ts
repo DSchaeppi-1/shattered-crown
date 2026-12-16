@@ -69,7 +69,9 @@ function scoreAction(b: Battle, c: Unit, ab: ActionAbility, tx: number, ty: numb
   let total = 0;
   for (const t of targets) {
     const pv = b.preview(c, t, ab, fromX, fromY);
-    for (const e of ab.effects) total += effectValue(b, c, t, ab, e, pv.hit);
+    // Striking the enemy leader in a defeat-the-leader battle is worth more.
+    const focus = b.objective.kind === 'leader' && b.objective.unitId === t.id && side(t) !== side(c) ? 1.5 : 1;
+    for (const e of ab.effects) { const v = effectValue(b, c, t, ab, e, pv.hit); total += v > 0 ? v * focus : v; }
   }
   if (total <= 0) return total;
   const ticks = b.chargeTicks(c, ab);
@@ -100,17 +102,27 @@ export function planTurn(b: Battle): AiPlan {
     const near = foes.find((f) => b.rangeTiles(u, ATTACK, t.x, t.y).some((r) => r.x === f.x && r.y === f.y));
     return { move: t.x !== u.x || t.y !== u.y ? t : undefined, ability: near && !b.blocked(u, ATTACK) ? 'attack' : undefined, tx: near?.x, ty: near?.y, face: { fx: u.fx, fy: u.fy } };
   }
+  // A guest the company must protect fights cautiously: it weighs how many foes could reach each tile.
+  const cautious = b.objective.kind === 'protect' && b.objective.unitId === u.id;
+  const danger = (t: Tile) => foes.filter((f) => Math.abs(f.x - t.x) + Math.abs(f.y - t.y) <= f.move + Math.max(1, f.weapon.range)).length;
   let best: { score: number; tile: Tile; ab?: ActionAbility; tx?: number; ty?: number } = { score: 0, tile: { x: u.x, y: u.y } };
+  if (cautious) {
+    // Baseline: the safest tile, preferring to stay near allies.
+    const allies = b.units.filter((o) => o !== u && isActive(o) && side(o) === side(u));
+    const near = (t: Tile) => Math.min(99, ...allies.map((a) => Math.abs(a.x - t.x) + Math.abs(a.y - t.y)));
+    best.tile = [...tiles].sort((a, c) => danger(a) * 10 + near(a) - (danger(c) * 10 + near(c)))[0];
+    best.score = -danger(best.tile) * 40;
+  }
   for (const t of tiles) {
     for (const ab of abilities) {
       if (has(u, 'disable')) break;
       for (const target of b.rangeTiles(u, ab, t.x, t.y)) {
-        const s = scoreAction(b, u, ab, target.x, target.y, t.x, t.y) - t.cost * 0.1;
+        const s = scoreAction(b, u, ab, target.x, target.y, t.x, t.y) - t.cost * 0.1 - (cautious ? danger(t) * 40 : 0);
         if (s > best.score) best = { score: s, tile: t, ab, tx: target.x, ty: target.y };
       }
     }
   }
-  if (!best.ab) {
+  if (!best.ab && !cautious) {
     const weakest = [...foes].sort((a, c) => a.hp - c.hp)[0];
     let bestD = Infinity;
     for (const t of tiles) {

@@ -35,6 +35,12 @@ export function reachable(g: Grid, u: Unit, units: Unit[]): Reach {
   }
   const ignoreHeight = mv === 'ignoreHeight' || mv === 'fly' || mv === 'flyDancer';
   const passFoes = mv === 'fly' || mv === 'flyDancer';
+  // Wading into water or swamp ends the move (Surefoot, Water Stride, Float and flight ignore this).
+  const wades = (x: number, y: number) => {
+    const t = terrainAt(g, x, y);
+    if (t !== 'water' && t !== 'swamp') return false;
+    return !(ignoreHeight || mv === 'anyGround' || has(u, 'float') || (t === 'water' && mv === 'waterStride'));
+  };
   const queue: Tile[] = [{ x: u.x, y: u.y }];
   while (queue.length) {
     const t = queue.shift()!;
@@ -46,7 +52,7 @@ export function reachable(g: Grid, u: Unit, units: Unit[]): Reach {
       if (!ignoreHeight && Math.abs(height(g, nx, ny) - height(g, t.x, t.y)) > u.jump) continue;
       const o = occ.get(k);
       if (o && side(o) !== side(u) && isActive(o) && !passFoes) continue;
-      out.set(k, { x: nx, y: ny, cost: cur.cost + 1, from: key(t.x, t.y) });
+      out.set(k, { x: nx, y: ny, cost: wades(nx, ny) ? u.move : cur.cost + 1, from: key(t.x, t.y) });
       queue.push({ x: nx, y: ny });
     }
   }

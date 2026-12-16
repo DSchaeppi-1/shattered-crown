@@ -359,6 +359,13 @@ export const ABILITIES: Ability[] = [
   A({ id: 'lastDance', name: 'Final Step', job: 'dervish', jp: 900, desc: 'Foes\' CT drops to 0.', speed: 6, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, effects: [{ kind: 'setCt', value: 0, hit: { base: 'flat', y: 34 } }] }),
   P('reaction', 'paSave', 'Adrenaline', 'dervish', 450, 'Brave% chance to gain PA +1 when hit.'),
   P('movement', 'flyDancer', 'Wingstep', 'dervish', 1200, 'Fly over units and any height.'),
+
+  // Oathknight (story-only): weapon damage at range, each art with a binding effect.
+  A({ id: 'stillwardEdge', name: 'Stillward Edge', job: 'oathknight', jp: 0, desc: 'Weapon damage in a small area; may Stop.', range: 2, aoe: 1, vert: 2, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon' }, { kind: 'addStatus', status: ['stop'], hit: { base: 'flat', y: 40 } }] }),
+  A({ id: 'verdictBlade', name: 'Verdict Blade', job: 'oathknight', jp: 0, desc: 'Weapon damage; may lay a Doom count.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon' }, { kind: 'addStatus', status: ['doom'], hit: { base: 'flat', y: 40 } }] }),
+  A({ id: 'sunderVow', name: 'Sundered Vow', job: 'oathknight', jp: 0, desc: 'Weapon damage; may fell the target outright.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon' }, { kind: 'kill', hit: { base: 'flat', y: 20 } }] }),
+  A({ id: 'stormOath', name: 'Storm Oath', job: 'oathknight', jp: 0, desc: 'Lightning weapon damage in a small area; may Silence.', range: 2, aoe: 1, vert: 2, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon', element: 'lightning' }, { kind: 'addStatus', status: ['silence'], hit: { base: 'flat', y: 40 } }] }),
+  A({ id: 'dawnbreak', name: 'Dawnbreak', job: 'oathknight', jp: 0, desc: 'Holy weapon damage in a wide reach; may Confuse.', range: 4, aoe: 1, vert: 3, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon', element: 'holy' }, { kind: 'addStatus', status: ['confuse'], hit: { base: 'flat', y: 40 } }] }),
 ];
 
 export const ABILITY = Object.fromEntries(ABILITIES.map((a) => [a.id, a])) as Record<string, Ability>;

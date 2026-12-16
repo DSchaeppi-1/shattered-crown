@@ -29,7 +29,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
           <div class="pstats">
-            <h3>${c.name} <small>${c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
+            <h3>${c.name}${c.story ? '' : ` <button id="dismiss" title="Send this recruit home; their gear returns to the pack">Dismiss</button>`} <small>${c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
             <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
             <div>Brave ${c.brave} · Faith ${c.faith} · ${d.weapon.name} (WP ${d.weapon.wp}${d.offhand ? ` + ${d.offhand.name}` : ''}) · Shield ${d.shieldEv}%/${d.shieldMev}% · Cape ${d.accEv}%/${d.accMev}%</div>
             <div class="slots">${SLOTS.map((slot) => {
@@ -45,7 +45,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
             </div>
           </div>
           <h4>Jobs <small>click a job to view its abilities; "Become" to change</small></h4>
-          <div class="jobs">${JOBS.map((j) => {
+          <div class="jobs">${JOBS.filter((j) => !j.unique || c.jobs[j.id]).map((j) => {
             const unlocked = isUnlocked(c, j.id);
             const lv = jobLevelOf(c, j.id);
             return `<div class="job ${unlocked ? '' : 'locked'} ${j.id === c.job ? 'cur' : ''} ${j.id === browseJob ? 'browse' : ''}" data-browse="${j.id}" title="${j.blurb}\nRequires: ${reqText(j.id)}">
@@ -54,7 +54,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
             </div>`;
           }).join('')}</div>
           <h4>${JOB[browseJob].name} abilities <small>${JOB[browseJob].command} · JP ${c.jobs[browseJob]?.jp ?? 0} · ${nextJp(browseJob)}</small></h4>
-          <div class="abils">${ABILITIES.filter((a) => a.job === browseJob && a.jp > 0).map((a) => {
+          <div class="abils">${ABILITIES.filter((a) => a.job === browseJob && (a.jp > 0 || JOB[browseJob].unique)).map((a) => {
             const known = c.learned.includes(a.id);
             const extra = a.kind === 'action' ? [a.mp ? `MP ${a.mp}` : '', a.speed ? `CT ${Math.ceil(100 / a.speed)}` : '', a.item ? 'item' : ''].filter(Boolean).join(' · ') : a.kind;
             return `<div class="ab ${known ? 'known' : ''}" title="${a.desc}"><b>${a.name}</b> <small>${extra}</small><span>${known ? 'Learned' : `<button data-learn="${a.id}" ${canLearn(c, a.id) ? '' : 'disabled'}>${a.jp} JP</button>`}</span><div class="desc">${a.desc}</div></div>`;
@@ -62,6 +62,14 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
         </div>
       </div>`;
 
+    const dismiss = root.querySelector<HTMLButtonElement>('#dismiss');
+    if (dismiss) dismiss.onclick = () => {
+      if (data.company.length <= 1 || !confirm(`Dismiss ${c.name}? They leave the company for good.`)) return;
+      for (const slot of SLOTS) if (c.equip[slot]) equipItem(c, slot, null, data.pack);
+      data.company.splice(sel, 1);
+      data.deploy = data.deploy.filter((id) => id !== c.id);
+      sel = 0; browseJob = data.company[0].job; onChange(); render();
+    };
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
     root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
     root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));

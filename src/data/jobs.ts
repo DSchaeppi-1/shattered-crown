@@ -19,6 +19,8 @@ export interface JobDef {
   weapons: WeaponCat[];
   shield: boolean;
   blurb: string;
+  /** Story-only job: never unlocked through the job tree. */
+  unique?: boolean;
 }
 
 const j = (id: string, name: string, command: string, g: number[], m: number[], move: number, jump: number, cev: number,
@@ -49,6 +51,8 @@ export const JOBS: JobDef[] = [
   j('troubadour', 'Troubadour', 'Ballad', [20, 20, 100, 80, 50], [55, 50, 100, 30, 115], 3, 3, 5, { conjurer: 5, envoy: 5 }, ['harp'], false, 'Songs that bolster the whole company each turn.', 'male'),
   j('dervish', 'Dervish', 'Dance', [20, 20, 100, 50, 50], [60, 50, 100, 110, 95], 3, 3, 5, { wayshaper: 5, skylancer: 5 }, ['cloth'], false, 'Dances that sap the will of every foe on the field.', 'female'),
   j('mirror', 'Mirror', 'Echo', [6, 30, 100, 35, 40], [140, 50, 120, 120, 115], 4, 4, 5, { recruit: 8, apothecary: 8, wayshaper: 5, skylancer: 5, conjurer: 5, envoy: 5 }, [], false, 'Copies every ally\'s action the moment it happens.'),
+  // Story-only job held by Sera Voss (mirrors the reference game's holy-knight role).
+  { ...j('oathknight', 'Oathknight', 'Oath Arts', [10, 15, 100, 40, 50], [120, 80, 100, 120, 80], 3, 3, 15, {}, ['sword', 'knightSword'], true, 'Sworn blade of the Oathguard; her arts strike from afar and bind the will.'), unique: true },
 ];
 
 export const JOB = Object.fromEntries(JOBS.map((x) => [x.id, x])) as Record<string, JobDef>;
@@ -60,5 +64,5 @@ export const WEAR: Record<string, WearCat[]> = {
   brawler: ['hat', 'clothes'], cleric: ['hat', 'clothes', 'robe'], evoker: ['hat', 'clothes', 'robe'], rogue: ['hat', 'clothes'],
   chronomancer: ['hat', 'clothes', 'robe'], seer: ['hat', 'clothes', 'robe'], envoy: ['hat', 'clothes', 'robe'], conjurer: ['hat', 'clothes', 'robe'],
   wayshaper: ['hat', 'clothes', 'robe'], skylancer: ['helmet', 'armor'], bladesworn: ['helmet', 'armor', 'robe'], shadowblade: ['hat', 'clothes'],
-  numerist: ['hat', 'clothes', 'robe'], troubadour: ['hat', 'clothes'], dervish: ['hat', 'clothes'], mirror: [],
+  numerist: ['hat', 'clothes', 'robe'], oathknight: ['helmet', 'armor', 'robe'], troubadour: ['hat', 'clothes'], dervish: ['hat', 'clothes'], mirror: [],
 };

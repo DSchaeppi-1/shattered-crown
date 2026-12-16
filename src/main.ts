@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import mapJson from './data/maps/proving-grounds.json';
+import provingJson from './data/maps/proving-grounds.json';
+import { CAMPAIGN_MAPS } from './data/maps/campaign';
 import { type MapData } from './render/terrain';
 import { BattleScene } from './render/scene';
 import { UnitSprite } from './render/sprites';
@@ -7,10 +8,15 @@ import { Battle, FACTORS, GAUGES, getAction, type BattleEvent, type Command, typ
 import { planTurn } from './engine/ai';
 import { key, type Tile } from './engine/grid';
 import { has, isActive, uncontrollable, type Unit } from './engine/unit';
-import { battleUnits } from './data/roster';
+import { hireCost, hireRecruit, partyLevel, patrolBattle, storyBattle, storyCharacter, type BattleSetup } from './data/roster';
+import { BATTLE, BATTLES, CHAPTERS, LOCATION, type StoryBattle } from './data/story';
+import { openWorld } from './ui/world';
+import { openFormation } from './ui/formation';
+import { playScene } from './ui/dialogue';
+import { Rng } from './engine/rng';
 import { ABILITY, type ActionAbility } from './data/abilities';
 import { JOB } from './data/jobs';
-import { load, save, reset, type SaveData } from './game/save';
+import { load, save, reset, hasSave, type SaveData } from './game/save';
 import { openParty } from './ui/party';
 import { openShop } from './ui/shop';
 import { ITEM_NAME } from './data/items';
@@ -18,12 +24,15 @@ import * as hud from './ui/hud';
 
 type Mode = 'busy' | 'menu' | 'move' | 'target' | 'facing' | 'over' | 'prep';
 
-const map = mapJson as MapData;
+const MAPS: Record<string, MapData> = { proving: provingJson as MapData, ...CAMPAIGN_MAPS };
+let map: MapData = MAPS.proving;
 const scene = new BattleScene(map, document.getElementById('view')!);
 let data: SaveData = load();
 let battle: Battle;
 let sprites = new Map<number, UnitSprite>();
 let mode: Mode = 'prep';
+/** The battle being fought: its story definition, and whether it is a patrol (random battle). */
+let current: { def: StoryBattle; patrol: boolean } | null = null;
 let selectable = new Set<string>();
 let targeting: ActionAbility | null = null;
 const anims: Promise<void>[] = [];
@@ -31,23 +40,94 @@ const anims: Promise<void>[] = [];
 scene.onTick(() => { for (const s of sprites.values()) s.refresh(scene.camera); });
 
 // ------------------------------------------------------------ flow
-function prep() {
+function clearField() {
   mode = 'prep';
-  hud.menu(null);
+  hud.menu(null); hud.hideBanner(); hud.clearLog();
   hud.showActive(null); hud.showTarget(null);
-  setupBattle();
-  hud.banner('Ashfall Proving Grounds', [
-    { label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log('Rout the brigands!'); advance(); } },
-    { label: 'Company', onClick: () => { hud.hideBanner(); openParty(data, prep, () => save(data)); } },
-    { label: 'Outfitter', onClick: () => { hud.hideBanner(); openShop(data, prep, () => save(data)); } },
-    { label: 'New game', onClick: () => { if (confirm('Start over with a new company?')) { data = reset(); prep(); } } },
-  ]);
-}
-
-function setupBattle() {
   for (const s of sprites.values()) scene.scene.remove(s.obj);
   sprites = new Map();
-  battle = new Battle(map, battleUnits(data.company, Date.now()), data.pack, Date.now());
+  scene.clearHighlights();
+}
+
+function title() {
+  clearField();
+  const buttons = [
+    ...(hasSave() ? [{ label: 'Continue', onClick: () => { hud.hideBanner(); data = load(); world(); } }] : []),
+    { label: 'New game', onClick: () => { if (!hasSave() || confirm('Start a new game? Your current save will be replaced.')) { hud.hideBanner(); data = reset(); world(); } } },
+  ];
+  hud.banner('Shattered Crown', buttons, 'An original tactics tale of the Marrow Valley.');
+}
+
+function world() {
+  clearField();
+  openWorld(data, {
+    story: (def) => prepare(def, false),
+    patrol: (loc) => prepare(patrolDef(loc), true),
+    travel,
+    shop: () => openShop(data, world, () => save(data)),
+    hire,
+    hireLabel: () => `Hiring hall (${hireCost(partyLevel(data.company))} coin)`,
+    company: () => openParty(data, world, () => save(data)),
+    title,
+  });
+}
+
+const patrolDef = (loc: string) => BATTLES.find((b) => b.location === loc)!;
+
+/** Walking onto a cleared field can start a random battle, as in the reference game. */
+function travel(loc: string) {
+  data.story.at = loc;
+  save(data);
+  const cleared = BATTLES.some((b) => b.location === loc && data.story.done.includes(b.id));
+  if (cleared && LOCATION[loc].patrol && new Rng(Date.now()).chance(30)) {
+    hud.banner('Ambush!', [{ label: 'To arms', onClick: () => { hud.hideBanner(); prepare(patrolDef(loc), true); } }], `A ${LOCATION[loc].patrol!.label.toLowerCase()} band falls on the company at ${LOCATION[loc].name}.`);
+    return;
+  }
+  world();
+}
+
+function hire(): string {
+  const party = partyLevel(data.company);
+  const cost = hireCost(party);
+  if (data.company.length >= 16) return 'The company is full (16).';
+  if (data.gil < cost) return `Hiring costs ${cost} coin.`;
+  const c = hireRecruit(Date.now(), party);
+  data.gil -= cost;
+  data.company.push(c);
+  if (data.deploy.length < 5) data.deploy.push(c.id);
+  save(data);
+  return `${c.name} (${c.gender === 'male' ? '♂' : '♀'} ${c.sign}, Brave ${c.brave}, Faith ${c.faith}) joins the company.`;
+}
+
+function prepare(def: StoryBattle, patrol: boolean) {
+  clearField();
+  map = MAPS[def.map];
+  scene.setMap(map);
+  const captain = data.company.find((c) => c.story && c.name === 'Rowan')?.id;
+  const label = patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title;
+  openFormation(data, def.start.length, { title: label, goal: patrol ? 'Rout the patrol.' : def.goal, required: patrol ? undefined : captain }, () => begin(def, patrol), world);
+}
+
+async function begin(def: StoryBattle, patrol: boolean) {
+  const byId = new Map(data.company.map((c) => [c.id, c]));
+  const deployed = data.deploy.map((id) => byId.get(id)!).filter(Boolean);
+  const seed = Date.now();
+  const setup = patrol ? patrolBattle(def.location, deployed, seed) : storyBattle(def, deployed, seed);
+  current = { def, patrol };
+  setupBattle(setup, seed);
+  const goal = patrol ? 'Rout the patrol.' : def.goal;
+  if (!patrol) {
+    const opens = BATTLES.find((b) => b.chapter === def.chapter) === def;
+    await playScene(def.intro, opens ? CHAPTERS[def.chapter] : def.title);
+  }
+  hud.banner(patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title, [{ label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log(goal); advance(); } }], goal);
+}
+
+function setupBattle(setup: BattleSetup, seed: number) {
+  for (const s of sprites.values()) scene.scene.remove(s.obj);
+  sprites = new Map();
+  battle = new Battle(map, setup.units, data.pack, seed);
+  battle.objective = setup.objective;
   for (const u of battle.units) {
     const s = new UnitSprite(u, map);
     sprites.set(u.id, s);
@@ -61,19 +141,38 @@ function setupBattle() {
 function finish() {
   mode = 'over';
   hud.menu(null);
+  const { def, patrol } = current!;
   if (battle.outcome === 'victory') {
     data.battlesWon++;
     const { gil, items, recruits } = battle.loot;
-    data.gil += gil;
-    for (const id of items) data.pack[id] = (data.pack[id] ?? 0) + 1;
+    const bonus = patrol ? 150 + 40 * partyLevel(data.company) : def.reward.gil;
+    const gained = [...items, ...(patrol ? [] : def.reward.items)];
+    data.gil += gil + bonus;
+    for (const id of gained) data.pack[id] = (data.pack[id] ?? 0) + 1;
     for (const c of recruits) if (!data.company.includes(c)) { c.id = `c${Date.now().toString(36)}${data.company.length}`; data.company.push(c); }
-    hud.log(`Spoils: ${gil} coin${items.length ? `, ${items.map(ITEM_NAME).join(', ')}` : ''}${recruits.length ? `; ${recruits.map((r) => r.name).join(', ')} joined the company` : ''}.`);
+    const joined: string[] = recruits.map((r) => r.name);
+    if (!patrol && !data.story.done.includes(def.id)) {
+      data.story.done.push(def.id);
+      if (def.joins && !data.company.some((c) => c.story && c.name.toLowerCase() === def.joins)) {
+        const c = storyCharacter(def.joins, partyLevel(data.company), Date.now());
+        c.id = `c${Date.now().toString(36)}${def.joins}`;
+        data.company.push(c); joined.push(c.name);
+        if (data.deploy.length < 5) data.deploy.push(c.id);
+      }
+    }
+    save(data);
+    const spoils = `Spoils: ${gil + bonus} coin${gained.length ? `, ${gained.map(ITEM_NAME).join(', ')}` : ''}${joined.length ? `. ${joined.join(', ')} joined the company` : ''}.`;
+    hud.log(spoils);
+    hud.banner('Victory', [{ label: 'Continue', onClick: async () => { hud.hideBanner(); if (!patrol) await playScene(def.outro, def.title); world(); } }], spoils);
+  } else {
+    save(data);
+    const o = battle.objective;
+    const why = o.kind === 'protect' ? `${battle.units.find((u) => u.id === o.unitId)?.name} has fallen.` : 'The company has fallen.';
+    hud.banner('Defeat', [
+      { label: 'Retry', onClick: () => prepare(def, patrol) },
+      { label: 'World map', onClick: world },
+    ], why);
   }
-  save(data);
-  hud.banner(battle.outcome === 'victory' ? 'Victory' : 'Defeat', [
-    { label: 'Company', onClick: () => { hud.hideBanner(); openParty(data, prep, () => save(data)); } },
-    { label: 'Fight again', onClick: prep },
-  ]);
 }
 
 // ------------------------------------------------------------ events -> animation
@@ -140,7 +239,7 @@ async function advance() {
   if (!u) return finish();
   hud.showActive(u);
   hud.showTurns(battle.turnOrder(10), battle.units.filter((x) => x.charge));
-  if (u.team === 'enemy' || uncontrollable(u)) return enemyTurn(u);
+  if (u.team === 'enemy' || u.guest || uncontrollable(u)) return enemyTurn(u);
   playerMenu();
 }
 
@@ -287,5 +386,5 @@ document.getElementById('rotL')!.onclick = () => scene.rotate(-1);
 document.getElementById('rotR')!.onclick = () => scene.rotate(1);
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY };
-prep();
+(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish };
+title();

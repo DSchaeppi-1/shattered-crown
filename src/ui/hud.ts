@@ -12,7 +12,7 @@ export function unitCard(u: Unit, label: string): string {
     Object.keys(u.statuses).filter((s) => s !== 'charging' && s !== 'performing').map((s) => (s === 'doom' ? `Doom ${u.statuses.doom}` : STATUS_LABEL[s] ?? s));
   const jp = u.char.jobs[u.job]?.jp ?? 0;
   return `<div class="card ${u.team}">
-    <div class="cname">${label} <b>${u.name}</b> <span>${JOB[u.job].name} ${jobLevelOf(u.char, u.job)} · Lv ${u.level}</span></div>
+    <div class="cname">${label} <b>${u.name}</b>${u.leader ? ' <em class="tag">Leader</em>' : ''}${u.guest ? ' <em class="tag">Guest</em>' : ''} <span>${JOB[u.job].name} ${jobLevelOf(u.char, u.job)} · Lv ${u.level}</span></div>
     <div>HP ${u.hp}/${u.maxHp} &nbsp; MP ${u.mp}/${u.maxMp} &nbsp; CT ${Math.max(0, u.ct)}</div>
     <div>Br ${u.brave} · Fa ${u.faith} · ${u.sign} · Mv ${u.move} Jp ${u.jump} Sp ${u.speed}</div>
     <div>PA ${u.pa} · MA ${u.ma} · ${u.weapon.name} (WP ${u.weapon.wp})</div>
@@ -35,7 +35,7 @@ export function showTarget(u: Unit | null, p?: Preview, extra = '') {
   $('target').innerHTML = u ? unitCard(u, 'Target:') + pv + extra : extra;
 }
 export function showTurns(list: Unit[], charging: Unit[]) {
-  $('turns').innerHTML = '<b>Turn order</b>' + list.map((u) => `<div class="${u.team}">${u.name}</div>`).join('')
+  $('turns').innerHTML = '<b>Turn order</b>' + list.map((u) => `<div class="${u.guest ? 'guest' : u.team}">${u.name}${u.leader ? ' ★' : ''}</div>`).join('')
     + (charging.length ? '<b class="sub">Charging</b>' + charging.map((u) => `<div class="${u.team}">${u.name} (${u.charge!.ticks})</div>`).join('') : '');
 }
 export function log(msg: string) {
@@ -43,6 +43,8 @@ export function log(msg: string) {
   el.innerHTML = `<div>${msg}</div>` + el.innerHTML;
   while (el.childElementCount > 7) el.lastElementChild!.remove();
 }
+
+export function clearLog() { $('log').innerHTML = ''; }
 
 export type MenuItem = { label: string; sub?: string; disabled?: boolean; title?: string; onClick: () => void };
 export function menu(items: MenuItem[] | null, title = '') {
@@ -68,10 +70,10 @@ export function popup(text: string, x: number, y: number, color = '#fff') {
   setTimeout(() => d.remove(), 1300);
 }
 
-export function banner(text: string, buttons: { label: string; onClick: () => void }[] = []) {
+export function banner(text: string, buttons: { label: string; onClick: () => void }[] = [], sub = '') {
   const el = $('banner');
   el.style.display = 'flex';
-  el.innerHTML = `<div><h1>${text}</h1></div>`;
+  el.innerHTML = `<div><h1>${text}</h1>${sub ? `<p class="bsub">${sub}</p>` : ''}</div>`;
   for (const btn of buttons) { const b = document.createElement('button'); b.textContent = btn.label; b.onclick = btn.onClick; el.firstElementChild!.append(b); }
 }
 export function hideBanner() { $('banner').style.display = 'none'; }

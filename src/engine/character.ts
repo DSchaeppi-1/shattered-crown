@@ -36,6 +36,8 @@ export interface Character {
   support: string | null;
   movement: string | null;
   equip: Equip;
+  /** Named story character: cannot be dismissed. */
+  story?: boolean;
 }
 
 /** Displayed stat from raw value and the current job's multiplier. */
@@ -85,6 +87,7 @@ export function jobLevelOf(c: Character, job: string): number {
 export function isUnlocked(c: Character, job: string): boolean {
   const def = JOB[job];
   if (def.gender && def.gender !== c.gender) return false;
+  if (def.unique) return !!c.jobs[job];
   return Object.entries(def.requires).every(([j, lv]) => jobLevelOf(c, j) >= lv);
 }
 

@@ -9,7 +9,7 @@ export class BattleScene {
   readonly renderer = new THREE.WebGLRenderer({ antialias: true });
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-  readonly terrain: THREE.Group;
+  terrain: THREE.Group;
   private center: THREE.Vector3;
   private angle = Math.PI / 4;
   private targetAngle = Math.PI / 4;
@@ -18,7 +18,7 @@ export class BattleScene {
   private raycaster = new THREE.Raycaster();
   private tickers: ((dt: number) => void)[] = [];
 
-  constructor(readonly map: MapData, host: HTMLElement) {
+  constructor(public map: MapData, host: HTMLElement) {
     this.renderer.setPixelRatio(window.devicePixelRatio);
     host.appendChild(this.renderer.domElement);
     this.scene.background = new THREE.Color(0x1a2030);
@@ -44,6 +44,17 @@ export class BattleScene {
   }
 
   onTick(fn: (dt: number) => void) { this.tickers.push(fn); }
+
+  /** Swap in another battle map. */
+  setMap(map: MapData) {
+    this.scene.remove(this.terrain);
+    this.terrain.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+    this.map = map;
+    this.terrain = buildTerrain(map);
+    this.scene.add(this.terrain);
+    this.center = new THREE.Vector3((map.width - 1) / 2, 0, (map.depth - 1) / 2);
+    this.clearHighlights();
+  }
   rotate(dir: 1 | -1) { this.targetAngle += (dir * Math.PI) / 2; }
   zoomBy(f: number) { this.zoom = Math.min(12, Math.max(4, this.zoom * f)); this.resize(); }
 

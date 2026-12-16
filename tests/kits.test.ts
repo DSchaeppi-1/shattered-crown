@@ -23,7 +23,8 @@ const tick = (b: Battle, n: number) => { for (let i = 0; i < n; i++) (b as unkno
 describe('kits', () => {
   it('every job but Mirror has learnable abilities', () => {
     for (const j of JOBS) {
-      const n = ABILITIES.filter((a) => a.job === j.id && a.jp > 0).length;
+      // Story-only jobs come with their arts innate (0 JP).
+      const n = ABILITIES.filter((a) => a.job === j.id && (a.jp > 0 || j.unique)).length;
       if (j.id === 'mirror') expect(n).toBe(0); else expect(n, j.id).toBeGreaterThan(2);
     }
   });

@@ -1,10 +1,28 @@
 # Shattered Crown
 
-A browser tactics RPG: original world and story, with a job system, CT turn order and Brave/Faith combat in the classic tactics style.
+A browser tactics RPG: an original world and story, with a job system, CT turn order and Brave/Faith combat in the classic tactics style.
+
+## Play
 
 ```bash
 npm install
 npm run dev
 ```
 
-See `docs/DESIGN.md` for the mechanics reference and roadmap. Pushes to `main` deploy to GitHub Pages.
+Start a new game from the title screen. The world map shows where the story goes next (⚔). Story battles open with a scene,
+then a formation screen (up to five units; Rowan always fights). Towns have an Outfitter and a hiring hall; cleared
+lands can be patrolled for random battles, and travelling onto them can start an ambush. Progress saves automatically.
+
+In battle: click Move, Attack or a command, then a highlighted tile; Wait sets facing. Q/E or the arrows rotate the camera.
+
+## Docs
+
+- `docs/STORY.md`: the campaign, cast and battles.
+- `docs/JOBS.md`: jobs and abilities, and how each mirrors its reference counterpart.
+- `docs/EQUIPMENT.md`: items, shop and enemy gear.
+- `docs/DESIGN.md`: mechanics reference and roadmap.
+
+## Development
+
+`npm test` runs the suite. `BALANCE=1 npx vitest run tests/balance.test.ts` prints AI-vs-AI win rates for every story battle.
+Pushes to `main` deploy to GitHub Pages.

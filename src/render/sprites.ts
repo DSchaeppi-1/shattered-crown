@@ -7,7 +7,7 @@ function drawFigure(u: Unit): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = 64; c.height = 96;
   const g = c.getContext('2d')!;
-  const team = u.team === 'player' ? ['#2f5fb3', '#8fb6ff'] : ['#9e2f27', '#ff9d8a'];
+  const team = u.guest ? ['#2f8a5a', '#9ff0c0'] : u.team === 'player' ? ['#2f5fb3', '#8fb6ff'] : u.leader ? ['#6e1f5c', '#ffd27a'] : ['#9e2f27', '#ff9d8a'];
   g.fillStyle = 'rgba(0,0,0,0.3)';
   g.beginPath(); g.ellipse(32, 90, 18, 5, 0, 0, Math.PI * 2); g.fill();
   // cloak
@@ -44,7 +44,7 @@ export class UnitSprite {
     this.sprite.scale.set(0.85, 1.275, 1);
     this.sprite.position.y = 0.62;
     const arrowGeo = new THREE.ConeGeometry(0.14, 0.32, 3).rotateX(Math.PI / 2);
-    this.arrow = new THREE.Mesh(arrowGeo, new THREE.MeshBasicMaterial({ color: unit.team === 'player' ? 0x8fb6ff : 0xff9d8a }));
+    this.arrow = new THREE.Mesh(arrowGeo, new THREE.MeshBasicMaterial({ color: unit.guest ? 0x9ff0c0 : unit.team === 'player' ? 0x8fb6ff : 0xff9d8a }));
     this.arrow.position.y = 0.04;
     this.barBg = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.08), new THREE.MeshBasicMaterial({ color: 0x222222, depthTest: false }));
     this.bar = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.08), new THREE.MeshBasicMaterial({ color: 0x5ee07a, depthTest: false }));
