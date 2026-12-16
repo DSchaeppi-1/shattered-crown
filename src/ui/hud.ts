@@ -4,11 +4,11 @@ import { JOB } from '../data/jobs';
 import { jobLevelOf } from '../engine/character';
 
 const $ = (id: string) => document.getElementById(id)!;
-const STATUS_LABEL: Record<string, string> = { poison: 'Poison', regen: 'Regen', protect: 'Protect', shell: 'Shell', haste: 'Haste', slow: 'Slow', stop: 'Stop', blind: 'Blind', silence: 'Silence', frog: 'Frog', doom: 'Doom', sleep: 'Sleep', charging: 'Charging' };
+const STATUS_LABEL: Record<string, string> = { poison: 'Poison', regen: 'Regen', protect: 'Protect', shell: 'Shell', haste: 'Haste', slow: 'Slow', stop: 'Stop', blind: 'Blind', silence: 'Silence', frog: 'Frog', doom: 'Doom', sleep: 'Sleep', charging: 'Charging', immobilize: 'Immobilize', disable: 'Disable', float: 'Float', reflect: 'Reflect', berserk: 'Berserk', confuse: 'Confuse', charm: 'Charm', petrify: 'Stone', reraise: 'Reraise', devout: 'Devout', atheist: 'Atheist', airborne: 'Airborne', performing: 'Performing' };
 
 export function unitCard(u: Unit, label: string): string {
   const st = u.crystal ? ['Crystal'] : u.deathCount !== null ? [`KO (${u.deathCount})`] :
-    Object.keys(u.statuses).map((s) => (s === 'doom' ? `Doom ${u.statuses.doom}` : STATUS_LABEL[s] ?? s));
+    Object.keys(u.statuses).filter((s) => s !== 'charging' && s !== 'performing').map((s) => (s === 'doom' ? `Doom ${u.statuses.doom}` : STATUS_LABEL[s] ?? s));
   const jp = u.char.jobs[u.job]?.jp ?? 0;
   return `<div class="card ${u.team}">
     <div class="cname">${label} <b>${u.name}</b> <span>${JOB[u.job].name} ${jobLevelOf(u.char, u.job)} · Lv ${u.level}</span></div>
@@ -16,7 +16,7 @@ export function unitCard(u: Unit, label: string): string {
     <div>Br ${u.brave} · Fa ${u.faith} · ${u.sign} · Mv ${u.move} Jp ${u.jump} Sp ${u.speed}</div>
     <div>PA ${u.pa} · MA ${u.ma} · ${u.weapon.name} (WP ${u.weapon.wp})</div>
     ${st.length ? `<div class="status">${st.join(' · ')}</div>` : ''}
-    ${u.charge ? `<div class="status">Charging (${u.charge.ticks})</div>` : ''}
+    ${u.charge ? `<div class="status">${u.statuses.performing ? 'Performing' : 'Charging'} (${u.charge.ticks})</div>` : ''}
     ${u.team === 'player' ? `<div class="small">EXP ${u.char.exp} · JP ${jp}</div>` : ''}
   </div>`;
 }

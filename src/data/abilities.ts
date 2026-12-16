@@ -4,13 +4,20 @@
  * MP, charge speed, range, area and formula constants mirror the reference
  * game (mapping in docs/JOBS.md); names are original.
  */
-export type StatusId = 'poison' | 'regen' | 'protect' | 'shell' | 'haste' | 'slow' | 'stop' | 'blind' | 'silence' | 'frog' | 'doom' | 'sleep' | 'charging';
-export type Element = 'fire' | 'ice' | 'lightning' | 'holy' | 'earth' | 'none';
+export type StatusId = 'poison' | 'regen' | 'protect' | 'shell' | 'haste' | 'slow' | 'stop' | 'blind' | 'silence' | 'frog' | 'doom' | 'sleep' | 'charging'
+  | 'immobilize' | 'disable' | 'float' | 'reflect' | 'berserk' | 'confuse' | 'charm' | 'petrify' | 'reraise' | 'devout' | 'atheist' | 'airborne' | 'performing';
+export type Element = 'fire' | 'ice' | 'lightning' | 'holy' | 'earth' | 'water' | 'wind' | 'dark' | 'none';
 
 export type Effect =
-  | { kind: 'magicDamage'; q: number; element?: Element }
-  | { kind: 'magicHeal'; q: number }
-  | { kind: 'physical'; formula: 'weapon' | 'dash' | 'stone' | 'spin' | 'repeat' | 'wave' | 'earth'; bonusPa?: number }
+  | { kind: 'magicDamage'; q: number; element?: Element; nofaith?: boolean }
+  | { kind: 'magicHeal'; q: number; nofaith?: boolean }
+  | { kind: 'physical'; formula: 'weapon' | 'dash' | 'stone' | 'spin' | 'repeat' | 'wave' | 'earth' | 'elemental' | 'throw' | 'leap'; bonusPa?: number; wp?: number; element?: Element }
+  | { kind: 'pctDamage'; pct: number }
+  | { kind: 'drain'; stat: 'hp' | 'mp'; pct: number; hit: HitSpec }
+  | { kind: 'setCt'; value: number; hit?: HitSpec }
+  | { kind: 'steal'; what: 'gil' | 'weapon' | 'shield' | 'exp'; hit: HitSpec }
+  | { kind: 'invite'; hit: HitSpec }
+  | { kind: 'randomStatus'; pool: StatusId[]; hit: HitSpec }
   | { kind: 'addStatus'; status: StatusId[]; hit: HitSpec }
   | { kind: 'cure'; status: StatusId[] }
   | { kind: 'item'; hp?: number; mp?: number; full?: boolean }
@@ -21,7 +28,7 @@ export type Effect =
   | { kind: 'chakra' };
 
 /** Hit% = (base stat + y) [x faith/100 for caster and target when faith] [x zodiac]. */
-export interface HitSpec { base: 'ma' | 'pa'; y: number; faith?: boolean }
+export interface HitSpec { base: 'ma' | 'pa' | 'speed' | 'flat'; y: number; faith?: boolean }
 
 export type TargetKind = 'enemy' | 'ally' | 'any' | 'self' | 'koAlly';
 
@@ -30,8 +37,20 @@ export interface ActionAbility {
   mp?: number;
   /** Charge speed; ticks to resolve = ceil(100 / speed). Omitted = instant. */
   speed?: number;
-  /** Range in tiles; 'weapon' uses the equipped weapon's range; 0 = self. */
-  range: number | 'weapon';
+  /** Range in tiles; 'weapon' uses the equipped weapon's range, 'move' the unit's Move; 0 = self. */
+  range: number | 'weapon' | 'move';
+  /** Area hits only foes or only allies of the caster (summons, blade arts). */
+  smart?: 'foes' | 'allies';
+  /** Affects every matching unit on the field (songs, dances). */
+  mapWide?: boolean;
+  /** Performance: re-resolves every charge period until the performer's next turn. */
+  repeat?: boolean;
+  /** Learned as an upgrade; not shown as its own menu entry. */
+  hidden?: boolean;
+  /** Only usable when the target tile's terrain is one of these. */
+  terrain?: string[];
+  /** Charge time is derived from Speed (Leap). */
+  leap?: boolean;
   aoe: number;          // radius of the diamond around the target tile (0 = single)
   vert: number;         // vertical tolerance of the area
   target: TargetKind;
@@ -143,6 +162,185 @@ export const ABILITIES: Ability[] = [
   A({ id: 'nova', name: 'Nova', job: 'evoker', jp: 900, desc: 'Overwhelming non-elemental blast.', mp: 60, speed: 15, range: 5, aoe: 0, vert: 0, target: 'enemy', magic: true, effects: [{ kind: 'magicDamage', q: 46 }] }),
   P('reaction', 'spellEcho', 'Spell Echo', 'evoker', 800, 'Brave% chance to restore MP equal to damage taken.'),
   P('support', 'magicAtkUp', 'Spellpower', 'evoker', 400, 'Magic damage and healing x4/3.'),
+
+  // ---- Rogue: Pilfer (hit = Speed + Y) ----
+  A({ id: 'pilferCoin', name: 'Pilfer Coin', job: 'rogue', jp: 10, desc: 'Lift coin from an adjacent foe (Level x Speed).', range: 1, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'steal', what: 'gil', hit: { base: 'speed', y: 200 } }] }),
+  A({ id: 'stealHeart', name: 'Steal Heart', job: 'rogue', jp: 150, desc: 'Charm a foe so it fights for you for a while.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'addStatus', status: ['charm'], hit: { base: 'ma', y: 50 } }] }),
+  A({ id: 'liftShield', name: 'Lift Shield', job: 'rogue', jp: 350, desc: 'Steal the target\'s shield.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'shield', hit: { base: 'speed', y: 35 } }] }),
+  A({ id: 'liftWeapon', name: 'Lift Weapon', job: 'rogue', jp: 600, desc: 'Steal the target\'s weapon.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'weapon', hit: { base: 'speed', y: 30 } }] }),
+  A({ id: 'stealExp', name: 'Steal Experience', job: 'rogue', jp: 250, desc: 'Take experience from the target.', range: 1, aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'steal', what: 'exp', hit: { base: 'speed', y: 70 } }] }),
+  P('reaction', 'coinSnatch', 'Coin Snatch', 'rogue', 200, 'Brave% chance to lift coin from whoever hits you.'),
+  P('reaction', 'quickHands', 'Quick Hands', 'rogue', 200, 'Brave% chance to catch thrown objects.'),
+  P('support', 'treasureSense', 'Treasure Sense', 'rogue', 200, 'Defeated foes drop extra coin.'),
+  P('movement', 'movePlus2', 'Stride +2', 'rogue', 560, 'Move +2.'),
+  P('movement', 'jumpPlus2', 'Leap +2', 'rogue', 500, 'Jump +2.'),
+
+  // ---- Chronomancer: Chronomancy ----
+  A({ id: 'accelerate', name: 'Accelerate', job: 'chronomancer', jp: 100, desc: 'Haste: Speed x1.5.', mp: 8, speed: 50, range: 3, aoe: 0, vert: 3, target: 'ally', magic: true, effects: [{ kind: 'addStatus', status: ['haste'], hit: mag(0, 180) }] }),
+  A({ id: 'massAccelerate', name: 'Mass Accelerate', job: 'chronomancer', jp: 550, desc: 'Haste in an area.', mp: 30, speed: 15, range: 3, aoe: 1, vert: 3, target: 'ally', magic: true, effects: [{ kind: 'addStatus', status: ['haste'], hit: mag(0, 240) }] }),
+  A({ id: 'decelerate', name: 'Decelerate', job: 'chronomancer', jp: 80, desc: 'Slow: Speed x0.5.', mp: 8, speed: 50, range: 3, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['slow'], hit: mag(0, 180) }] }),
+  A({ id: 'massDecelerate', name: 'Mass Decelerate', job: 'chronomancer', jp: 520, desc: 'Slow in an area.', mp: 30, speed: 15, range: 3, aoe: 1, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['slow'], hit: mag(0, 240) }] }),
+  A({ id: 'stasis', name: 'Stasis', job: 'chronomancer', jp: 330, desc: 'Stop the target\'s time.', mp: 14, speed: 15, range: 3, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['stop'], hit: mag(0, 110) }] }),
+  A({ id: 'anchor', name: 'Anchor', job: 'chronomancer', jp: 100, desc: 'Immobilize foes in an area.', mp: 10, speed: 34, range: 3, aoe: 1, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['immobilize'], hit: mag(0, 190) }] }),
+  A({ id: 'levitate', name: 'Levitate', job: 'chronomancer', jp: 200, desc: 'Float: immune to earth.', mp: 8, speed: 50, range: 4, aoe: 1, vert: 3, target: 'ally', magic: true, effects: [{ kind: 'addStatus', status: ['float'], hit: mag(0, 140) }] }),
+  A({ id: 'mirrorward', name: 'Mirrorward', job: 'chronomancer', jp: 300, desc: 'Reflect: bounce single-target spells.', mp: 12, speed: 50, range: 4, aoe: 0, vert: 3, target: 'ally', magic: true, effects: [{ kind: 'addStatus', status: ['reflect'], hit: mag(0, 180) }] }),
+  A({ id: 'hastenTurn', name: 'Hasten Turn', job: 'chronomancer', jp: 900, desc: 'The target takes the next turn.', mp: 24, speed: 25, range: 4, aoe: 0, vert: 3, target: 'ally', magic: true, excludeSelf: true, effects: [{ kind: 'setCt', value: 100, hit: mag(0, 140) }] }),
+  A({ id: 'gravityWell', name: 'Gravity Well', job: 'chronomancer', jp: 250, desc: 'Damage equal to 1/4 of max HP.', mp: 24, speed: 17, range: 4, aoe: 1, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'drain', stat: 'hp', pct: -25, hit: mag(0, 190) }] }),
+  A({ id: 'crushingGravity', name: 'Crushing Gravity', job: 'chronomancer', jp: 550, desc: 'Damage equal to 1/2 of max HP in a wide area.', mp: 50, speed: 9, range: 4, aoe: 2, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'drain', stat: 'hp', pct: -50, hit: mag(0, 120) }] }),
+  A({ id: 'starfall', name: 'Starfall', job: 'chronomancer', jp: 1500, desc: 'Call down stars in a huge area.', mp: 70, speed: 10, range: 4, aoe: 3, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'magicDamage', q: 60 }] }),
+  P('reaction', 'criticalQuick', 'Last Instant', 'chronomancer', 800, 'Brave% chance to act immediately when HP falls critical.'),
+  P('reaction', 'mpSwitch', 'Mana Shield', 'chronomancer', 400, 'Brave% chance to take damage to MP instead of HP.'),
+  P('support', 'shortCharge', 'Quick Cast', 'chronomancer', 800, 'Charge times halved.'),
+  P('movement', 'teleport', 'Blink', 'chronomancer', 600, 'Ignore terrain, height and units when moving.'),
+  P('movement', 'floatMove', 'Hover', 'chronomancer', 540, 'Permanent Float.'),
+
+  // ---- Seer: Omens (Faith-based status magic) ----
+  A({ id: 'veilSight', name: 'Veil Sight', job: 'seer', jp: 100, desc: 'Blind in an area.', mp: 4, speed: 50, range: 4, aoe: 1, vert: 1, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['blind'], hit: mag(0, 200) }] }),
+  A({ id: 'siphonMind', name: 'Siphon Mind', job: 'seer', jp: 200, desc: 'Drain 1/3 of max MP.', mp: 2, speed: 50, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'drain', stat: 'mp', pct: 33, hit: mag(0, 160) }] }),
+  A({ id: 'siphonLife', name: 'Siphon Life', job: 'seer', jp: 350, desc: 'Drain 1/4 of max HP.', mp: 16, speed: 50, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'drain', stat: 'hp', pct: 25, hit: mag(0, 160) }] }),
+  A({ id: 'kindleFaith', name: 'Kindle Faith', job: 'seer', jp: 400, desc: 'Devout: treat Faith as 100.', mp: 6, speed: 25, range: 4, aoe: 0, vert: 3, target: 'any', magic: true, effects: [{ kind: 'addStatus', status: ['devout'], hit: mag(0, 150) }] }),
+  A({ id: 'seedDoubt', name: 'Seed Doubt', job: 'seer', jp: 400, desc: 'Atheist: treat Faith as 0.', mp: 6, speed: 25, range: 4, aoe: 0, vert: 3, target: 'any', magic: true, effects: [{ kind: 'addStatus', status: ['atheist'], hit: mag(0, 150) }] }),
+  A({ id: 'hush', name: 'Hush', job: 'seer', jp: 170, desc: 'Silence in an area.', mp: 16, speed: 34, range: 4, aoe: 1, vert: 1, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['silence'], hit: mag(0, 180) }] }),
+  A({ id: 'frenzy', name: 'Frenzy', job: 'seer', jp: 400, desc: 'Berserk: attacks wildly with more power.', mp: 16, speed: 20, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['berserk'], hit: mag(0, 130) }] }),
+  A({ id: 'foxWhisper', name: 'Fox Whisper', job: 'seer', jp: 200, desc: 'Lower Brave by 30.', mp: 20, speed: 20, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'buff', stat: 'brave', amount: -30, hit: mag(0, 140) }] }),
+  A({ id: 'bewilder', name: 'Bewilder', job: 'seer', jp: 400, desc: 'Confuse the target.', mp: 20, speed: 20, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['confuse'], hit: mag(0, 130) }] }),
+  A({ id: 'unravel', name: 'Unravel', job: 'seer', jp: 700, desc: 'Strip helpful statuses.', mp: 34, speed: 34, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'cure', status: ['regen', 'protect', 'shell', 'haste', 'float', 'reflect', 'reraise', 'devout'] }] }),
+  A({ id: 'bind', name: 'Bind', job: 'seer', jp: 100, desc: 'Disable: cannot act.', mp: 10, speed: 20, range: 4, aoe: 1, vert: 1, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['disable'], hit: mag(0, 185) }] }),
+  A({ id: 'slumber', name: 'Slumber', job: 'seer', jp: 350, desc: 'Sleep in an area.', mp: 24, speed: 17, range: 4, aoe: 1, vert: 1, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['sleep'], hit: mag(0, 175) }] }),
+  A({ id: 'stoneGaze', name: 'Stone Gaze', job: 'seer', jp: 580, desc: 'Turn the target to stone.', mp: 16, speed: 10, range: 4, aoe: 0, vert: 3, target: 'enemy', magic: true, effects: [{ kind: 'addStatus', status: ['petrify'], hit: mag(0, 120) }] }),
+  P('reaction', 'absorbMp', 'Mana Siphon', 'seer', 250, 'Gain the MP of spells that hit you.'),
+  P('support', 'defenseUp', 'Bulwark', 'seer', 400, 'Physical damage taken x2/3.'),
+
+  // ---- Envoy: Parley (hit = MA + Y, no Faith) ----
+  A({ id: 'invite', name: 'Invite', job: 'envoy', jp: 100, desc: 'Persuade a foe to join the company.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'invite', hit: { base: 'ma', y: 20 } }] }),
+  A({ id: 'cajole', name: 'Cajole', job: 'envoy', jp: 100, desc: 'Reset the target\'s CT to 0.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'setCt', value: 0, hit: { base: 'ma', y: 30 } }] }),
+  A({ id: 'flatter', name: 'Flatter', job: 'envoy', jp: 200, desc: 'Brave +4.', range: 3, aoe: 0, vert: 3, target: 'any', effects: [{ kind: 'buff', stat: 'brave', amount: 4, hit: { base: 'ma', y: 50 } }] }),
+  A({ id: 'intimidate', name: 'Intimidate', job: 'envoy', jp: 200, desc: 'Brave -20.', range: 3, aoe: 0, vert: 3, target: 'any', effects: [{ kind: 'buff', stat: 'brave', amount: -20, hit: { base: 'ma', y: 90 } }] }),
+  A({ id: 'exhort', name: 'Exhort', job: 'envoy', jp: 200, desc: 'Faith +4.', range: 3, aoe: 0, vert: 3, target: 'any', effects: [{ kind: 'buff', stat: 'faith', amount: 4, hit: { base: 'ma', y: 50 } }] }),
+  A({ id: 'disenchant', name: 'Disenchant', job: 'envoy', jp: 200, desc: 'Faith -20.', range: 3, aoe: 0, vert: 3, target: 'any', effects: [{ kind: 'buff', stat: 'faith', amount: -20, hit: { base: 'ma', y: 90 } }] }),
+  A({ id: 'condemn', name: 'Condemn', job: 'envoy', jp: 500, desc: 'Doom: falls in 3 turns.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'addStatus', status: ['doom'], hit: { base: 'ma', y: 30 } }] }),
+  A({ id: 'bargain', name: 'Bargain', job: 'envoy', jp: 100, desc: 'Talk the target out of some coin.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'steal', what: 'gil', hit: { base: 'ma', y: 90 } }] }),
+  A({ id: 'provoke', name: 'Provoke', job: 'envoy', jp: 300, desc: 'Berserk the target.', range: 3, aoe: 0, vert: 3, target: 'enemy', effects: [{ kind: 'addStatus', status: ['berserk'], hit: { base: 'ma', y: 40 } }] }),
+  A({ id: 'lullaby', name: 'Lullaby', job: 'envoy', jp: 300, desc: 'Sleep in an area.', range: 3, aoe: 1, vert: 2, target: 'enemy', effects: [{ kind: 'addStatus', status: ['sleep'], hit: { base: 'ma', y: 40 } }] }),
+  P('reaction', 'fingerGuard', 'Firm Grip', 'envoy', 300, 'Brave% chance to foil theft and persuasion.'),
+  P('support', 'equipGun', 'Firearm Training', 'envoy', 750, 'Equip guns in any job.'),
+  P('support', 'beastTongue', 'Beast Tongue', 'envoy', 100, 'Speak with monsters (Parley works on beasts).'),
+
+  // ---- Conjurer: Conjure (summons only touch foes, or only allies) ----
+  ...([
+    ['lanternSprite', 'Lantern Sprite', 110, 8, 34, 'heal', 12, 2, 'none', 'Heal allies in a wide area.'],
+    ['frostmaiden', 'Frostmaiden', 200, 24, 25, 'dmg', 24, 2, 'ice', 'Ice damage to foes in a wide area.'],
+    ['thunderhorn', 'Thunderhorn', 200, 24, 25, 'dmg', 24, 2, 'lightning', 'Lightning damage to foes in a wide area.'],
+    ['cinderDjinn', 'Cinder Djinn', 200, 24, 25, 'dmg', 24, 2, 'fire', 'Fire damage to foes in a wide area.'],
+    ['earthshaker', 'Earthshaker', 220, 30, 20, 'dmg', 28, 2, 'earth', 'Earth damage to foes in a wide area.'],
+    ['tidecoil', 'Tidecoil', 850, 48, 10, 'dmg', 38, 3, 'water', 'Water damage to foes in a huge area.'],
+    ['magmaNewt', 'Magma Newt', 820, 48, 9, 'dmg', 44, 2, 'fire', 'Searing fire damage to foes.'],
+    ['paleHuntsman', 'Pale Huntsman', 900, 50, 9, 'dmg', 40, 3, 'none', 'Spectral rider strikes all foes in a huge area.'],
+    ['titanEye', 'Titan Eye', 1000, 62, 9, 'dmg', 50, 3, 'none', 'Crushing gaze over a huge area.'],
+    ['dreadWyrm', 'Dread Wyrm', 1200, 60, 10, 'dmg', 46, 3, 'none', 'The old wyrm\'s breath scorches all foes.'],
+    ['dawnFae', 'Dawn Fae', 400, 28, 25, 'heal', 24, 2, 'none', 'Strong healing for allies.'],
+  ] as const).map(([id, name, jp, mp, sp, kind, q, aoe, el, desc]) => A({
+    id, name, job: 'conjurer', jp, desc, mp, speed: sp, range: 4, aoe, vert: 3, target: kind === 'heal' ? 'ally' : 'enemy', magic: true,
+    smart: kind === 'heal' ? 'allies' : 'foes', effects: [kind === 'heal' ? { kind: 'magicHeal', q } : { kind: 'magicDamage', q, element: el }],
+  })),
+  A({ id: 'stoneWarden', name: 'Stone Warden', job: 'conjurer', jp: 500, desc: 'Protect all allies in a wide area.', mp: 40, speed: 34, range: 4, aoe: 2, vert: 3, target: 'ally', magic: true, smart: 'allies', effects: [{ kind: 'addStatus', status: ['protect'], hit: { base: 'flat', y: 100 } }] }),
+  A({ id: 'gemFox', name: 'Gem Fox', job: 'conjurer', jp: 350, desc: 'Reflect on allies in an area.', mp: 30, speed: 25, range: 4, aoe: 2, vert: 3, target: 'ally', magic: true, smart: 'allies', effects: [{ kind: 'addStatus', status: ['reflect'], hit: mag(0, 150) }] }),
+  A({ id: 'hushSylph', name: 'Hush Sylph', job: 'conjurer', jp: 400, desc: 'Silence foes in an area.', mp: 26, speed: 20, range: 4, aoe: 2, vert: 3, target: 'enemy', magic: true, smart: 'foes', effects: [{ kind: 'addStatus', status: ['silence'], hit: mag(0, 150) }] }),
+  A({ id: 'graveLord', name: 'Grave Lord', job: 'conjurer', jp: 600, desc: 'Drain half the max HP of foes in an area.', mp: 40, speed: 10, range: 4, aoe: 2, vert: 3, target: 'enemy', magic: true, smart: 'foes', effects: [{ kind: 'drain', stat: 'hp', pct: -50, hit: mag(0, 160) }] }),
+  P('support', 'halfMp', 'Thrift', 'conjurer', 1000, 'MP costs halved.'),
+
+  // ---- Wayshaper: Terrain (works off the target tile's ground) ----
+  ...([
+    ['thornwhip', 'Thornwhip', ['grass'], 'stop', 'earth', 'Vines from grass: may Stop.'],
+    ['shearwind', 'Shearwind', ['grass'], 'disable', 'wind', 'Cutting wind over grass: may Disable.'],
+    ['gale', 'Gale', ['grass', 'soil'], 'slow', 'wind', 'A gust off open ground: may Slow.'],
+    ['sinkhole', 'Sinkhole', ['soil', 'sand'], 'immobilize', 'earth', 'Ground gives way: may Immobilize.'],
+    ['tremor', 'Tremor', ['stone', 'soil'], 'confuse', 'earth', 'Local quake: may Confuse.'],
+    ['stoneShape', 'Stone Shape', ['stone'], 'petrify', 'earth', 'Rock grips the target: may Petrify.'],
+    ['gritStorm', 'Grit Storm', ['sand'], 'blind', 'wind', 'Whipped sand: may Blind.'],
+    ['mire', 'Mire', ['sand', 'swamp'], 'doom', 'water', 'Sucking sand: may Doom.'],
+    ['torrent', 'Torrent', ['water'], 'frog', 'water', 'A water surge: may Frog.'],
+    ['whiteout', 'Whiteout', ['snow'], 'silence', 'ice', 'Blinding snow: may Silence.'],
+  ] as const).map(([id, name, terrain, status, el, desc]) => A({
+    id, name, job: 'wayshaper', jp: 150, desc: `${desc} Damage (PA+2)/2 x MA.`, range: 5, aoe: 1, vert: 1, target: 'enemy', terrain: [...terrain],
+    effects: [{ kind: 'physical', formula: 'elemental', element: el }, { kind: 'addStatus', status: [status], hit: { base: 'flat', y: 25 } }],
+  })),
+  P('reaction', 'counterFlood', 'Earthen Reply', 'wayshaper', 300, 'Brave% chance to answer an attack with a Terrain strike.'),
+  P('support', 'attackUp', 'Might', 'wayshaper', 400, 'Physical damage dealt x4/3.'),
+  P('movement', 'anyGround', 'Surefoot', 'wayshaper', 220, 'Ignore terrain penalties.'),
+
+  // ---- Skylancer: Leap (range upgrades are learned separately) ----
+  A({ id: 'leap', name: 'Leap', job: 'skylancer', jp: 0, hidden: true, desc: 'Leap off the field and crash down later. Range and height from learned Reach/Height.', range: 1, aoe: 0, vert: 1, target: 'enemy', leap: true, effects: [{ kind: 'physical', formula: 'leap' }] }),
+  ...([[2, 150], [3, 350], [4, 550], [5, 800], [8, 1100]] as const).map(([r, jp]) => A({ id: `leapReach${r}`, name: `Reach ${r}`, job: 'skylancer', jp, hidden: true, desc: `Leap horizontal range ${r}.`, range: r, aoe: 0, vert: 0, target: 'enemy', effects: [] })),
+  ...([[2, 100], [3, 250], [4, 400], [5, 550], [6, 800], [7, 1000], [8, 1200]] as const).map(([v, jp]) => A({ id: `leapHeight${v}`, name: `Height ${v}`, job: 'skylancer', jp, hidden: true, desc: `Leap vertical reach ${v}.`, range: 0, aoe: 0, vert: v, target: 'enemy', effects: [] })),
+  P('reaction', 'dragonSpirit', 'Wyrm Spirit', 'skylancer', 560, 'Brave% chance to gain Reraise when hit.'),
+  P('support', 'equipSpear', 'Polearm Training', 'skylancer', 400, 'Equip polearms in any job.'),
+  P('movement', 'ignoreHeight', 'Skystep', 'skylancer', 700, 'Ignore height when moving.'),
+
+  // ---- Bladesworn: Unsheathe (MA x Q, no Faith, centered on self) ----
+  ...([
+    ['crimsonOath', 'Crimson Oath', 100, 'dmg', 8, 'Spirit strike on nearby foes.'],
+    ['ironVow', 'Iron Vow', 180, 'dmg', 12, 'Heavier strike on nearby foes.'],
+    ['gravetide', 'Gravetide', 260, 'mp', 16, 'Cut the MP of nearby foes.'],
+    ['mercyEdge', 'Mercy Edge', 340, 'heal', 20, 'Heal nearby allies.'],
+    ['cloudcleaver', 'Cloudcleaver', 420, 'slow', 20, 'Damage and may Slow nearby foes.'],
+    ['twinWard', 'Twin Ward', 500, 'ward', 0, 'Protect and Shell on nearby allies.'],
+    ['wailingBlade', 'Wailing Blade', 580, 'confuse', 24, 'Damage and may Confuse nearby foes.'],
+    ['longReach', 'Long Reach', 660, 'dmg', 28, 'A cut that travels far (range 4).'],
+    ['dawnbringer', 'Dawnbringer', 740, 'haste', 0, 'Regen and Haste on nearby allies.'],
+    ['finalVerdict', 'Final Verdict', 820, 'dmg', 40, 'The great blade\'s judgement.'],
+  ] as const).map(([id, name, jp, kind, q, desc]) => {
+    const allies = kind === 'heal' || kind === 'ward' || kind === 'haste';
+    const effects: Effect[] =
+      kind === 'dmg' ? [{ kind: 'magicDamage', q, nofaith: true }] :
+      kind === 'mp' ? [{ kind: 'drain', stat: 'mp', pct: -q, hit: { base: 'flat', y: 100 } }] :
+      kind === 'heal' ? [{ kind: 'magicHeal', q, nofaith: true }] :
+      kind === 'slow' ? [{ kind: 'magicDamage', q, nofaith: true }, { kind: 'addStatus', status: ['slow'], hit: { base: 'flat', y: 50 } }] :
+      kind === 'confuse' ? [{ kind: 'magicDamage', q, nofaith: true }, { kind: 'addStatus', status: ['confuse'], hit: { base: 'flat', y: 50 } }] :
+      kind === 'ward' ? [{ kind: 'addStatus', status: ['protect', 'shell'], hit: { base: 'flat', y: 100 } }] :
+      [{ kind: 'addStatus', status: ['regen', 'haste'], hit: { base: 'flat', y: 100 } }];
+    return A({ id, name, job: 'bladesworn', jp, desc, range: id === 'longReach' ? 4 : 0, aoe: id === 'longReach' ? 1 : 2, vert: 3, target: allies ? 'ally' : 'enemy', smart: allies ? 'allies' : 'foes', effects });
+  }),
+  P('reaction', 'catchBlade', 'Catch Blade', 'bladesworn', 700, 'Brave% chance to catch melee attacks barehanded.'),
+  P('support', 'twoHands', 'Two-Handed Grip', 'bladesworn', 900, 'Without a shield, weapon power doubles.'),
+  P('movement', 'waterStride', 'Water Stride', 'bladesworn', 300, 'Walk on water.'),
+
+  // ---- Shadowblade: Hurl (Speed x WP of the thrown item, range = Move) ----
+  ...([
+    ['hurlStar', 'Hurl Star', 'shuriken', 4, 50, 'none'], ['hurlFangstar', 'Hurl Fangstar', 'fangstar', 7, 100, 'none'], ['hurlMoonstar', 'Hurl Moonstar', 'moonstar', 10, 200, 'none'],
+    ['hurlFirebomb', 'Hurl Firebomb', 'firebomb', 8, 70, 'fire'], ['hurlFrostbomb', 'Hurl Frostbomb', 'frostbomb', 8, 70, 'ice'], ['hurlStormbomb', 'Hurl Stormbomb', 'stormbomb', 8, 70, 'lightning'],
+  ] as const).map(([id, name, item, wp, jp, el]) => A({ id, name, job: 'shadowblade', jp, desc: `Throw a ${name.slice(5)} (WP ${wp}) up to Move tiles away.`, item, range: 'move', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'physical', formula: 'throw', wp, element: el }] })),
+  P('reaction', 'abandon', 'Vanish Step', 'shadowblade', 200, 'Evasion doubled.'),
+  P('support', 'twoSwords', 'Twin Fangs', 'shadowblade', 900, 'Attack strikes twice.'),
+
+  // ---- Numerist: Reckoning (pick a gauge and a factor, then any learned spell) ----
+  ...([['gaugeCt', 'Gauge: Charge', 250], ['gaugeLevel', 'Gauge: Level', 350], ['gaugeExp', 'Gauge: Experience', 200], ['gaugeHeight', 'Gauge: Height', 250],
+       ['factorPrime', 'Factor: Prime', 300], ['factor5', 'Factor: 5', 200], ['factor4', 'Factor: 4', 400], ['factor3', 'Factor: 3', 600]] as const)
+    .map(([id, name, jp]) => A({ id, name, job: 'numerist', jp, hidden: true, desc: id.startsWith('gauge') ? 'A stat Reckoning can test.' : 'A divisor Reckoning can test.', range: 0, aoe: 0, vert: 0, target: 'any', effects: [] })),
+  P('reaction', 'damageSplit', 'Even Split', 'numerist', 300, 'Brave% chance to halve damage and return the rest.'),
+  P('support', 'expBoost', 'EXP Boost', 'numerist', 350, 'EXP earned x1.5.'),
+  P('movement', 'movePlus3', 'Stride +3', 'numerist', 1000, 'Move +3.'),
+
+  // ---- Troubadour: Ballad (map-wide, repeats until the singer's next turn) ----
+  A({ id: 'lifeBallad', name: 'Ballad of Life', job: 'troubadour', jp: 100, desc: 'Allies recover HP (MA x3) each verse.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'magicHeal', q: 3, nofaith: true }] }),
+  A({ id: 'manaBallad', name: 'Ballad of Mana', job: 'troubadour', jp: 100, desc: 'Allies recover MP each verse.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'item', mp: 10 }] }),
+  A({ id: 'swiftBallad', name: 'Swift Refrain', job: 'troubadour', jp: 100, desc: '50%: allies Speed +1 each verse.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'speed', amount: 1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'warBallad', name: 'War Chant', job: 'troubadour', jp: 100, desc: '50%: allies PA +1 each verse.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'pa', amount: 1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'arcaneBallad', name: 'Arcane Air', job: 'troubadour', jp: 100, desc: '50%: allies MA +1 each verse.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'ma', amount: 1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'namelessBallad', name: 'Wordless Hymn', job: 'troubadour', jp: 100, desc: 'Allies may gain a random blessing.', speed: 10, range: 0, aoe: 0, vert: 0, target: 'ally', smart: 'allies', mapWide: true, repeat: true, effects: [{ kind: 'randomStatus', pool: ['reraise', 'regen', 'protect', 'shell', 'haste'], hit: { base: 'flat', y: 50 } }] }),
+  P('reaction', 'maSave', 'Muse\'s Spark', 'troubadour', 450, 'Brave% chance to gain MA +1 when hit.'),
+  P('movement', 'fly', 'Wingstep', 'troubadour', 1200, 'Fly over units and any height.'),
+
+  // ---- Dervish: Dance (map-wide on foes, repeats) ----
+  A({ id: 'hexDance', name: 'Hex Dance', job: 'dervish', jp: 100, desc: 'Foes lose MP each measure.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'drain', stat: 'mp', pct: -10, hit: { base: 'flat', y: 100 } }] }),
+  A({ id: 'bladeDance', name: 'Blade Dance', job: 'dervish', jp: 100, desc: 'Foes take damage each measure.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'drain', stat: 'hp', pct: -8, hit: { base: 'flat', y: 100 } }] }),
+  A({ id: 'leadenDance', name: 'Leaden Steps', job: 'dervish', jp: 100, desc: '50%: foes Speed -1.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'speed', amount: -1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'wiltDance', name: 'Wilting Reel', job: 'dervish', jp: 100, desc: '50%: foes PA -1.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'pa', amount: -1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'dullDance', name: 'Dulling Waltz', job: 'dervish', jp: 100, desc: '50%: foes MA -1.', speed: 17, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'buff', stat: 'ma', amount: -1, hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'namelessDance', name: 'Wordless Dance', job: 'dervish', jp: 100, desc: 'Foes may suffer a random ailment.', speed: 10, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, repeat: true, effects: [{ kind: 'randomStatus', pool: ['blind', 'silence', 'confuse', 'frog', 'slow', 'stop', 'sleep', 'berserk'], hit: { base: 'flat', y: 50 } }] }),
+  A({ id: 'lastDance', name: 'Final Step', job: 'dervish', jp: 900, desc: 'Foes\' CT drops to 0.', speed: 6, range: 0, aoe: 0, vert: 0, target: 'enemy', smart: 'foes', mapWide: true, effects: [{ kind: 'setCt', value: 0, hit: { base: 'flat', y: 34 } }] }),
+  P('reaction', 'paSave', 'Adrenaline', 'dervish', 450, 'Brave% chance to gain PA +1 when hit.'),
+  P('movement', 'flyDancer', 'Wingstep', 'dervish', 1200, 'Fly over units and any height.'),
 ];
 
 export const ABILITY = Object.fromEntries(ABILITIES.map((a) => [a.id, a])) as Record<string, Ability>;
@@ -154,5 +352,6 @@ export const ITEM_NAMES: Record<string, string> = {
   tonic: 'Tonic', strongTonic: 'Strong Tonic', grandTonic: 'Grand Tonic', manaDraught: 'Mana Draught', strongDraught: 'Strong Draught',
   panacea: 'Panacea', antivenom: 'Antivenom', clearsight: 'Clearsight Drops', voiceLeaf: 'Voice Leaf', trueformBalm: 'Trueform Balm',
   cureAll: 'Cure-All', emberFeather: 'Ember Feather',
+  shuriken: 'Star', fangstar: 'Fangstar', moonstar: 'Moonstar', firebomb: 'Firebomb', frostbomb: 'Frostbomb', stormbomb: 'Stormbomb',
 };
-export const STARTING_PACK: Record<string, number> = { tonic: 8, strongTonic: 2, manaDraught: 3, antivenom: 3, clearsight: 2, voiceLeaf: 2, emberFeather: 3, cureAll: 1 };
+export const STARTING_PACK: Record<string, number> = { tonic: 8, strongTonic: 2, manaDraught: 3, antivenom: 3, clearsight: 2, voiceLeaf: 2, emberFeather: 3, cureAll: 1, shuriken: 6, firebomb: 2 };

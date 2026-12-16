@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 
-export interface MapData { name: string; width: number; depth: number; heights: number[][] }
+export interface MapData { name: string; width: number; depth: number; heights: number[][]; terrain?: string; terrainRows?: string[] }
+
+const TOP: Record<string, [number, number, number]> = { g: [0.25, 0.55, 0.25], d: [0.5, 0.38, 0.22], s: [0.5, 0.5, 0.52], a: [0.78, 0.7, 0.45], w: [0.2, 0.4, 0.7], n: [0.9, 0.92, 0.95] };
 
 const STEP = 0.5; // one height unit = half a tile, like the jump scale
 
@@ -14,7 +16,8 @@ export function buildTerrain(map: MapData): THREE.Group {
       const height = (h + 1) * STEP;
       const geo = new THREE.BoxGeometry(1, height, 1);
       const shade = 0.45 + h * 0.08 + ((x + z) % 2) * 0.04;
-      const top = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.25 * shade, 0.55 * shade, 0.25 * shade) });
+      const [r, gr, b] = TOP[map.terrainRows?.[z][x] ?? 'g'] ?? TOP.g;
+      const top = new THREE.MeshLambertMaterial({ color: new THREE.Color(r * shade * 1.4, gr * shade * 1.4, b * shade * 1.4) });
       // BoxGeometry face order: +x, -x, +y, -y, +z, -z
       const mesh = new THREE.Mesh(geo, [side, side, top, side, side, side]);
       mesh.position.set(x, height / 2, z);

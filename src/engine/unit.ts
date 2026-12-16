@@ -32,8 +32,14 @@ export interface Unit extends ClockUnit {
   charge: Charge | null;
 }
 
-export const isActive = (u: Unit) => u.deathCount === null && !u.crystal;
 export const has = (u: Unit, s: StatusId) => (u.statuses[s] ?? 0) > 0;
+/** Alive, on the field and not petrified. */
+export const isActive = (u: Unit) => u.deathCount === null && !u.crystal && !has(u, 'petrify');
+/** The side a unit currently fights for (Charm flips it). */
+export const side = (u: Unit): Team => (has(u, 'charm') ? (u.team === 'player' ? 'enemy' : 'player') : u.team);
+/** Units the player can't command this turn. */
+export const uncontrollable = (u: Unit) => has(u, 'berserk') || has(u, 'confuse') || has(u, 'charm') || u.brave < 10;
+export const faithOf = (u: Unit) => (has(u, 'devout') ? 100 : has(u, 'atheist') ? 0 : u.faith);
 
 export function unitFromCharacter(c: Character, id: number, team: Team, x: number, y: number, fx = 0, fy = 1): Unit {
   const d = derived(c);
@@ -42,7 +48,7 @@ export function unitFromCharacter(c: Character, id: number, team: Team, x: numbe
     maxHp: d.maxHp, hp: d.maxHp, maxMp: d.maxMp, mp: d.maxMp, pa: d.pa, ma: d.ma, speed: d.speed,
     brave: c.brave, faith: c.faith, move: d.move, jump: d.jump, classEv: d.classEv,
     shieldEv: c.shieldEv, accessoryEv: 0, weapon: c.weapon,
-    x, y, fx, fy, ct: 0, deathCount: null, crystal: false, statuses: {}, charge: null,
+    x, y, fx, fy, ct: 0, deathCount: null, crystal: false, statuses: c.movement === 'floatMove' ? { float: Infinity } : {}, charge: null,
   };
 }
 

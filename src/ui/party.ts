@@ -23,7 +23,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
 
     root.innerHTML = `
-      <div class="ptop"><h2>Company</h2><div class="pack">${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAMES[k] ?? k} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
+      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil ?? 0} coin</b>${data.stash?.length ? ` · Stash: ${data.stash.map((w) => w.name).join(', ')}` : ''} · ${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAMES[k] ?? k} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
       <div class="pbody">
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
@@ -46,11 +46,11 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
             </div>`;
           }).join('')}</div>
           <h4>${JOB[browseJob].name} abilities <small>${JOB[browseJob].command} · JP ${c.jobs[browseJob]?.jp ?? 0} · ${nextJp(browseJob)}</small></h4>
-          <div class="abils">${ABILITIES.filter((a) => a.job === browseJob).map((a) => {
+          <div class="abils">${ABILITIES.filter((a) => a.job === browseJob && a.jp > 0).map((a) => {
             const known = c.learned.includes(a.id);
             const extra = a.kind === 'action' ? [a.mp ? `MP ${a.mp}` : '', a.speed ? `CT ${Math.ceil(100 / a.speed)}` : '', a.item ? 'item' : ''].filter(Boolean).join(' · ') : a.kind;
             return `<div class="ab ${known ? 'known' : ''}" title="${a.desc}"><b>${a.name}</b> <small>${extra}</small><span>${known ? 'Learned' : `<button data-learn="${a.id}" ${canLearn(c, a.id) ? '' : 'disabled'}>${a.jp} JP</button>`}</span><div class="desc">${a.desc}</div></div>`;
-          }).join('') || '<i>This job\'s abilities arrive in a later update.</i>'}</div>
+          }).join('') || '<i>Mirrors learn nothing: they echo every ally\'s action automatically, free of MP and items.</i>'}</div>
         </div>
       </div>`;
 

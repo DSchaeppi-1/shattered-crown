@@ -73,7 +73,10 @@ export class UnitSprite {
     this.sprite.position.y = down ? 0.3 : 0.62;
     this.sprite.material.opacity = u.crystal ? 0 : 1;
     this.sprite.material.transparent = true;
-    this.obj.visible = !u.crystal;
+    const st = u.statuses;
+    this.sprite.material.color.set(st.petrify ? 0x8a8a8a : st.frog ? 0x7fd67f : st.stop ? 0x9db7ff : st.charm ? 0xff9de0 : 0xffffff);
+    this.sprite.position.y += st.float ? 0.25 : 0;
+    this.obj.visible = !u.crystal && !st.airborne;
     this.arrow.visible = !down;
   }
 

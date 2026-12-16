@@ -40,8 +40,8 @@ export function derived(c: Character) {
     maxHp: stat(c.raw.hp, job.mult.hp), maxMp: stat(c.raw.mp, job.mult.mp), speed: stat(c.raw.speed, job.mult.speed),
     pa: stat(c.raw.pa, job.mult.pa), ma: stat(c.raw.ma, job.mult.ma), move: job.move, jump: job.jump, classEv: job.cev,
   };
-  if (c.movement === 'movePlus1') s.move += 1;
-  if (c.movement === 'jumpPlus1') s.jump += 1;
+  const mv: Record<string, [number, number]> = { movePlus1: [1, 0], movePlus2: [2, 0], movePlus3: [3, 0], jumpPlus1: [0, 1], jumpPlus2: [0, 2] };
+  if (c.movement && mv[c.movement]) { s.move += mv[c.movement][0]; s.jump += mv[c.movement][1]; }
   return s;
 }
 

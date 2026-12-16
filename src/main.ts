@@ -3,12 +3,12 @@ import mapJson from './data/maps/proving-grounds.json';
 import { type MapData } from './render/terrain';
 import { BattleScene } from './render/scene';
 import { UnitSprite } from './render/sprites';
-import { Battle, getAction, type BattleEvent, type Outcome } from './engine/battle';
+import { Battle, FACTORS, GAUGES, getAction, type BattleEvent, type Command, type Outcome } from './engine/battle';
 import { planTurn } from './engine/ai';
 import { key, type Tile } from './engine/grid';
-import { isActive, type Unit } from './engine/unit';
+import { has, isActive, uncontrollable, type Unit } from './engine/unit';
 import { battleUnits } from './data/roster';
-import { ticksFor, type ActionAbility } from './data/abilities';
+import { ABILITY, type ActionAbility } from './data/abilities';
 import { JOB } from './data/jobs';
 import { load, save, reset, type SaveData } from './game/save';
 import { openParty } from './ui/party';
@@ -58,7 +58,14 @@ function setupBattle() {
 function finish() {
   mode = 'over';
   hud.menu(null);
-  if (battle.outcome === 'victory') data.battlesWon++;
+  if (battle.outcome === 'victory') {
+    data.battlesWon++;
+    const { gil, weapons, recruits } = battle.loot;
+    data.gil = (data.gil ?? 0) + gil;
+    data.stash = [...(data.stash ?? []), ...weapons];
+    for (const c of recruits) if (!data.company.includes(c)) { c.id = `c${Date.now().toString(36)}${data.company.length}`; data.company.push(c); }
+    hud.log(`Spoils: ${gil} coin${weapons.length ? `, ${weapons.map((w) => w.name).join(', ')}` : ''}${recruits.length ? `; ${recruits.map((r) => r.name).join(', ')} joined the company` : ''}.`);
+  }
   save(data);
   hud.banner(battle.outcome === 'victory' ? 'Victory' : 'Defeat', [
     { label: 'Company', onClick: () => { hud.hideBanner(); openParty(data, prep, () => save(data)); } },
@@ -91,7 +98,7 @@ function describe(r: Outcome): string {
 function onEvent(e: BattleEvent) {
   switch (e.type) {
     case 'move': anims.push(sprites.get(e.unit.id)!.walk(e.path)); break;
-    case 'charge': hud.log(`${e.unit.name} begins ${e.ability.name} (${ticksFor(e.ability)} ticks).`); break;
+    case 'charge': hud.log(`${e.unit.name} begins ${e.ability.name} (${battle.chargeTicks(e.unit, e.ability)} ticks).`); break;
     case 'action': {
       const s = sprites.get(e.unit.id)!;
       const physical = e.ability.effects.some((x) => x.kind === 'physical');
@@ -130,7 +137,7 @@ async function advance() {
   if (!u) return finish();
   hud.showActive(u);
   hud.showTurns(battle.turnOrder(10), battle.units.filter((x) => x.charge));
-  if (u.team === 'enemy') return enemyTurn(u);
+  if (u.team === 'enemy' || uncontrollable(u)) return enemyTurn(u);
   playerMenu();
 }
 
@@ -142,7 +149,6 @@ async function enemyTurn(u: Unit) {
   if (plan.ability && !battle.outcome) {
     const ab = getAction(plan.ability);
     scene.clearHighlights(); scene.highlight(battle.areaTiles(ab, plan.tx!, plan.ty!), 'attack');
-    hud.log(`${u.name}: ${ab.name}`);
     await sleep(300);
     battle.use(plan.ability, plan.tx!, plan.ty!); await flush();
   }
@@ -163,10 +169,10 @@ function playerMenu() {
   hud.showActive(u);
   if (battle.locked) return enter('facing');
   const items: hud.MenuItem[] = [
-    { label: 'Move', disabled: battle.moved, onClick: () => enter('move') },
+    { label: 'Move', disabled: battle.moved || has(u, 'immobilize'), onClick: () => enter('move') },
     { label: 'Attack', disabled: battle.acted || !!battle.blocked(u, getAction('attack')), onClick: () => startTarget(getAction('attack')) },
   ];
-  for (const cmd of battle.commands(u)) items.push({ label: cmd.label, disabled: battle.acted, onClick: () => commandMenu(cmd.label, cmd.abilities) });
+  for (const cmd of battle.commands(u)) items.push({ label: cmd.label, disabled: battle.acted || has(u, 'disable'), onClick: () => (cmd.reckoning ? reckonMenu(cmd) : commandMenu(cmd.label, cmd.abilities)) });
   items.push({ label: 'Wait', onClick: () => enter('facing') });
   hud.menu(items, `${u.name} · ${JOB[u.job].name}`);
 }
@@ -176,11 +182,28 @@ function commandMenu(label: string, list: ActionAbility[]) {
   hud.menu([
     ...list.map((a) => {
       const why = battle.blocked(u, a);
-      const sub = [a.mp ? `${a.mp}MP` : '', a.speed ? `CT${ticksFor(a)}` : '', a.item ? `×${battle.pack[a.item] ?? 0}` : ''].filter(Boolean).join(' ');
+      const sub = [a.mp ? `${battle.mpCost(u, a)}MP` : '', battle.chargeTicks(u, a) ? `CT${battle.chargeTicks(u, a)}` : '', a.item ? `×${battle.pack[a.item] ?? 0}` : ''].filter(Boolean).join(' ');
       return { label: a.name, sub, disabled: !!why, title: why ?? a.desc, onClick: () => startTarget(a) };
     }),
     { label: 'Back', onClick: playerMenu },
   ], label);
+}
+
+/** Reckoning: gauge -> factor -> spell, then it resolves at once on every matching unit. */
+function reckonMenu(cmd: Command) {
+  const u = battle.active!;
+  const gauges = Object.keys(GAUGES).filter((g) => u.char.learned.includes(g)) as (keyof typeof GAUGES)[];
+  const factors = Object.keys(FACTORS).filter((f) => u.char.learned.includes(f)) as (keyof typeof FACTORS)[];
+  hud.menu([...gauges.map((g) => ({ label: GAUGES[g], onClick: () => hud.menu([
+    ...factors.map((f) => ({ label: FACTORS[f], onClick: () => hud.menu([
+      ...cmd.abilities.map((sp) => ({ label: sp.name, title: sp.desc, onClick: async () => {
+        mode = 'busy'; battle.reckon(sp.id, g, f); await flush();
+        if (battle.outcome) return finish();
+        return battle.moved ? enter('facing') : playerMenu();
+      } })),
+      { label: 'Back', onClick: () => reckonMenu(cmd) }], `${GAUGES[g]} ÷ ${FACTORS[f]}: choose a spell`) })),
+    { label: 'Back', onClick: () => reckonMenu(cmd) }], `${GAUGES[g]}: choose a factor`) })),
+    { label: 'Back', onClick: playerMenu }], 'Reckoning: choose a gauge');
 }
 
 function startTarget(a: ActionAbility) {
@@ -237,7 +260,7 @@ function hover(t: Tile | null) {
     scene.highlight([...selectable].map((k) => { const [x, y] = k.split(',').map(Number); return { x, y }; }), 'attack');
     scene.highlight(battle.areaTiles(targeting, t.x, t.y), 'cursor');
     const shown = unit && hits.includes(unit) ? unit : hits[0];
-    const extra = hits.length > 1 ? `<div class="small">${hits.length} units in area${targeting.speed ? ` · resolves in ${ticksFor(targeting)} ticks` : ''}</div>` : '';
+    const extra = hits.length > 1 ? `<div class="small">${hits.length} units in area${battle.chargeTicks(a, targeting) ? ` · resolves in ${battle.chargeTicks(a, targeting)} ticks` : ''}</div>` : '';
     hud.showTarget(shown ?? null, shown ? battle.preview(a, shown, targeting) : undefined, extra);
     return;
   }
@@ -261,5 +284,5 @@ document.getElementById('rotL')!.onclick = () => scene.rotate(-1);
 document.getElementById('rotR')!.onclick = () => scene.rotate(1);
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance };
+(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY };
 prep();
