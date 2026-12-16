@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+
+export interface MapData { name: string; width: number; depth: number; heights: number[][] }
+
+const STEP = 0.5; // one height unit = half a tile, like the jump scale
+
+/** Build a tile mesh: one column per tile, top colored by height. */
+export function buildTerrain(map: MapData): THREE.Group {
+  const g = new THREE.Group();
+  const side = new THREE.MeshLambertMaterial({ color: 0x6b5638 });
+  for (let z = 0; z < map.depth; z++) {
+    for (let x = 0; x < map.width; x++) {
+      const h = map.heights[z][x];
+      const height = (h + 1) * STEP;
+      const geo = new THREE.BoxGeometry(1, height, 1);
+      const shade = 0.45 + h * 0.08 + ((x + z) % 2) * 0.04;
+      const top = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.25 * shade, 0.55 * shade, 0.25 * shade) });
+      // BoxGeometry face order: +x, -x, +y, -y, +z, -z
+      const mesh = new THREE.Mesh(geo, [side, side, top, side, side, side]);
+      mesh.position.set(x, height / 2, z);
+      mesh.userData = { x, z, h };
+      g.add(mesh);
+    }
+  }
+  return g;
+}
+
+export function tileTop(map: MapData, x: number, z: number): THREE.Vector3 {
+  return new THREE.Vector3(x, (map.heights[z][x] + 1) * STEP, z);
+}
