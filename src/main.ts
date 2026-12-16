@@ -21,6 +21,12 @@ import { openParty } from './ui/party';
 import { openShop } from './ui/shop';
 import { ITEM_NAME } from './data/items';
 import * as hud from './ui/hud';
+import { Effects } from './render/fx';
+import { fxFor, type FxKind } from './render/fxkind';
+import { tileTop } from './render/terrain';
+import { sfx, playMusic, unlockAudio, musicPlaying, audioReady } from './audio/audio';
+import { settings, scaled, onSettings } from './game/settings';
+import { openSettings, toggleMute } from './ui/settings';
 
 type Mode = 'busy' | 'menu' | 'move' | 'target' | 'facing' | 'over' | 'prep';
 
@@ -38,6 +44,7 @@ let targeting: ActionAbility | null = null;
 const anims: Promise<void>[] = [];
 
 scene.onTick(() => { for (const s of sprites.values()) s.refresh(scene.camera); });
+const fx = new Effects(scene);
 
 // ------------------------------------------------------------ flow
 function clearField() {
@@ -47,6 +54,8 @@ function clearField() {
   for (const s of sprites.values()) scene.scene.remove(s.obj);
   sprites = new Map();
   scene.clearHighlights();
+  fx.clear();
+  gearTop.style.display = 'none';
 }
 
 function title() {
@@ -56,10 +65,13 @@ function title() {
     { label: 'New game', onClick: () => { if (!hasSave() || confirm('Start a new game? Your current save will be replaced.')) { hud.hideBanner(); data = reset(); world(); } } },
   ];
   hud.banner('Shattered Crown', buttons, 'An original tactics tale of the Marrow Valley.');
+  playMusic('title');
 }
 
 function world() {
   clearField();
+  playMusic('world');
+  gearTop.style.display = 'block';
   openWorld(data, {
     story: (def) => prepare(def, false),
     patrol: (loc) => prepare(patrolDef(loc), true),
@@ -117,10 +129,11 @@ async function begin(def: StoryBattle, patrol: boolean) {
   setupBattle(setup, seed);
   const goal = patrol ? 'Rout the patrol.' : def.goal;
   if (!patrol) {
+    playMusic('title');
     const opens = BATTLES.find((b) => b.chapter === def.chapter) === def;
     await playScene(def.intro, opens ? CHAPTERS[def.chapter] : def.title);
   }
-  hud.banner(patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title, [{ label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log(goal); advance(); } }], goal);
+  hud.banner(patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title, [{ label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log(goal); playMusic(battle.objective.kind === 'leader' ? 'boss' : 'battle'); advance(); } }], goal);
 }
 
 function setupBattle(setup: BattleSetup, seed: number) {
@@ -142,6 +155,7 @@ function finish() {
   mode = 'over';
   hud.menu(null);
   const { def, patrol } = current!;
+  playMusic(battle.outcome === 'victory' ? 'victory' : 'defeat');
   if (battle.outcome === 'victory') {
     data.battlesWon++;
     const { gil, items, recruits } = battle.loot;
@@ -199,35 +213,85 @@ function describe(r: Outcome): string {
 
 function onEvent(e: BattleEvent) {
   switch (e.type) {
-    case 'move': anims.push(sprites.get(e.unit.id)!.walk(e.path)); break;
-    case 'charge': hud.log(`${e.unit.name} begins ${e.ability.name} (${battle.chargeTicks(e.unit, e.ability)} ticks).`); break;
-    case 'action': {
-      const s = sprites.get(e.unit.id)!;
-      const physical = e.ability.effects.some((x) => x.kind === 'physical');
-      const anim = physical && (e.tx !== e.unit.x || e.ty !== e.unit.y) ? s.lunge(Math.sign(e.tx - e.unit.x), Math.sign(e.ty - e.unit.y)) : Promise.resolve();
-      anims.push(anim.then(() => {
-        const label = e.reaction ? `${e.reaction}! ` : '';
-        hud.log(`${label}${e.unit.name} — ${e.ability.name}: ${e.results.map(describe).join('; ') || 'no targets'}`);
-        e.results.forEach((r, i) => {
-          const d = i * 120;
-          if (r.miss) return popupAt(r.target, r.text ?? 'Miss', '#cfd8ff', d);
-          if (r.hp) popupAt(r.target, `${Math.abs(r.hp)}`, r.hp < 0 ? (r.text === 'Critical' ? '#ffd34d' : '#ffffff') : '#7dffb0', d);
-          else if (r.added?.length) popupAt(r.target, r.added.join(' '), '#ffb86b', d);
-          else if (r.text) popupAt(r.target, r.text, '#ffe066', d);
-          else if (r.removed?.length) popupAt(r.target, 'Cured', '#7dffb0', d);
-          else if (r.mp) popupAt(r.target, `${r.mp} MP`, '#8fb6ff', d);
-        });
-      }).then(() => sleep(350)));
+    case 'move': anims.push(sprites.get(e.unit.id)!.walk(e.path, () => sfx('step'))); break;
+    case 'charge': {
+      hud.log(`${e.unit.name} begins ${e.ability.name} (${battle.chargeTicks(e.unit, e.ability)} ticks).`);
+      const k = fxFor(e.ability, e.unit.weapon.type, e.unit.weapon.element);
+      anims.push(Promise.resolve().then(() => { sfx(e.ability.leap ? 'leap' : 'charge'); fx.cast(k, tileAt(e.unit.x, e.unit.y)); }).then(() => sleep(300)));
       break;
     }
-    case 'status': hud.log(`${e.unit.name}: ${e.text}${e.hp ? ` (${e.hp > 0 ? '+' : ''}${e.hp})` : ''}`); popupAt(e.unit, e.hp ? `${Math.abs(e.hp)}` : e.text, e.hp && e.hp > 0 ? '#7dffb0' : '#ffb86b'); break;
-    case 'levelUp': hud.log(`${e.unit.name} reached level ${e.unit.level}!`); popupAt(e.unit, 'Level up', '#7dffb0', 400); break;
-    case 'crystal': hud.log(`${e.unit.name} has crystallized.`); break;
+    case 'action': anims.push(playAction(e).then(() => sleep(300))); break;
+    case 'status': {
+      hud.log(`${e.unit.name}: ${e.text}${e.hp ? ` (${e.hp > 0 ? '+' : ''}${e.hp})` : ''}`);
+      popupAt(e.unit, e.hp ? `${Math.abs(e.hp)}` : e.text, e.hp && e.hp > 0 ? '#7dffb0' : '#ffb86b');
+      const at = tileAt(e.unit.x, e.unit.y);
+      if (e.text === 'Reraise') { sfx('revive'); fx.impact(fxKind('revive'), at); }
+      else if (e.hp && e.hp > 0) { sfx('heal'); fx.impact(fxKind('heal'), at); }
+      else if (e.hp && e.hp < 0) { sfx('poison'); sprites.get(e.unit.id)?.flash(0x8bd650); }
+      break;
+    }
+    case 'levelUp': hud.log(`${e.unit.name} reached level ${e.unit.level}!`); popupAt(e.unit, 'Level up', '#7dffb0', 400); setTimeout(() => { sfx('levelUp'); fx.levelUp(tileAt(e.unit.x, e.unit.y)); }, 400); break;
+    case 'crystal': hud.log(`${e.unit.name} has crystallized.`); sfx('crystal'); fx.impact(fxKind('buff', 0x8fe8ff), tileAt(e.unit.x, e.unit.y)); break;
     case 'turn': case 'end': break;
   }
 }
 
 async function flush() { while (anims.length) await anims.shift(); }
+
+const tileAt = (x: number, y: number) => tileTop(map, x, y);
+const fxKind = (style: FxKind['style'], color = 0xfff6d0): FxKind => ({ style, element: 'none', color, sound: 'heal', projectile: false });
+
+/** Animate one resolved action: wind-up, projectile or lunge, impacts, then numbers. */
+async function playAction(e: Extract<BattleEvent, { type: 'action' }>) {
+  const s = sprites.get(e.unit.id)!;
+  const k = fxFor(e.ability, e.unit.weapon.type, e.unit.weapon.element);
+  const from = tileAt(e.unit.x, e.unit.y).add(new THREE.Vector3(0, 0.7, 0));
+  const targets = e.results.length ? e.results.map((r) => r.target) : [];
+  const center = tileAt(e.tx, e.ty);
+  const dx = Math.sign(e.tx - e.unit.x), dy = Math.sign(e.ty - e.unit.y);
+  const self = e.tx === e.unit.x && e.ty === e.unit.y;
+
+  if (k.style === 'melee' || k.style === 'punch' || (k.style === 'strike' && !k.projectile)) {
+    if (!self) await s.lunge(dx, dy);
+  } else if (k.projectile) {
+    if (!self) void s.lunge(-dx * 0.3, -dy * 0.3);
+    sfx(k.sound === 'slash' ? 'throw' : k.style === 'arrow' || k.style === 'gun' || k.style === 'throw' ? k.sound : 'arcane');
+    const kind = k.style === 'arrow' ? 'arrow' : k.style === 'gun' ? 'bullet' : k.style === 'throw' ? 'rock' : 'wave';
+    const ends = (targets.length ? targets.map((t) => tileAt(t.x, t.y)) : [center]).slice(0, 4);
+    await Promise.all(ends.map((to) => fx.projectile(from, to.clone().add(new THREE.Vector3(0, 0.6, 0)), kind, k.color)));
+  } else {
+    fx.cast(k, tileAt(e.unit.x, e.unit.y));
+    await sleep(200);
+  }
+
+  // Impact sound once, effects on every affected unit (and the area's center for spells).
+  const hits = e.results.filter((r) => !r.miss);
+  if (hits.length || k.style === 'spell') sfx(e.results.some((r) => r.text === 'Critical') ? 'crit' : k.style === 'arrow' || k.style === 'gun' ? 'hit' : k.sound);
+  else if (e.results.length) sfx('miss');
+  if (k.style === 'spell' && !targets.some((t) => t.x === e.tx && t.y === e.ty)) fx.impact(k, center);
+  for (const r of e.results) {
+    const at = tileAt(r.target.x, r.target.y);
+    if (r.miss) continue;
+    fx.impact(r.hp && r.hp > 0 && k.style !== 'drain' ? fxKind('heal') : k, at);
+    const sp = sprites.get(r.target.id);
+    if (r.hp && r.hp < 0) sp?.flash(0xff6a5a);
+    else if (r.hp && r.hp > 0) sp?.flash(0x9fffc0);
+    if (r.ko) { setTimeout(() => { sfx('ko'); fx.ko(at); }, 250); }
+    if (r.text === 'Critical' || (r.hp && r.hp < 0 && -r.hp >= r.target.maxHp * 0.3)) scene.shake(r.text === 'Critical' ? 0.22 : 0.12);
+  }
+
+  const label = e.reaction ? `${e.reaction}! ` : '';
+  hud.log(`${label}${e.unit.name} — ${e.ability.name}: ${e.results.map(describe).join('; ') || 'no targets'}`);
+  e.results.forEach((r, i) => {
+    const d = i * 120;
+    if (r.miss) return popupAt(r.target, r.text ?? 'Miss', '#cfd8ff', d);
+    if (r.hp) popupAt(r.target, `${Math.abs(r.hp)}`, r.hp < 0 ? (r.text === 'Critical' ? '#ffd34d' : '#ffffff') : '#7dffb0', d);
+    else if (r.added?.length) popupAt(r.target, r.added.join(' '), '#ffb86b', d);
+    else if (r.text) popupAt(r.target, r.text, '#ffe066', d);
+    else if (r.removed?.length) popupAt(r.target, 'Cured', '#7dffb0', d);
+    else if (r.mp) popupAt(r.target, `${r.mp} MP`, '#8fb6ff', d);
+  });
+}
 
 async function advance() {
   mode = 'busy';
@@ -240,6 +304,7 @@ async function advance() {
   hud.showActive(u);
   hud.showTurns(battle.turnOrder(10), battle.units.filter((x) => x.charge));
   if (u.team === 'enemy' || u.guest || uncontrollable(u)) return enemyTurn(u);
+  sfx('turn');
   playerMenu();
 }
 
@@ -353,7 +418,10 @@ async function onClick(t: Tile) {
   }
 }
 
+let lastHover = '';
 function hover(t: Tile | null) {
+  const hk = t ? key(t.x, t.y) : '';
+  if (hk !== lastHover) { lastHover = hk; if (t && selectable.has(hk)) sfx('cursor'); }
   const a = battle?.active;
   const unit = t ? battle.unitAt(t.x, t.y) : undefined;
   if (mode === 'target' && a && targeting && t && selectable.has(key(t.x, t.y))) {
@@ -378,13 +446,29 @@ canvas.addEventListener('mousemove', (e) => {
 });
 canvas.addEventListener('wheel', (e) => scene.zoomBy(e.deltaY > 0 ? 1.1 : 0.9));
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'm' || e.key === 'M') toggleMute();
   if (e.key === 'q' || e.key === 'Q') scene.rotate(-1);
   if (e.key === 'e' || e.key === 'E') scene.rotate(1);
   if (e.key === 'Escape' && !battle.locked && (mode === 'move' || mode === 'target' || mode === 'facing')) playerMenu();
 });
+const gearTop = document.getElementById('gearTop')!;
+const muteBtn = document.getElementById('mute')!;
+const syncMute = () => muteBtn.classList.toggle('off', settings.muted);
+onSettings(syncMute); syncMute();
+document.getElementById('gear')!.onclick = openSettings;
+document.getElementById('gear2')!.onclick = openSettings;
+muteBtn.onclick = toggleMute;
+// Browsers allow audio only after a gesture: unlock on the first one.
+for (const ev of ['pointerdown', 'keydown'] as const) window.addEventListener(ev, unlockAudio, { capture: true });
+// Interface clicks.
+document.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest('button');
+  if (!b || b.disabled) return;
+  sfx(/^(Back|Cancel|Close|Skip|Done)/.test(b.textContent?.trim() ?? '') ? 'cancel' : 'confirm');
+}, true);
 document.getElementById('rotL')!.onclick = () => scene.rotate(-1);
 document.getElementById('rotR')!.onclick = () => scene.rotate(1);
 
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish };
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, scaled(ms / 1000) * 1000));
+(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish, fx, settings, tileAt: (x: number, y: number) => tileTop(map, x, y), audio: { musicPlaying, audioReady } };
 title();

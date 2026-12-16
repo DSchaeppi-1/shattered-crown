@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { tileTop, type MapData } from './terrain';
 import type { Unit } from '../engine/unit';
+import { scaled } from '../game/settings';
 
 /** Draw an original placeholder figure onto a canvas: cloak, head, and a weapon glyph per weapon type. */
 function drawFigure(u: Unit): HTMLCanvasElement {
@@ -36,6 +37,11 @@ export class UnitSprite {
   private arrow: THREE.Mesh;
   private bar: THREE.Mesh;
   private barBg: THREE.Mesh;
+  private aura: THREE.Mesh;
+  private crystalMesh: THREE.Mesh | null = null;
+  private fall = 0;
+  private flashColor = 0;
+  private flashUntil = 0;
 
   constructor(readonly unit: Unit, private map: MapData) {
     const tex = new THREE.CanvasTexture(drawFigure(unit));
@@ -49,7 +55,11 @@ export class UnitSprite {
     this.barBg = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.08), new THREE.MeshBasicMaterial({ color: 0x222222, depthTest: false }));
     this.bar = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.08), new THREE.MeshBasicMaterial({ color: 0x5ee07a, depthTest: false }));
     this.barBg.renderOrder = 10; this.bar.renderOrder = 11;
-    this.obj.add(this.sprite, this.arrow, this.barBg, this.bar);
+    // Charging aura: a glowing ring under units readying a spell or performance.
+    this.aura = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.44, 28).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xd8a8ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.aura.position.y = 0.03;
+    this.obj.add(this.sprite, this.arrow, this.barBg, this.bar, this.aura);
     this.place(unit.x, unit.y);
     this.refresh();
   }
@@ -69,20 +79,45 @@ export class UnitSprite {
     }
     this.bar.position.x = 0;
     const down = u.deathCount !== null;
-    this.sprite.material.rotation = down ? Math.PI / 2 : 0;
-    this.sprite.position.y = down ? 0.3 : 0.62;
-    this.sprite.material.opacity = u.crystal ? 0 : 1;
+    // Fall over (and get back up) smoothly rather than snapping.
+    this.fall += ((down ? 1 : 0) - this.fall) * 0.18;
+    this.sprite.material.rotation = this.fall * Math.PI / 2;
+    this.sprite.position.y = 0.62 - this.fall * 0.32;
     this.sprite.material.transparent = true;
+    this.sprite.material.opacity = 1;
     const st = u.statuses;
-    this.sprite.material.color.set(st.petrify ? 0x8a8a8a : st.frog ? 0x7fd67f : st.stop ? 0x9db7ff : st.charm ? 0xff9de0 : 0xffffff);
-    this.sprite.position.y += st.float ? 0.25 : 0;
-    this.obj.visible = !u.crystal && !st.airborne;
-    this.arrow.visible = !down;
+    const now = performance.now();
+    const tint = now < this.flashUntil ? this.flashColor : st.petrify ? 0x8a8a8a : st.frog ? 0x7fd67f : st.stop ? 0x9db7ff : st.charm ? 0xff9de0 : st.sleep ? 0xb0b0d0 : 0xffffff;
+    this.sprite.material.color.set(tint);
+    this.sprite.position.y += st.float ? 0.25 + Math.sin(now / 400) * 0.05 : 0;
+    this.obj.visible = !st.airborne;
+    this.arrow.visible = !down && !u.crystal;
+    this.bar.visible = this.barBg.visible = !u.crystal;
+    this.sprite.visible = !u.crystal;
+    this.aura.visible = !!u.charge && !down;
+    if (this.aura.visible) {
+      const k = 0.85 + 0.15 * Math.sin(now / 150);
+      this.aura.scale.setScalar(k);
+      (this.aura.material as THREE.MeshBasicMaterial).color.set(st.performing ? 0xffd27a : 0xd8a8ff);
+      (this.aura.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.3 * Math.sin(now / 150);
+    }
+    if (u.crystal && !this.crystalMesh) {
+      // KO'd too long: a crystal remains on the tile.
+      this.crystalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.25).scale(1, 1.7, 1),
+        new THREE.MeshLambertMaterial({ color: 0x8fe8ff, emissive: 0x3a8aa8, transparent: true, opacity: 0.85 }));
+      this.crystalMesh.position.y = 0.5;
+      this.obj.add(this.crystalMesh);
+    }
+    if (this.crystalMesh) { this.crystalMesh.rotation.y = now / 900; this.crystalMesh.position.y = 0.5 + Math.sin(now / 500) * 0.05; }
   }
 
+  /** Tint the figure briefly (red when hurt, green when healed). */
+  flash(color: number, seconds = 0.22) { this.flashColor = color; this.flashUntil = performance.now() + scaled(seconds) * 1000; }
+
   /** Walk along a path of tiles, hopping between heights. */
-  async walk(path: { x: number; y: number }[]) {
+  async walk(path: { x: number; y: number }[], onStep?: () => void) {
     for (let i = 1; i < path.length; i++) {
+      onStep?.();
       const a = tileTop(this.map, path[i - 1].x, path[i - 1].y), b = tileTop(this.map, path[i].x, path[i].y);
       await tween(0.16, (t) => {
         this.obj.position.lerpVectors(a, b, t);
@@ -99,10 +134,11 @@ export class UnitSprite {
 }
 
 export function tween(seconds: number, fn: (t: number) => void): Promise<void> {
+  const ms = scaled(seconds) * 1000;
   return new Promise((res) => {
     const start = performance.now();
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / (seconds * 1000));
+      const t = Math.min(1, (now - start) / ms);
       fn(t);
       if (t < 1) requestAnimationFrame(step); else res();
     };

@@ -15,6 +15,10 @@ lands can be patrolled for random battles, and travelling onto them can start an
 
 In battle: click Move, Attack or a command, then a highlighted tile; Wait sets facing. Q/E or the arrows rotate the camera.
 
+⚙ opens settings (master, music and effects volume, battle speed 1–3×, screen shake); M mutes. All music and sound
+are synthesized live with Web Audio from original note data (`src/audio/`), and every spell and attack effect is
+procedural Three.js (`src/render/fx.ts`), chosen from each ability's data (`src/render/fxkind.ts`).
+
 ## Docs
 
 - `docs/STORY.md`: the campaign, cast and battles.

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { buildTerrain, tileTop, type MapData } from './terrain';
+import { settings } from '../game/settings';
 
 export type Highlight = 'move' | 'attack' | 'cursor' | 'active';
 const HL_COLORS: Record<Highlight, number> = { move: 0x4f8cff, attack: 0xff5a4a, cursor: 0xffe066, active: 0x7dffb0 };
@@ -17,6 +18,10 @@ export class BattleScene {
   private hl = new THREE.Group();
   private raycaster = new THREE.Raycaster();
   private tickers: ((dt: number) => void)[] = [];
+  private shakeLeft = 0;
+  private shakePower = 0;
+  private hlMats: { m: THREE.MeshBasicMaterial; base: number }[] = [];
+  private time = 0;
 
   constructor(public map: MapData, host: HTMLElement) {
     this.renderer.setPixelRatio(window.devicePixelRatio);
@@ -36,14 +41,30 @@ export class BattleScene {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       this.angle += (this.targetAngle - this.angle) * Math.min(1, dt * 10);
       const r = 20;
+      this.time += dt;
       this.camera.position.set(this.center.x + r * Math.cos(this.angle), 15, this.center.z + r * Math.sin(this.angle));
       this.camera.lookAt(this.center);
+      if (this.shakeLeft > 0) {
+        this.shakeLeft -= dt;
+        const k = this.shakePower * Math.max(0, this.shakeLeft) * 4;
+        this.camera.position.add(new THREE.Vector3((Math.random() - 0.5) * k, (Math.random() - 0.5) * k, (Math.random() - 0.5) * k));
+      }
+      // Highlights breathe so selectable tiles read at a glance.
+      const pulse = 0.78 + 0.22 * Math.sin(this.time * 4);
+      for (const h of this.hlMats) h.m.opacity = h.base * pulse;
       for (const t of this.tickers) t(dt);
       this.renderer.render(this.scene, this.camera);
     });
   }
 
   onTick(fn: (dt: number) => void) { this.tickers.push(fn); }
+
+  /** Brief camera shake (critical hits, heavy blows); off when the setting is. */
+  shake(power = 0.15, seconds = 0.25) {
+    if (!settings.shake) return;
+    this.shakePower = Math.max(this.shakePower * (this.shakeLeft > 0 ? 1 : 0), power);
+    this.shakeLeft = seconds;
+  }
 
   /** Swap in another battle map. */
   setMap(map: MapData) {
@@ -78,10 +99,12 @@ export class BattleScene {
     return { x, y: z };
   }
 
-  clearHighlights() { this.hl.clear(); }
+  clearHighlights() { this.hl.clear(); for (const h of this.hlMats) h.m.dispose(); this.hlMats = []; }
 
   highlight(tiles: { x: number; y: number }[], kind: Highlight) {
-    const mat = new THREE.MeshBasicMaterial({ color: HL_COLORS[kind], transparent: true, opacity: kind === 'cursor' ? 0.55 : 0.4, depthWrite: false });
+    const base = kind === 'cursor' ? 0.55 : 0.4;
+    const mat = new THREE.MeshBasicMaterial({ color: HL_COLORS[kind], transparent: true, opacity: base, depthWrite: false });
+    if (kind !== 'active') this.hlMats.push({ m: mat, base });
     const geo = new THREE.PlaneGeometry(0.94, 0.94).rotateX(-Math.PI / 2);
     for (const t of tiles) {
       const m = new THREE.Mesh(geo, mat);

@@ -64,3 +64,13 @@ select { font: inherit; background: #2a3247; color: #ece4cf; border: 1px solid #
 .fcard { position: relative; text-align: left; } .fcard.on { border-color: #7dffb0; background: #23364a; } .fnum { position: absolute; right: 6px; top: 4px; color: #7dffb0; }
 .wnote { color: #7dffb0; }
 #turns .guest, .card.player.guest b { color: #9ff0c0; }
+
+/* settings */
+#settings { position: fixed; inset: 0; display: none; z-index: 50; align-items: center; justify-content: center; background: rgba(0,0,0,.55); }
+.sbox { background: #141a26; border: 1px solid #b89d5e; border-radius: 6px; padding: 16px 22px; min-width: 340px; }
+.sbox h2 { margin: 0 0 10px; color: #f3dc9a; }
+.sbox label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
+.sbox label span { min-width: 40px; text-align: right; color: #b8a77a; } .sbox input[type=range] { flex: 1; }
+.sbox .check { justify-content: flex-start; } .speeds { display: flex; } .speeds .on { background: #3b4766; border-color: #f3dc9a; }
+#gearTop { position: fixed; right: 330px; top: 8px; z-index: 21; display: none; } #gearTop button { padding: 4px 10px; }
+#controls #mute.off { opacity: .45; text-decoration: line-through; }
