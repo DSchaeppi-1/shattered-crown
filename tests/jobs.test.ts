@@ -1,3 +1,4 @@
+import { FAMILY, type FamilyId } from '../src/data/monsters';
 import { describe, it, expect } from 'vitest';
 import { newCharacter, isUnlocked, addJp, learn, changeJob, derived, jobLevelOf, levelUp, stat } from '../src/engine/character';
 import { JOBS, JOB } from '../src/data/jobs';
@@ -47,6 +48,6 @@ describe('job system', () => {
   });
   it('every ability belongs to a defined job and ids are unique', () => {
     const ids = new Set<string>();
-    for (const a of ABILITIES) { expect(JOB[a.job]).toBeDefined(); expect(ids.has(a.id)).toBe(false); ids.add(a.id); }
+    for (const a of ABILITIES) { expect(JOB[a.job] ?? FAMILY[a.job as FamilyId]).toBeDefined(); expect(ids.has(a.id)).toBe(false); ids.add(a.id); }
   });
 });

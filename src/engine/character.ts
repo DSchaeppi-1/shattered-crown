@@ -6,6 +6,7 @@ import { JOB_LEVEL_JP } from './formulas';
 import type { Rng } from './rng';
 import type { Gender, Sign } from './zodiac';
 import { SIGNS } from './zodiac';
+import { FAMILY, MONSTER } from '../data/monsters';
 
 export type Raw = Record<StatKey, number>;
 export interface WeaponItem { name: string; type: import('./formulas').WeaponType; wp: number; range: number; wev?: number; element?: Element; onHit?: { status: StatusId; pct: number }; id?: string; twoHanded?: boolean }
@@ -20,7 +21,7 @@ export const weaponFromItem = (i: ItemDef): WeaponItem => ({ id: i.id, name: i.n
 export interface Character {
   id: string;
   name: string;
-  gender: Exclude<Gender, 'monster'>;
+  gender: Gender;
   sign: Sign;
   level: number;
   exp: number;
@@ -63,6 +64,12 @@ export function derived(c: Character) {
     if (it.slot === 'weapon') { if (slot === 'rh') s.weapon = weaponFromItem(it); else s.offhand = weaponFromItem(it); }
     for (const k of ['absorb', 'nullify', 'half', 'weak', 'strengthen'] as const) s[k].push(...(it[k] ?? []));
     s.immune.push(...(it.immune ?? [])); s.always.push(...(it.always ?? []));
+  }
+  const mon = MONSTER[c.job];
+  if (mon) {
+    const f = FAMILY[mon.family];
+    for (const k of ['absorb', 'nullify', 'half', 'weak'] as const) s[k].push(...(f[k] ?? []), ...((mon as Partial<Record<typeof k, Element[]>>)[k] ?? []));
+    s.immune.push(...(f.immune ?? [])); s.always.push(...(f.always ?? []));
   }
   if (s.weapon === FISTS && s.offhand) { s.weapon = s.offhand; s.offhand = null; }
   const mv: Record<string, [number, number]> = { movePlus1: [1, 0], movePlus2: [2, 0], movePlus3: [3, 0], jumpPlus1: [0, 1], jumpPlus2: [0, 2] };
@@ -111,7 +118,7 @@ export function addJp(c: Character, job: string, amount: number): void {
 
 /** Change job; passive slots stay, secondary is cleared if it equals the new job. */
 export function changeJob(c: Character, job: string): boolean {
-  if (!isUnlocked(c, job)) return false;
+  if (MONSTER[c.job] || MONSTER[job] || !isUnlocked(c, job)) return false;
   c.job = job;
   c.jobs[job] ??= { jp: 0, total: 0 };
   if (c.secondary === job) c.secondary = null;
@@ -123,7 +130,7 @@ const EQUIP_SUPPORT: Record<string, string[]> = { equipAxe: ['axe'], equipCrossb
 /** Whether this character's current job (plus Equip supports) allows the item in the slot. */
 export function canEquip(c: Character, id: string, slot: GearSlot): boolean {
   const it = ITEM[id];
-  if (!it || c.job === 'mirror') return false;
+  if (!it || c.job === 'mirror' || MONSTER[c.job]) return false;
   if (it.female && c.gender !== 'female') return false;
   const extra = EQUIP_SUPPORT[c.support ?? ''] ?? [];
   const job = JOB[c.job];
@@ -160,18 +167,22 @@ let counter = 0;
 
 /**
  * New recruit: randomized raw stats by gender (the classic ranges), Brave and
- * Faith 40-70, random sign, grown to `level` with Recruit growth.
+ * Faith 40-70, random sign, grown to `level` with Recruit growth (a
+ * monster grows with its own species' constants).
  */
-export function newCharacter(rng: Rng, opts: { name: string; gender: 'male' | 'female'; level?: number; job?: string; sign?: Sign; brave?: number; faith?: number; equip?: Equip }): Character {
+export function newCharacter(rng: Rng, opts: { name: string; gender: Gender; level?: number; job?: string; sign?: Sign; brave?: number; faith?: number; equip?: Equip }): Character {
   const male = opts.gender === 'male';
-  const raw: Raw = male
+  const raw: Raw = opts.gender === 'monster'
+    ? { hp: 573440 + rng.int(0, 49151), mp: 98304 + rng.int(0, 49151), speed: 81920, pa: 81920, ma: 81920 }
+    : male
     ? { hp: 491520 + rng.int(0, 32767), mp: 229376 + rng.int(0, 16383), speed: 98304, pa: 81920, ma: 65536 }
     : { hp: 458752 + rng.int(0, 32767), mp: 245760 + rng.int(0, 16383), speed: 98304, pa: 65536, ma: 81920 };
   const c: Character = {
     id: `c${Date.now().toString(36)}${counter++}`, name: opts.name, gender: opts.gender,
     sign: opts.sign ?? SIGNS[rng.int(0, 11)], level: 1, exp: 0,
     brave: opts.brave ?? rng.int(40, 70), faith: opts.faith ?? rng.int(40, 70),
-    raw, job: 'recruit', jobs: { recruit: { jp: 0, total: 0 }, apothecary: { jp: 0, total: 0 } }, learned: [],
+    raw, job: opts.gender === 'monster' && opts.job ? opts.job : 'recruit',
+    jobs: opts.gender === 'monster' && opts.job ? { [opts.job]: { jp: 0, total: 0 } } : { recruit: { jp: 0, total: 0 }, apothecary: { jp: 0, total: 0 } }, learned: [],
     secondary: null, reaction: null, support: null, movement: null, equip: { ...(opts.equip ?? {}) },
   };
   while (c.level < (opts.level ?? 1)) levelUp(c);

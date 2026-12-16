@@ -11,7 +11,9 @@ npm run dev
 
 Start a new game from the title screen. The world map shows where the story goes next (⚔). Story battles open with a scene,
 then a formation screen (up to five units; Rowan always fights). Towns have an Outfitter and a hiring hall; cleared
-lands can be patrolled for random battles, and travelling onto them can start an ambush. Progress saves automatically.
+lands can be patrolled for random battles, and travelling onto them can start an ambush. Wild lands also hold monster
+packs: invite them with an Envoy, or have a Rogue with Poach finish them off to stock the Poachers' Den in town shops.
+Progress saves automatically.
 
 In battle: click Move, Attack or a command, then a highlighted tile; Wait sets facing. Q/E or the arrows rotate the camera.
 
@@ -24,6 +26,7 @@ procedural Three.js (`src/render/fx.ts`), chosen from each ability's data (`src/
 - `docs/STORY.md`: the campaign, cast and battles.
 - `docs/JOBS.md`: jobs and abilities, and how each mirrors its reference counterpart.
 - `docs/EQUIPMENT.md`: items, shop and enemy gear.
+- `docs/MONSTERS.md`: monster families, Poach, Beastmaster and the Poachers' Den.
 - `docs/DESIGN.md`: mechanics reference and roadmap.
 
 ## Image generation (optional)

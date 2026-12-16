@@ -2,6 +2,56 @@ import * as THREE from 'three';
 import { tileTop, type MapData } from './terrain';
 import type { Unit } from '../engine/unit';
 import { scaled } from '../game/settings';
+import { MONSTER, type FamilyId } from '../data/monsters';
+
+/** Body colors per family, by tier (1..3). */
+const MONSTER_HUE: Record<FamilyId, string[]> = {
+  strider: ['#e8c64a', '#3a3550', '#c8402e'], gremlin: ['#6f9a4a', '#3d4a3a', '#8a6a2a'], cinder: ['#ff8a3a', '#d0452a', '#ffd04a'],
+  prowler: ['#b0502e', '#5a4a7a', '#7a1f2a'], ossuar: ['#e4dccb', '#b8b0a0', '#d8c890'], gazer: ['#8a6ab0', '#4a3a6a', '#6a8a3a'],
+  bloatroot: ['#6a8a3a', '#7a5a8a', '#4a6a2a'], wyrm: ['#b0503a', '#6ab0d8', '#d8c040'],
+};
+
+/** Original placeholder silhouettes for each monster family; a collar in team colors tells sides apart. */
+function drawMonster(g: CanvasRenderingContext2D, u: Unit, team: string[]) {
+  const m = MONSTER[u.job];
+  const body = MONSTER_HUE[m.family][m.tier - 1];
+  const eye = (x: number, y: number, r = 3) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.fillStyle = '#111'; g.beginPath(); g.arc(x + 0.8, y, r / 2, 0, Math.PI * 2); g.fill(); };
+  const blob = (x: number, y: number, rx: number, ry: number) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
+  g.fillStyle = body;
+  switch (m.family) {
+    case 'strider': // tall running bird
+      g.strokeStyle = '#c89a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(26, 88); g.lineTo(28, 66); g.moveTo(38, 88); g.lineTo(36, 66); g.stroke();
+      blob(32, 58, 16, 12); g.fillRect(36, 26, 8, 30); blob(42, 24, 9, 8);
+      g.fillStyle = '#f0a020'; g.beginPath(); g.moveTo(49, 22); g.lineTo(60, 26); g.lineTo(49, 28); g.fill(); eye(43, 21); break;
+    case 'gremlin': // squat, long arms
+      blob(32, 68, 15, 16); blob(32, 44, 12, 11); g.fillRect(14, 60, 6, 22); g.fillRect(44, 60, 6, 22);
+      g.beginPath(); g.moveTo(21, 40); g.lineTo(12, 30); g.lineTo(24, 36); g.moveTo(43, 40); g.lineTo(52, 30); g.lineTo(40, 36); g.fill(); eye(28, 44, 2.5); eye(36, 44, 2.5); break;
+    case 'cinder': // floating ember with a mouth
+      g.globalAlpha = 0.35; g.fillStyle = '#ffe08a'; blob(32, 50, 22, 22); g.globalAlpha = 1; g.fillStyle = body; blob(32, 50, 17, 17);
+      eye(26, 45); eye(38, 45); g.fillStyle = '#3a1205'; g.beginPath(); g.arc(32, 55, 7, 0, Math.PI); g.fill(); break;
+    case 'prowler': // low four-legged cat
+      blob(32, 66, 20, 10); g.fillRect(16, 68, 5, 20); g.fillRect(42, 68, 5, 20); blob(50, 56, 9, 8);
+      g.beginPath(); g.moveTo(45, 50); g.lineTo(47, 42); g.lineTo(51, 49); g.moveTo(52, 49); g.lineTo(56, 42); g.lineTo(57, 51); g.fill();
+      g.strokeStyle = body; g.lineWidth = 4; g.beginPath(); g.moveTo(12, 64); g.quadraticCurveTo(4, 48, 12, 40); g.stroke(); eye(53, 55, 2.5); break;
+    case 'ossuar': // skeleton
+      g.strokeStyle = body; g.lineWidth = 4; g.beginPath(); g.moveTo(32, 40); g.lineTo(32, 66); g.moveTo(32, 66); g.lineTo(24, 88); g.moveTo(32, 66); g.lineTo(40, 88);
+      g.moveTo(20, 48); g.lineTo(44, 48); g.moveTo(22, 55); g.lineTo(42, 55); g.moveTo(20, 48); g.lineTo(16, 66); g.moveTo(44, 48); g.lineTo(50, 66); g.stroke();
+      blob(32, 28, 10, 11); g.fillStyle = '#111'; blob(28, 28, 3, 3.5); blob(36, 28, 3, 3.5); break;
+    case 'gazer': // winged eye
+      g.beginPath(); g.moveTo(32, 48); g.lineTo(6, 30); g.lineTo(12, 54); g.closePath(); g.moveTo(32, 48); g.lineTo(58, 30); g.lineTo(52, 54); g.closePath(); g.fill();
+      blob(32, 48, 14, 14); eye(32, 46, 7); break;
+    case 'bloatroot': // bulbous plant with tendrils
+      g.strokeStyle = body; g.lineWidth = 4; g.beginPath();
+      for (const dx of [-14, -6, 6, 14]) { g.moveTo(32 + dx / 2, 74); g.quadraticCurveTo(32 + dx * 1.6, 80, 32 + dx * 1.3, 90); } g.stroke();
+      blob(32, 58, 20, 18); g.fillStyle = '#e0607a'; blob(32, 62, 9, 5); eye(24, 50, 2.5); eye(40, 50, 2.5); break;
+    case 'wyrm': // dragon
+      blob(30, 66, 18, 13); g.fillRect(16, 70, 6, 18); g.fillRect(38, 70, 6, 18); g.fillRect(40, 36, 8, 28); blob(48, 34, 11, 8);
+      g.beginPath(); g.moveTo(22, 58); g.lineTo(6, 36); g.lineTo(30, 52); g.fill();
+      g.strokeStyle = body; g.lineWidth = 5; g.beginPath(); g.moveTo(14, 70); g.quadraticCurveTo(2, 76, 6, 88); g.stroke(); eye(50, 32, 2.5); break;
+  }
+  // collar in team colors
+  g.fillStyle = team[0]; g.fillRect(4, 4, 14, 6); g.fillStyle = team[1]; g.fillRect(4, 10, 14, 2);
+}
 
 /** Draw an original placeholder figure onto a canvas: cloak, head, and a weapon glyph per weapon type. */
 function drawFigure(u: Unit): HTMLCanvasElement {
@@ -11,6 +61,7 @@ function drawFigure(u: Unit): HTMLCanvasElement {
   const team = u.guest ? ['#2f8a5a', '#9ff0c0'] : u.team === 'player' ? ['#2f5fb3', '#8fb6ff'] : u.leader ? ['#6e1f5c', '#ffd27a'] : ['#9e2f27', '#ff9d8a'];
   g.fillStyle = 'rgba(0,0,0,0.3)';
   g.beginPath(); g.ellipse(32, 90, 18, 5, 0, 0, Math.PI * 2); g.fill();
+  if (MONSTER[u.job]) { drawMonster(g, u, team); return c; }
   // cloak
   g.fillStyle = team[0];
   g.beginPath(); g.moveTo(14, 88); g.lineTo(20, 40); g.lineTo(44, 40); g.lineTo(50, 88); g.closePath(); g.fill();
@@ -90,7 +141,7 @@ export class UnitSprite {
     const tint = now < this.flashUntil ? this.flashColor : st.petrify ? 0x8a8a8a : st.frog ? 0x7fd67f : st.stop ? 0x9db7ff : st.charm ? 0xff9de0 : st.sleep ? 0xb0b0d0 : 0xffffff;
     this.sprite.material.color.set(tint);
     this.sprite.position.y += st.float ? 0.25 + Math.sin(now / 400) * 0.05 : 0;
-    this.obj.visible = !st.airborne;
+    this.obj.visible = !st.airborne && !u.poached;
     this.arrow.visible = !down && !u.crystal;
     this.bar.visible = this.barBg.visible = !u.crystal;
     this.sprite.visible = !u.crystal;

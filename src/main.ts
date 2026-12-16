@@ -8,7 +8,7 @@ import { Battle, FACTORS, GAUGES, getAction, type BattleEvent, type Command, typ
 import { planTurn } from './engine/ai';
 import { key, type Tile } from './engine/grid';
 import { has, isActive, uncontrollable, type Unit } from './engine/unit';
-import { hireCost, hireRecruit, partyLevel, patrolBattle, storyBattle, storyCharacter, type BattleSetup } from './data/roster';
+import { hireCost, hireRecruit, layEgg, partyLevel, patrolBattle, storyBattle, storyCharacter, type BattleSetup } from './data/roster';
 import { BATTLE, BATTLES, CHAPTERS, LOCATION, type StoryBattle } from './data/story';
 import { openWorld } from './ui/world';
 import { openFormation } from './ui/formation';
@@ -158,13 +158,17 @@ function finish() {
   playMusic(battle.outcome === 'victory' ? 'victory' : 'defeat');
   if (battle.outcome === 'victory') {
     data.battlesWon++;
-    const { gil, items, recruits } = battle.loot;
+    const { gil, items, recruits, poached } = battle.loot;
+    data.den ??= {};
+    for (const id of poached) data.den[id] = (data.den[id] ?? 0) + 1;
     const bonus = patrol ? 150 + 40 * partyLevel(data.company) : def.reward.gil;
     const gained = [...items, ...(patrol ? [] : def.reward.items)];
     data.gil += gil + bonus;
     for (const id of gained) data.pack[id] = (data.pack[id] ?? 0) + 1;
     for (const c of recruits) if (!data.company.includes(c)) { c.id = `c${Date.now().toString(36)}${data.company.length}`; data.company.push(c); }
     const joined: string[] = recruits.map((r) => r.name);
+    const egg = layEgg(data.company, Date.now(), partyLevel(data.company));
+    if (egg) { egg.id = `c${Date.now().toString(36)}egg`; data.company.push(egg); joined.push(`a hatchling ${egg.name}`); }
     if (!patrol && !data.story.done.includes(def.id)) {
       data.story.done.push(def.id);
       if (def.joins && !data.company.some((c) => c.story && c.name.toLowerCase() === def.joins)) {
@@ -175,7 +179,7 @@ function finish() {
       }
     }
     save(data);
-    const spoils = `Spoils: ${gil + bonus} coin${gained.length ? `, ${gained.map(ITEM_NAME).join(', ')}` : ''}${joined.length ? `. ${joined.join(', ')} joined the company` : ''}.`;
+    const spoils = `Spoils: ${gil + bonus} coin${gained.length ? `, ${gained.map(ITEM_NAME).join(', ')}` : ''}${joined.length ? `. ${joined.join(', ')} joined the company` : ''}${poached.length ? `. Poached for the Den: ${poached.map(ITEM_NAME).join(', ')}` : ''}.`;
     hud.log(spoils);
     hud.banner('Victory', [{ label: 'Continue', onClick: async () => { hud.hideBanner(); if (!patrol) await playScene(def.outro, def.title); world(); } }], spoils);
   } else {
@@ -232,6 +236,7 @@ function onEvent(e: BattleEvent) {
     }
     case 'levelUp': hud.log(`${e.unit.name} reached level ${e.unit.level}!`); popupAt(e.unit, 'Level up', '#7dffb0', 400); setTimeout(() => { sfx('levelUp'); fx.levelUp(tileAt(e.unit.x, e.unit.y)); }, 400); break;
     case 'crystal': hud.log(`${e.unit.name} has crystallized.`); sfx('crystal'); fx.impact(fxKind('buff', 0x8fe8ff), tileAt(e.unit.x, e.unit.y)); break;
+    case 'poached': hud.log(`${e.unit.name} was poached: ${ITEM_NAME(e.item)} goes to the Poachers' Den.`); sfx('steal'); popupAt(e.unit, 'Poached', '#ffd27a'); fx.impact(fxKind('steal', 0xffd27a), tileAt(e.unit.x, e.unit.y)); break;
     case 'turn': case 'end': break;
   }
 }

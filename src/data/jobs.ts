@@ -4,6 +4,8 @@
  * level-up raw += raw / (C + level). Values mirror the reference game's job
  * data (see docs/JOBS.md for the mapping); names are original.
  */
+import { FAMILY, MONSTERS } from './monsters';
+
 export type StatKey = 'hp' | 'mp' | 'speed' | 'pa' | 'ma';
 export type WeaponCat = 'unarmed' | 'knuckle' | 'dagger' | 'sword' | 'knightSword' | 'katana' | 'ninjaBlade' | 'axe' | 'rod' | 'staff' | 'flail' | 'gun' | 'crossbow' | 'bow' | 'polearm' | 'pole' | 'harp' | 'book' | 'cloth' | 'bag';
 
@@ -21,6 +23,8 @@ export interface JobDef {
   blurb: string;
   /** Story-only job: never unlocked through the job tree. */
   unique?: boolean;
+  /** A monster species. */
+  monster?: boolean;
 }
 
 const j = (id: string, name: string, command: string, g: number[], m: number[], move: number, jump: number, cev: number,
@@ -55,7 +59,13 @@ export const JOBS: JobDef[] = [
   { ...j('oathknight', 'Oathknight', 'Oath Arts', [10, 15, 100, 40, 50], [120, 80, 100, 120, 80], 3, 3, 15, {}, ['sword', 'knightSword'], true, 'Sworn blade of the Oathguard; her arts strike from afar and bind the will.'), unique: true },
 ];
 
-export const JOB = Object.fromEntries(JOBS.map((x) => [x.id, x])) as Record<string, JobDef>;
+/** Monster species as jobs: never in the job tree, no gear, bare-handed. */
+export const MONSTER_JOBS: JobDef[] = MONSTERS.map((m) => {
+  const f = FAMILY[m.family];
+  return { ...j(m.id, m.name, f.command, f.growth, m.mult, f.move, f.jump, f.cev, {}, [], false, f.blurb), unique: true, monster: true };
+});
+
+export const JOB = Object.fromEntries([...JOBS, ...MONSTER_JOBS].map((x) => [x.id, x])) as Record<string, JobDef>;
 
 /** Head/body categories each job may wear (shields via JobDef.shield). Mirror wears nothing. */
 export type WearCat = 'helmet' | 'hat' | 'armor' | 'clothes' | 'robe';

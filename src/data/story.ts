@@ -3,6 +3,7 @@
  * reference game's structure (story battles on a world map, random battles on
  * cleared fields, rout / defeat-the-leader / protect-the-guest objectives).
  */
+import type { FamilyId } from './monsters';
 import type { EnemySpec } from './roster';
 
 export interface Line { who: string; text: string }
@@ -15,7 +16,8 @@ export interface Location {
   links: string[];
   blurb: string;
   /** Patrol (random battle) squad pool once the location's story battle is won. */
-  patrol?: { label: string; jobs: string[] };
+  /** Random battles here: a human squad, or (where `monsters` is set) often a monster pack. */
+  patrol?: { label: string; jobs: string[]; monsters?: FamilyId[] };
 }
 
 export interface GuestSpec { who: 'oriel' | 'sera'; x: number; y: number; protect?: boolean }
@@ -42,15 +44,15 @@ export interface StoryBattle {
 export const CHAPTERS = ['', 'Chapter I — Silver in the Mud', 'Chapter II — The Torn Charter', 'Chapter III — The Steward\'s Hand'];
 
 export const LOCATIONS: Location[] = [
-  { id: 'ashfall', name: 'Ashfall Camp', x: 12, y: 70, kind: 'camp', links: ['marrowford'], blurb: 'Winter quarters of the Ashfall Company: four tents, a drill yard and a cook who means well.', patrol: { label: 'Brigand', jobs: ['recruit', 'recruit', 'rogue', 'evoker'] } },
+  { id: 'ashfall', name: 'Ashfall Camp', x: 12, y: 70, kind: 'camp', links: ['marrowford'], blurb: 'Winter quarters of the Ashfall Company: four tents, a drill yard and a cook who means well.', patrol: { label: 'Brigand', jobs: ['recruit', 'recruit', 'rogue', 'evoker'], monsters: ['gremlin', 'strider'] } },
   { id: 'marrowford', name: 'Marrowford', x: 30, y: 56, kind: 'town', links: ['ashfall', 'thornwood', 'saltmere'], blurb: 'A free river town of tolls, barges and stubborn people. Its charter says no lord may garrison it.' },
-  { id: 'thornwood', name: 'Thornwood', x: 33, y: 28, kind: 'field', links: ['marrowford', 'ironvale'], blurb: 'Old forest on a long slope. Brigands like it for the same reasons deer do.', patrol: { label: 'Brigand', jobs: ['recruit', 'ranger', 'rogue', 'vanguard'] } },
-  { id: 'saltmere', name: 'Saltmere Flats', x: 52, y: 80, kind: 'field', links: ['marrowford', 'ironvale'], blurb: 'Salt marsh and sinking causeways. Nothing stays dry for long, including secrets.', patrol: { label: 'Marsh Hunter', jobs: ['rogue', 'ranger', 'evoker', 'apothecary'] } },
-  { id: 'ironvale', name: 'Ironvale Mine', x: 58, y: 47, kind: 'field', links: ['thornwood', 'saltmere', 'highmoor', 'vell'], blurb: 'Terraced iron workings, half abandoned since the old Queen\'s surveyors left.', patrol: { label: 'Ducal Soldier', jobs: ['vanguard', 'ranger', 'evoker', 'cleric'] } },
-  { id: 'highmoor', name: 'Highmoor Pass', x: 72, y: 18, kind: 'field', links: ['ironvale', 'greywater'], blurb: 'The snowbound road between the valley and the Duke\'s keep.', patrol: { label: 'Oathguard Deserter', jobs: ['vanguard', 'skylancer', 'cleric', 'ranger'] } },
+  { id: 'thornwood', name: 'Thornwood', x: 33, y: 28, kind: 'field', links: ['marrowford', 'ironvale'], blurb: 'Old forest on a long slope. Brigands like it for the same reasons deer do.', patrol: { label: 'Brigand', jobs: ['recruit', 'ranger', 'rogue', 'vanguard'], monsters: ['strider', 'gremlin', 'prowler'] } },
+  { id: 'saltmere', name: 'Saltmere Flats', x: 52, y: 80, kind: 'field', links: ['marrowford', 'ironvale'], blurb: 'Salt marsh and sinking causeways. Nothing stays dry for long, including secrets.', patrol: { label: 'Marsh Hunter', jobs: ['rogue', 'ranger', 'evoker', 'apothecary'], monsters: ['bloatroot', 'gazer', 'cinder'] } },
+  { id: 'ironvale', name: 'Ironvale Mine', x: 58, y: 47, kind: 'field', links: ['thornwood', 'saltmere', 'highmoor', 'vell'], blurb: 'Terraced iron workings, half abandoned since the old Queen\'s surveyors left.', patrol: { label: 'Ducal Soldier', jobs: ['vanguard', 'ranger', 'evoker', 'cleric'], monsters: ['cinder', 'ossuar', 'gremlin'] } },
+  { id: 'highmoor', name: 'Highmoor Pass', x: 72, y: 18, kind: 'field', links: ['ironvale', 'greywater'], blurb: 'The snowbound road between the valley and the Duke\'s keep.', patrol: { label: 'Oathguard Deserter', jobs: ['vanguard', 'skylancer', 'cleric', 'ranger'], monsters: ['wyrm', 'prowler', 'gazer'] } },
   { id: 'vell', name: 'Vell', x: 78, y: 60, kind: 'town', links: ['ironvale', 'archive', 'greywater'], blurb: 'The Duke\'s city: fine walls, crowded markets, and a steward who counts everything.', patrol: { label: 'Hired Blade', jobs: ['rogue', 'brawler', 'evoker', 'chronomancer'] } },
-  { id: 'archive', name: 'Archive of Vell', x: 91, y: 72, kind: 'stronghold', links: ['vell'], blurb: 'Where the old Queen kept every law she ever signed, and a few she did not.', patrol: { label: 'Archive Warden', jobs: ['seer', 'chronomancer', 'vanguard', 'cleric'] } },
-  { id: 'greywater', name: 'Greywater Keep', x: 90, y: 30, kind: 'stronghold', links: ['highmoor', 'vell'], blurb: 'The Duke\'s fortress over a black moat.', patrol: { label: 'Keep Guard', jobs: ['vanguard', 'ranger', 'evoker', 'conjurer'] } },
+  { id: 'archive', name: 'Archive of Vell', x: 91, y: 72, kind: 'stronghold', links: ['vell'], blurb: 'Where the old Queen kept every law she ever signed, and a few she did not.', patrol: { label: 'Archive Warden', jobs: ['seer', 'chronomancer', 'vanguard', 'cleric'], monsters: ['ossuar', 'gazer'] } },
+  { id: 'greywater', name: 'Greywater Keep', x: 90, y: 30, kind: 'stronghold', links: ['highmoor', 'vell'], blurb: 'The Duke\'s fortress over a black moat.', patrol: { label: 'Keep Guard', jobs: ['vanguard', 'ranger', 'evoker', 'conjurer'], monsters: ['wyrm', 'gazer', 'bloatroot'] } },
 ];
 export const LOCATION = Object.fromEntries(LOCATIONS.map((l) => [l.id, l])) as Record<string, Location>;
 

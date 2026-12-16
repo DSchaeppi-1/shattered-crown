@@ -2,6 +2,7 @@ import { ATTACK, type Battle } from './battle';
 import { type ActionAbility, type Effect, type StatusId } from '../data/abilities';
 import { has, isActive, side, type Unit } from './unit';
 import { key, type Tile } from './grid';
+import { isUndead } from '../data/monsters';
 
 export interface AiPlan { move?: Tile; ability?: string; tx?: number; ty?: number; face: { fx: number; fy: number } }
 
@@ -25,6 +26,8 @@ function effectValue(b: Battle, c: Unit, t: Unit, ab: ActionAbility, e: Effect, 
     case 'magicHeal': case 'item': case 'chakra': {
       if (e.kind === 'item' && !e.hp && !e.full) return foe ? 0 : (e.mp ? Math.min(e.mp, t.maxMp - t.mp) * 0.5 : 0);
       const h = b.preview(c, t, { ...ab, effects: [e], evadable: false }).amount;
+      // Mending the undead wounds them.
+      if (isUndead(t.job)) return (foe ? 1 : -1.3) * Math.min(h, t.hp) * p;
       const missing = t.maxHp - t.hp;
       const urgency = t.hp < t.maxHp / 3 ? 1.6 : 1;
       return (foe ? -1 : 1) * Math.min(h, missing) * urgency * p;
@@ -57,6 +60,12 @@ function effectValue(b: Battle, c: Unit, t: Unit, ab: ActionAbility, e: Effect, 
       return (foe ? -v : v) * p;
     }
     case 'mpDamage': return foe ? (t.mp / 2) * 0.4 * p : 0;
+    case 'hpGap': case 'selfDestruct': {
+      const d = b.preview(c, t, { ...ab, effects: [e], evadable: false }).amount;
+      const v = Math.min(d, t.hp) + (d >= t.hp ? 60 + t.level * 2 : 0);
+      // Bursting costs the caster itself.
+      return (foe ? 1 : -1.3) * v * p - (e.kind === 'selfDestruct' ? 25 : 0);
+    }
   }
 }
 

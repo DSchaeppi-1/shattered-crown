@@ -7,6 +7,8 @@ import { BATTLE, LOCATION, type StoryBattle } from './story';
 import { unitFromCharacter, type Unit } from '../engine/unit';
 import { outfit } from '../engine/outfit';
 import { ITEM } from './items';
+import { MONSTER, FAMILY, speciesOf, tierFor, skillsOf, type FamilyId } from './monsters';
+import type { Gender } from '../engine/zodiac';
 
 
 /** The starting company: four original characters with a little JP banked. */
@@ -29,7 +31,7 @@ export function newCompany(seed = Date.now()): Character[] {
  * Gear in `equip` is kept; every other slot is outfitted for the unit's level,
  * shifted by `gear` (positive for a well-funded squad).
  */
-export interface EnemySpec { name: string; gender: 'male' | 'female'; job: string; level: number; rel?: number; gear?: number; equip?: Equip; learned?: string[]; x: number; y: number; brave?: number; faith?: number }
+export interface EnemySpec { name: string; gender: Gender; job: string; level: number; rel?: number; gear?: number; equip?: Equip; learned?: string[]; x: number; y: number; brave?: number; faith?: number }
 
 export const partyLevel = (company: Character[]) => company.length ? Math.round(company.slice(0, 5).reduce((n, c) => n + c.level, 0) / Math.min(5, company.length)) : 1;
 
@@ -40,6 +42,7 @@ export function enemyUnits(specs: EnemySpec[], firstId: number, seed: number, pa
   const rng = new Rng(seed);
   return specs.map((s, i) => {
     const level = enemyLevel(s, party);
+    if (MONSTER[s.job]) return unitFromCharacter(newMonster(rng, s.job, level, s.name), firstId + i, 'enemy', s.x, s.y, -1, 0);
     const c = newCharacter(rng, { name: s.name, gender: s.gender, level, job: s.job, brave: s.brave, faith: s.faith });
     // Hand-picked gear stands as written at the spec's own level; once the
     // squad scales above it (or lists no gear) it is outfitted for its level.
@@ -132,6 +135,46 @@ export function storyBattle(def: StoryBattle, deployed: Character[], seed: numbe
   return { units, objective };
 }
 
+/**
+ * A monster of a species at a level: monster raw stats grown with the
+ * species' constants, its innate skills known, flying families given flight.
+ */
+export function newMonster(rng: Rng, species: string, level: number, name = MONSTER[species].name): Character {
+  const m = MONSTER[species];
+  const c = newCharacter(rng, { name, gender: 'monster', level, job: species });
+  c.learned.push(...skillsOf(species));
+  if (FAMILY[m.family].fly) c.movement = 'fly';
+  return c;
+}
+
+/**
+ * After a victory, a monster in the company may leave an egg (the reference
+ * game's breeding): one hatchling at most, usually the lowest tier of its family.
+ */
+export function layEgg(company: Character[], seed: number, party: number): Character | null {
+  const rng = new Rng(seed);
+  if (company.length >= 16) return null;
+  for (const c of company) {
+    const m = MONSTER[c.job];
+    if (!m || !rng.chance(8)) continue;
+    const roll = rng.int(1, 100);
+    const tier = roll <= 3 ? 3 : roll <= 15 ? 2 : 1;
+    return newMonster(rng, speciesOf(m.family, tier).id, Math.max(1, party - 3));
+  }
+  return null;
+}
+
+/** A pack of monsters for a patrol: families from the location, tier from the party's level. */
+export function monsterSpecs(families: FamilyId[], spots: number[][], n: number, rng: Rng, party: number): EnemySpec[] {
+  return Array.from({ length: n }, (_, i) => {
+    const f = families[rng.int(0, families.length - 1)];
+    // Now and then one of the pack is a step up from the rest.
+    const tier = Math.min(3, tierFor(party) + (rng.chance(15) ? 1 : 0));
+    const sp = speciesOf(f, tier);
+    return { name: sp.name, gender: 'monster' as const, job: sp.id, level: 1, rel: rng.int(-2, 0), x: spots[i][0], y: spots[i][1] };
+  });
+}
+
 const NAMES = { male: ['Bram', 'Osric', 'Tamsin', 'Wendel', 'Corin', 'Edric', 'Halvard', 'Piet', 'Lorcan', 'Anselm'], female: ['Bryn', 'Elsbeth', 'Ysolde', 'Maren', 'Ottilie', 'Wren', 'Sabine', 'Hedda', 'Liesl', 'Ines'] };
 
 /** A random battle on a cleared location: its patrol squad, scaled to the party, on that location's story map. */
@@ -141,7 +184,9 @@ export function patrolBattle(locId: string, deployed: Character[], seed: number,
   const pool = LOCATION[locId].patrol!;
   const spots = def.id === 'prologue' ? PROLOGUE_ENEMIES.map((e) => [e.x, e.y]) : def.enemies.map((e) => [e.x, e.y]);
   const n = Math.min(spots.length, rng.int(3, 5));
-  const specs: EnemySpec[] = Array.from({ length: n }, (_, i) => {
+  // Where monsters roam, about half the patrols are a monster pack.
+  const beasts = pool.monsters?.length && rng.chance(50);
+  const specs: EnemySpec[] = beasts ? monsterSpecs(pool.monsters!, spots, n, rng, party) : Array.from({ length: n }, (_, i) => {
     const gender = rng.chance(50) ? 'male' : 'female' as const;
     const job = pool.jobs[rng.int(0, pool.jobs.length - 1)];
     return { name: pool.label, gender, job, level: 1, rel: rng.int(-2, 0), x: spots[i][0], y: spots[i][1] };

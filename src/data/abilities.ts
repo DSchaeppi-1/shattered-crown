@@ -4,6 +4,8 @@
  * MP, charge speed, range, area and formula constants mirror the reference
  * game (mapping in docs/JOBS.md); names are original.
  */
+import { MONSTER_ABILITIES } from './monsters';
+
 export type StatusId = 'poison' | 'regen' | 'protect' | 'shell' | 'haste' | 'slow' | 'stop' | 'blind' | 'silence' | 'frog' | 'doom' | 'sleep' | 'charging'
   | 'immobilize' | 'disable' | 'float' | 'reflect' | 'berserk' | 'confuse' | 'charm' | 'petrify' | 'reraise' | 'devout' | 'atheist' | 'airborne' | 'performing';
 export type Element = 'fire' | 'ice' | 'lightning' | 'holy' | 'earth' | 'water' | 'wind' | 'dark' | 'none';
@@ -26,7 +28,11 @@ export type Effect =
   | { kind: 'buff'; stat: 'pa' | 'ma' | 'speed' | 'brave' | 'faith'; amount: number; hit?: HitSpec }
   | { kind: 'mpDamage'; pct: number; hit: HitSpec }
   | { kind: 'kill'; hit: HitSpec }
-  | { kind: 'chakra' };
+  | { kind: 'chakra' }
+  /** Damage equal to the caster's missing HP. */
+  | { kind: 'hpGap' }
+  /** Damage equal to the caster's current HP; the caster falls. */
+  | { kind: 'selfDestruct' };
 
 /** Hit% = (base stat + y) [x faith/100 for caster and target when faith] [x zodiac]. */
 export interface HitSpec { base: 'ma' | 'pa' | 'speed' | 'flat'; y: number; faith?: boolean }
@@ -185,6 +191,7 @@ export const ABILITIES: Ability[] = [
   P('reaction', 'coinSnatch', 'Coin Snatch', 'rogue', 200, 'Brave% chance to lift coin from whoever hits you.'),
   P('reaction', 'quickHands', 'Quick Hands', 'rogue', 200, 'Brave% chance to catch thrown objects.'),
   P('support', 'treasureSense', 'Treasure Sense', 'rogue', 200, 'Defeated foes drop extra coin.'),
+  P('support', 'poach', 'Poach', 'rogue', 200, 'Monsters you finish off become goods for the Poachers\' Den.'),
   P('movement', 'movePlus2', 'Stride +2', 'rogue', 560, 'Move +2.'),
   P('movement', 'jumpPlus2', 'Leap +2', 'rogue', 500, 'Jump +2.'),
 
@@ -237,7 +244,9 @@ export const ABILITIES: Ability[] = [
   A({ id: 'lullaby', name: 'Lullaby', job: 'envoy', jp: 300, desc: 'Sleep in an area.', range: 3, aoe: 1, vert: 2, target: 'enemy', effects: [{ kind: 'addStatus', status: ['sleep'], hit: { base: 'ma', y: 40 } }] }),
   P('reaction', 'fingerGuard', 'Firm Grip', 'envoy', 300, 'Brave% chance to foil theft and persuasion.'),
   P('support', 'equipGun', 'Firearm Training', 'envoy', 750, 'Equip guns in any job.'),
-  P('support', 'beastTongue', 'Beast Tongue', 'envoy', 100, 'Speak with monsters (Parley works on beasts).'),
+  P('support', 'beastTongue', 'Beast Tongue', 'envoy', 100, 'Speak with monsters: Parley works on beasts.'),
+  P('support', 'tame', 'Tame', 'envoy', 450, 'Invite works on monsters.'),
+  P('support', 'beastmaster', 'Beastmaster', 'envoy', 200, 'Adjacent allied monsters may use their beast skill.'),
 
   // ---- Conjurer: Conjure (summons only touch foes, or only allies) ----
   ...([
@@ -367,6 +376,8 @@ export const ABILITIES: Ability[] = [
   A({ id: 'stormOath', name: 'Storm Oath', job: 'oathknight', jp: 0, desc: 'Lightning weapon damage in a small area; may Silence.', range: 2, aoe: 1, vert: 2, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon', element: 'lightning' }, { kind: 'addStatus', status: ['silence'], hit: { base: 'flat', y: 40 } }] }),
   A({ id: 'dawnbreak', name: 'Dawnbreak', job: 'oathknight', jp: 0, desc: 'Holy weapon damage in a wide reach; may Confuse.', range: 4, aoe: 1, vert: 3, target: 'enemy', effects: [{ kind: 'physical', formula: 'weapon', element: 'holy' }, { kind: 'addStatus', status: ['confuse'], hit: { base: 'flat', y: 40 } }] }),
 ];
+
+ABILITIES.push(...MONSTER_ABILITIES);
 
 export const ABILITY = Object.fromEntries(ABILITIES.map((a) => [a.id, a])) as Record<string, Ability>;
 export const actionsOf = (job: string) => ABILITIES.filter((a): a is ActionAbility => a.job === job && a.kind === 'action');

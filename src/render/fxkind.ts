@@ -44,6 +44,8 @@ export function fxFor(a: ActionAbility, weaponType: string, weaponElement?: Elem
     }
     return k('strike', el, el === 'none' ? 'punch' : ELEMENT_SOUND[el]);
   }
+  if (fx.some((e) => e.kind === 'selfDestruct')) return k('spell', 'fire', 'fire');
+  if (fx.some((e) => e.kind === 'hpGap')) return k('punch', 'none', 'punch');
   const dmg = fx.find((e): e is Extract<Effect, { kind: 'magicDamage' }> => e.kind === 'magicDamage');
   if (dmg) return k('spell', dmg.element ?? 'none');
   if (fx.some((e) => e.kind === 'revive')) return k('revive', 'holy', 'revive');

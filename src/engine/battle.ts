@@ -8,6 +8,7 @@ import { addJp, derived, jobLevelOf, levelUp, type Character, type GearSlot } fr
 import { ITEM } from '../data/items';
 import { STATUS_TICKS, BAD, GOOD, effPa, elementMod, evadeHit, hitChance, magicDamage, magicHeal, physicalBase, physicalDamage } from './effects';
 import { JOB } from '../data/jobs';
+import { MONSTER, isUndead, skillsOf } from '../data/monsters';
 
 /** The basic Attack command, expressed as an ability so it shares the resolution path. */
 export const ATTACK: ActionAbility = { id: 'attack', name: 'Attack', job: '', kind: 'action', jp: 0, desc: 'Strike with the equipped weapon.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'physical', formula: 'weapon' }] };
@@ -34,11 +35,13 @@ export type BattleEvent =
   | { type: 'status'; unit: Unit; text: string; hp?: number }
   | { type: 'levelUp'; unit: Unit }
   | { type: 'crystal'; unit: Unit }
+  | { type: 'poached'; unit: Unit; item: string }
   | { type: 'end'; outcome: 'victory' | 'defeat' };
 
 export interface Preview { hit: number; amount: number; facing?: Facing; kind: 'damage' | 'heal' | 'status' | 'other' }
 export interface Command { label: string; job: string; abilities: ActionAbility[]; reckoning?: boolean }
-export interface Loot { gil: number; items: string[]; recruits: Character[] }
+/** `poached` holds goods taken from monsters, bound for the Poachers' Den. */
+export interface Loot { gil: number; items: string[]; recruits: Character[]; poached: string[] }
 
 export const GAUGES = { gaugeCt: 'CT', gaugeLevel: 'Level', gaugeExp: 'EXP', gaugeHeight: 'Height' } as const;
 export const FACTORS = { factorPrime: 'Prime', factor5: '5', factor4: '4', factor3: '3' } as const;
@@ -56,7 +59,9 @@ export class Battle {
   locked = false;
   outcome: 'victory' | 'defeat' | null = null;
   clock = 0;
-  loot: Loot = { gil: 0, items: [], recruits: [] };
+  loot: Loot = { gil: 0, items: [], recruits: [], poached: [] };
+  /** The unit whose action is resolving (credited for Poach). */
+  private striker: Unit | null = null;
   private listeners: ((e: BattleEvent) => void)[] = [];
   private echoing = false;
   readonly rng: Rng;
@@ -122,7 +127,11 @@ export class Battle {
           this.emit({ type: 'status', unit: u, text: 'Reraise', hp: u.hp });
         } else {
           u.deathCount--; endTurn(u, true, true);
-          if (u.deathCount <= 0) { u.crystal = true; this.emit({ type: 'crystal', unit: u }); }
+          if (u.deathCount <= 0) {
+            // The undead may rise again instead of crystallizing.
+            if (isUndead(u.job) && this.rng.chance(50)) { u.deathCount = null; u.hp = u.maxHp; this.emit({ type: 'status', unit: u, text: 'Rises again', hp: u.hp }); }
+            else { u.crystal = true; this.emit({ type: 'crystal', unit: u }); }
+          }
           continue;
         }
       }
@@ -193,6 +202,12 @@ export class Battle {
   /** Action commands a unit can choose from, grouped by job command. */
   commands(u: Unit): Command[] {
     const out: Command[] = [];
+    if (MONSTER[u.job]) {
+      // Innate skills; the beast skill needs an adjacent ally with Beastmaster.
+      const tamer = this.units.some((o) => o !== u && side(o) === side(u) && isActive(o) && o.char.support === 'beastmaster' && Math.abs(o.x - u.x) + Math.abs(o.y - u.y) === 1);
+      const list = skillsOf(u.job).filter((id) => id !== MONSTER[u.job].beast || tamer).map((id) => ABILITY[id] as ActionAbility);
+      return [{ label: commandName(u.job), job: u.job, abilities: list }];
+    }
     for (const job of [u.job, u.char.secondary]) {
       if (!job) continue;
       if (job === 'numerist') {
@@ -301,9 +316,11 @@ export class Battle {
       switch (e.kind) {
         case 'physical': if (!amount) { amount = this.physAmount(a, t, e, null); kind = 'damage'; } break;
         case 'magicDamage': if (!amount) { amount = has(t, 'float') && e.element === 'earth' ? 0 : Math.floor(magicDamage(a, t, e.q, e.nofaith) * elementMod(a, t, e.element)); kind = 'damage'; } break;
-        case 'magicHeal': amount = magicHeal(a, t, e.q, e.nofaith); kind = 'heal'; break;
-        case 'item': amount = e.full ? t.maxHp : e.hp ?? 0; kind = 'heal'; break;
-        case 'chakra': amount = effPa(a, true) * 5; kind = 'heal'; break;
+        case 'magicHeal': amount = magicHeal(a, t, e.q, e.nofaith); kind = isUndead(t.job) ? 'damage' : 'heal'; break;
+        case 'item': amount = e.full ? t.maxHp : e.hp ?? 0; kind = isUndead(t.job) && amount ? 'damage' : 'heal'; break;
+        case 'chakra': amount = effPa(a, true) * 5; kind = isUndead(t.job) ? 'damage' : 'heal'; break;
+        case 'hpGap': amount = Math.max(1, a.maxHp - a.hp); kind = 'damage'; break;
+        case 'selfDestruct': amount = a.hp; kind = 'damage'; break;
         case 'drain': if (e.stat === 'hp') { amount = Math.floor((t.maxHp * Math.abs(e.pct)) / 100); kind = 'damage'; } hit = Math.floor((hit * hitChance(a, t, e.hit)) / 100); break;
         default:
           if ('hit' in e && e.hit && kind !== 'damage') { hit = Math.floor((hit * hitChance(a, t, e.hit)) / 100); kind = kind === 'other' ? 'status' : kind; }
@@ -363,6 +380,7 @@ export class Battle {
     const targets = this.units.filter((t) => !t.crystal && (revive ? t.deathCount !== null : isActive(t)) && ok(val(t)));
     this.acted = true;
     const results = targets.map((t) => this.applyEffects(u, t, spell));
+    this.striker = null;
     this.emit({ type: 'action', unit: u, ability: { ...spell, name: `Reckoning: ${spell.name}` }, tx: u.x, ty: u.y, results });
     this.award(u, results.find((r) => !r.miss)?.target, results.some((r) => r.ko));
     this.checkOutcome();
@@ -383,7 +401,10 @@ export class Battle {
       targets = bounced && isActive(bounced) ? [bounced] : [];
     }
     const results: Outcome[] = [];
-    for (const t of targets) results.push(this.applyEffects(caster, t, a));
+    const burst = a.effects.some((e) => e.kind === 'selfDestruct') ? caster.hp : 0;
+    for (const t of targets) results.push(this.applyEffects(caster, t, a, burst));
+    if (burst && isActive(caster)) { const o: Outcome = { target: caster, hp: -caster.hp, ko: true }; caster.hp = 0; this.knockOut(caster); results.push(o); }
+    this.striker = null;
     this.emit({ type: 'action', unit: caster, ability: a, tx, ty, results, reaction });
     if (!reaction) {
       const hitOne = results.find((r) => !r.miss) ?? results[0];
@@ -411,8 +432,14 @@ export class Battle {
     this.echoing = false;
   }
 
-  private applyEffects(a: Unit, t: Unit, ab: ActionAbility): Outcome {
+  private applyEffects(a: Unit, t: Unit, ab: ActionAbility, burst = 0): Outcome {
     const o: Outcome = { target: t };
+    this.striker = a;
+    // Parley needs the beast's tongue to reach a monster; Invite needs Tame.
+    if (ab.job === 'envoy' && MONSTER[t.job] && t !== a) {
+      const invite = ab.effects.some((e) => e.kind === 'invite');
+      if (a.char.support !== (invite ? 'tame' : 'beastTongue')) { o.miss = true; o.text = 'Not understood'; return o; }
+    }
     if (t !== a && side(t) !== side(a) && this.rng.chance(t.brave)) {
       const r = t.char.reaction;
       const melee = ab.evadable && ab.range !== 'move' && !['bow', 'crossbow', 'gun'].includes(a.weapon.type);
@@ -427,12 +454,12 @@ export class Battle {
     }
     const statusMagic = ab.magic && !ab.effects.some((e) => e.kind === 'magicDamage' || e.kind === 'magicHeal');
     if (statusMagic && side(t) !== side(a) && !this.rng.chance(100 * (1 - t.shieldMev / 100) * (1 - t.accessoryMev / 100))) { o.miss = true; o.text = 'Evaded'; return o; }
-    for (const e of ab.effects) { this.applyEffect(a, t, e, o); if (o.miss && e === ab.effects[0]) break; }
+    for (const e of ab.effects) { this.applyEffect(a, t, e, o, burst); if (o.miss && e === ab.effects[0]) break; }
     if ((o.hp ?? 0) < 0) { delete t.statuses.sleep; delete t.statuses.confuse; delete t.statuses.charm; }
     return o;
   }
 
-  private applyEffect(a: Unit, t: Unit, e: Effect, o: Outcome) {
+  private applyEffect(a: Unit, t: Unit, e: Effect, o: Outcome, burst = 0) {
     const rng = this.rng;
     const roll = (h?: { base: 'ma' | 'pa' | 'speed' | 'flat'; y: number; faith?: boolean }) => !h || rng.chance(hitChance(a, t, h));
     switch (e.kind) {
@@ -448,16 +475,18 @@ export class Battle {
       case 'magicDamage':
         if (has(t, 'float') && e.element === 'earth') { o.text = 'Float'; break; }
         this.elemental(a, t, magicDamage(a, t, e.q, e.nofaith), e.element, o); break;
-      case 'magicHeal': o.hp = (o.hp ?? 0) + this.heal(t, magicHeal(a, t, e.q, e.nofaith)); break;
+      case 'magicHeal': this.mend(t, magicHeal(a, t, e.q, e.nofaith), o); break;
+      case 'hpGap': this.damage(t, Math.max(1, a.maxHp - a.hp), o); break;
+      case 'selfDestruct': this.damage(t, Math.max(1, burst), o); break;
       case 'pctDamage': this.damage(t, Math.max(1, Math.floor((t.maxHp * e.pct) / 100)), o); break;
       case 'item': {
-        if (e.hp || e.full) o.hp = (o.hp ?? 0) + this.heal(t, e.full ? t.maxHp : e.hp!);
+        if (e.hp || e.full) this.mend(t, e.full ? t.maxHp : e.hp!, o);
         if (e.mp || e.full) { const before = t.mp; t.mp = Math.min(t.maxMp, t.mp + (e.full ? t.maxMp : e.mp!)); o.mp = t.mp - before; }
         break;
       }
       case 'chakra': {
         const pa = effPa(a, true);
-        o.hp = (o.hp ?? 0) + this.heal(t, pa * 5);
+        this.mend(t, pa * 5, o);
         const before = t.mp; t.mp = Math.min(t.maxMp, t.mp + Math.floor((pa * 5) / 2)); o.mp = t.mp - before;
         break;
       }
@@ -583,6 +612,11 @@ export class Battle {
     o.hp = (o.hp ?? 0) - amount;
     if (t.hp <= 0) { this.knockOut(t); o.ko = true; }
   }
+  /** Restore HP, except that the undead are wounded by it. */
+  private mend(t: Unit, amount: number, o: Outcome) {
+    if (isUndead(t.job)) this.damage(t, amount, o);
+    else o.hp = (o.hp ?? 0) + this.heal(t, amount);
+  }
   private heal(t: Unit, amount: number): number {
     const before = t.hp; t.hp = Math.min(t.maxHp, t.hp + amount); return t.hp - before;
   }
@@ -590,6 +624,15 @@ export class Battle {
     const keep = has(t, 'reraise');
     t.hp = 0; t.deathCount = 3; t.charge = null; t.statuses = keep ? { reraise: Infinity } : {};
     if (t.team === 'enemy' && t.char) this.loot.gil += t.level * (this.units.some((u) => u.team === 'player' && u.char.support === 'treasureSense') ? 40 : 20);
+    // Poach: a monster felled by a poacher leaves no body, only goods.
+    const p = this.striker;
+    const mon = MONSTER[t.job];
+    if (mon && t.team === 'enemy' && p && p !== t && p.team === 'player' && p.char.support === 'poach') {
+      const item = this.rng.int(1, 8) === 1 ? mon.poach.rare : mon.poach.common;
+      t.statuses = {}; t.crystal = true; t.poached = true;
+      this.loot.poached.push(item);
+      this.emit({ type: 'poached', unit: t, item });
+    }
   }
   addStatus(t: Unit, s: StatusId): boolean {
     if (t.immune.includes(s)) return false;
@@ -651,7 +694,11 @@ export class Battle {
     const u = this.active!;
     if (fx || fy) { u.fx = fx; u.fy = fy; }
     if (has(u, 'poison') && isActive(u)) { const d = Math.max(1, Math.floor(u.maxHp / 8)); const o: Outcome = { target: u }; this.damage(u, d, o); this.emit({ type: 'status', unit: u, text: 'Poison', hp: -d }); }
-    if (has(u, 'regen') && isActive(u)) { const h = this.heal(u, Math.floor(u.maxHp / 8)); this.emit({ type: 'status', unit: u, text: 'Regen', hp: h }); }
+    if (has(u, 'regen') && isActive(u)) {
+      const o: Outcome = { target: u };
+      this.mend(u, Math.floor(u.maxHp / 8), o);
+      this.emit({ type: 'status', unit: u, text: 'Regen', hp: o.hp });
+    }
     endTurn(u, this.moved, this.acted);
     this.active = null;
     this.checkOutcome();
@@ -663,7 +710,8 @@ export class Battle {
     const jl = jobLevelOf(c, a.job);
     const jp = jpGain(a.level, jl, c.support === 'jpBoost');
     addJp(c, a.job, jp);
-    for (const ally of this.units) if (ally !== a && ally.team === a.team && !ally.crystal) addJp(ally.char, a.job, Math.floor(jp / 4));
+    // Monsters neither share nor receive spillover JP.
+    if (!MONSTER[a.job]) for (const ally of this.units) if (ally !== a && ally.team === a.team && !ally.crystal && !MONSTER[ally.job]) addJp(ally.char, a.job, Math.floor(jp / 4));
     let exp = expGain(a.level, t?.level ?? a.level, ko);
     if (c.support === 'expBoost') exp = Math.floor((exp * 3) / 2);
     c.exp += exp;

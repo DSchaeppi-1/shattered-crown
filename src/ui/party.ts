@@ -3,6 +3,7 @@ import { ABILITIES, ABILITY } from '../data/abilities';
 import { ITEM, ITEM_NAME, itemSummary } from '../data/items';
 import { canEquip, canLearn, changeJob, derived, equipItem, isUnlocked, jobLevelOf, learn, validateEquip, SLOTS, SLOT_LABEL, type Character } from '../engine/character';
 import { JOB_LEVEL_JP } from '../engine/formulas';
+import { FAMILY, MONSTER, skillsOf } from '../data/monsters';
 import type { SaveData } from '../game/save';
 
 /** Full-screen company screen: change jobs, learn abilities with JP, set ability slots. */
@@ -15,6 +16,12 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
   const render = () => {
     const c = data.company[sel];
     const d = derived(c);
+    const mon = MONSTER[c.job];
+    const elems = (['absorb', 'half', 'weak'] as const).map((k) => d[k].length ? `${k[0].toUpperCase() + k.slice(1)}: ${d[k].join(', ')}` : '').filter(Boolean).join(' · ');
+    const monsterPanel = () => `
+          <h4>${FAMILY[mon.family].command} <small>innate · ${FAMILY[mon.family].blurb}</small></h4>
+          <div class="abils">${skillsOf(c.job).map((id) => { const a = ABILITY[id]; const beast = id === mon.beast; return `<div class="ab known"><b>${a.name}</b> <small>${beast ? 'beast skill: needs an adjacent ally with Beastmaster' : ''}</small><div class="desc">${a.desc}</div></div>`; }).join('')}</div>
+          <p><small>Monsters cannot change jobs, learn abilities or carry gear.${FAMILY[mon.family].undead ? ' Undead: healing harms it, and when its count runs out it may rise again.' : ''} A monster in the company may lay an egg after a victory.</small></p>`;
     const reqText = (job: string) => Object.entries(JOB[job].requires).map(([j, lv]) => `${JOB[j].name} ${lv}`).join(', ') || 'None';
     const nextJp = (job: string) => { const t = c.jobs[job]?.total ?? 0; const n = JOB_LEVEL_JP.find((x) => x > t); return n ? `${n - t} to next` : 'Mastered'; };
     const learnedOf = (kind: string) => c.learned.filter((id) => ABILITY[id]?.kind === kind);
@@ -29,10 +36,10 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
           <div class="pstats">
-            <h3>${c.name}${c.story ? '' : ` <button id="dismiss" title="Send this recruit home; their gear returns to the pack">Dismiss</button>`} <small>${c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
+            <h3>${c.name}${c.story ? '' : ` <button id="dismiss" title="Send this recruit home; their gear returns to the pack">Dismiss</button>`} <small>${mon ? `${FAMILY[mon.family].name} (tier ${mon.tier})` : c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
             <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
             <div>Brave ${c.brave} · Faith ${c.faith} · ${d.weapon.name} (WP ${d.weapon.wp}${d.offhand ? ` + ${d.offhand.name}` : ''}) · Shield ${d.shieldEv}%/${d.shieldMev}% · Cape ${d.accEv}%/${d.accMev}%</div>
-            <div class="slots">${SLOTS.map((slot) => {
+            ${mon ? `<div>${elems || 'No elemental affinities.'}</div>` : `<div class="slots">${SLOTS.map((slot) => {
               const cur = c.equip[slot];
               const options = Object.entries(data.pack).filter(([id, n]) => n > 0 && canEquip(c, id, slot)).map(([id]) => id);
               return `<label>${SLOT_LABEL[slot]}<select data-equip="${slot}" title="${cur ? itemSummary(ITEM[cur]) : ''}">
@@ -42,8 +49,9 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
             <div class="slots">
               <label>Secondary<select data-slot="secondary">${opt(null, '—', c.secondary)}${secondaryJobs.map((j) => opt(j, JOB[j].command, c.secondary)).join('')}</select></label>
               ${slot('Reaction', 'reaction', c.reaction)}${slot('Support', 'support', c.support)}${slot('Movement', 'movement', c.movement)}
-            </div>
+            </div>`}
           </div>
+          ${mon ? monsterPanel() : `
           <h4>Jobs <small>click a job to view its abilities; "Become" to change</small></h4>
           <div class="jobs">${JOBS.filter((j) => !j.unique || c.jobs[j.id]).map((j) => {
             const unlocked = isUnlocked(c, j.id);
@@ -58,7 +66,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
             const known = c.learned.includes(a.id);
             const extra = a.kind === 'action' ? [a.mp ? `MP ${a.mp}` : '', a.speed ? `CT ${Math.ceil(100 / a.speed)}` : '', a.item ? 'item' : ''].filter(Boolean).join(' · ') : a.kind;
             return `<div class="ab ${known ? 'known' : ''}" title="${a.desc}"><b>${a.name}</b> <small>${extra}</small><span>${known ? 'Learned' : `<button data-learn="${a.id}" ${canLearn(c, a.id) ? '' : 'disabled'}>${a.jp} JP</button>`}</span><div class="desc">${a.desc}</div></div>`;
-          }).join('') || '<i>Mirrors learn nothing: they echo every ally\'s action automatically, free of MP and items.</i>'}</div>
+          }).join('') || '<i>Mirrors learn nothing: they echo every ally\'s action automatically, free of MP and items.</i>'}</div>`}
         </div>
       </div>`;
 

@@ -7,9 +7,10 @@ import { ITEMS } from '../data/items';
  * `pack` is the shared inventory: consumables and unequipped gear.
  * `story.done` lists won story battles; `story.at` is the location the company is at.
  * `deploy` holds the ids of the characters chosen for battle, in order.
+ * `den` is the Poachers' Den stock: goods poached from monsters, for sale.
  */
 export interface StoryState { done: string[]; at: string }
-export interface SaveData { version: 3; company: Character[]; pack: Record<string, number>; battlesWon: number; gil: number; story: StoryState; deploy: string[] }
+export interface SaveData { version: 3; company: Character[]; pack: Record<string, number>; battlesWon: number; gil: number; story: StoryState; deploy: string[]; den?: Record<string, number> }
 const KEY = 'shattered-crown-save';
 
 export function load(): SaveData {

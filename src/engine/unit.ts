@@ -38,6 +38,8 @@ export interface Unit extends ClockUnit {
   guest?: boolean;
   /** Defeating this unit wins a "defeat the leader" battle. */
   leader?: boolean;
+  /** Taken by a poacher: gone from the field, leaving no crystal. */
+  poached?: boolean;
 }
 
 export const has = (u: Unit, s: StatusId) => (u.statuses[s] ?? 0) > 0;
