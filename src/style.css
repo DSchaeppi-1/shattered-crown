@@ -212,3 +212,10 @@ b.r3, .tsub.r3, h3.r3, .small.r3 { color: #c9a2ff; } b.r4, .tsub.r4, h3.r4, .sma
 .job button { margin: 2px 0 0; }
 .ab.has-icon > span { float: none; } .ab.has-icon button { white-space: nowrap; }
 .cell .qty { background: rgba(3,14,18,.7); border-radius: 6px; padding: 0 4px; right: 2px; bottom: 2px; }
+/* dev item gallery */
+.galrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.galcell { width: 150px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px; border-radius: 8px; border: 2px solid var(--rc, rgba(216,183,101,.4)); background: rgba(4,18,22,.6); }
+.galcell img { width: 130px; height: 130px; object-fit: contain; }
+.galcell b { font-size: 15px; } .galcell small { color: #b8a77a; font-size: 13px; }
+.galcell .qa { font-style: normal; font-size: 12px; margin-top: 2px; padding: 0 6px; border-radius: 6px; }
+.qa.pass { background: #1f6b3a; color: #c8ffd6; } .qa.review { background: #7a4a12; color: #ffe2b8; } .qa.old { background: #333; color: #aaa; }

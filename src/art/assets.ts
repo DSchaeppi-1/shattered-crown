@@ -10,6 +10,10 @@ export type ArtIndex = Record<ArtKind, string[]>;
 const EMPTY: ArtIndex = { items: [], icons: [], classes: [], portraits: [], busts: [], monsters: [], sprites: [], ui: [], maps: [], backdrops: [] };
 const BASE = `${import.meta.env.BASE_URL}art/`;
 let index: Record<ArtKind, Set<string>> = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, new Set<string>()])) as never;
+/** Content stamp of the art set: added to URLs so a regenerated image replaces the browser's cached copy. */
+let ver = '';
+/** Item art QA verdicts from scripts/art/judge.py: 'pass' or 'review'. */
+let qa: Record<string, string> = {};
 const cache = new Map<string, Promise<HTMLImageElement | null>>();
 
 /** Fetch the file list once at boot. Failure just means "no art". */
@@ -20,11 +24,16 @@ export async function initArt(): Promise<void> {
     applyUiSkin();
   } catch { /* offline or missing: procedural art only */ }
 }
-export function setIndex(i: Partial<ArtIndex>) { index = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, new Set(i[k as ArtKind] ?? [])])) as never; }
+export function setIndex(i: Partial<ArtIndex> & { v?: string; qa?: Record<string, string> }) {
+  index = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, new Set(i[k as ArtKind] ?? [])])) as never;
+  ver = i.v ?? ''; qa = i.qa ?? {};
+}
+/** QA verdict for an item's art, if it has been judged. */
+export const itemQa = (id: string): string | null => qa[id] ?? null;
 
 const EXT: Record<ArtKind, string> = { items: 'webp', icons: 'webp', classes: 'webp', portraits: 'webp', busts: 'webp', monsters: 'webp', sprites: 'webp', ui: 'png', maps: 'webp', backdrops: 'webp' };
 export const hasArt = (kind: ArtKind, name: string) => index[kind].has(name);
-export const artUrl = (kind: ArtKind, name: string) => (hasArt(kind, name) ? `${BASE}${kind}/${name}.${EXT[kind]}` : null);
+export const artUrl = (kind: ArtKind, name: string) => (hasArt(kind, name) ? `${BASE}${kind}/${name}.${EXT[kind]}${ver ? `?v=${ver}` : ''}` : null);
 
 /** Load (and cache) an image, resolving null if it doesn't exist or fails. */
 export function loadArt(kind: ArtKind, name: string): Promise<HTMLImageElement | null> {

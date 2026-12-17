@@ -6,6 +6,8 @@ import { addJp, levelUp, newCharacter, type Character } from '../engine/characte
 import { Rng } from '../engine/rng';
 import { partyLevel, storyCharacter } from '../data/roster';
 import { reset, save, type SaveData } from '../game/save';
+import { artUrl, itemQa } from '../art/assets';
+import { rarityIndex, rarityOf } from './itemview';
 
 export interface DevActions {
   /** Open the world map on the current save. */
@@ -52,6 +54,20 @@ const slotGroups: [string, (i: ItemDef) => boolean][] = [
   ['Accessories', (i) => i.slot === 'accessory'], ['Usable', (i) => i.slot === 'consumable'], ['Quest items', (i) => i.slot === 'quest'], ['Chaff', (i) => i.slot === 'chaff'],
 ];
 
+
+/** Every item's art, grouped by kind and sorted by tier, so the look can be checked against the power at a glance. */
+function galleryHtml(): string {
+  const groups = new Map<string, ItemDef[]>();
+  for (const i of ITEMS) { const k = i.slot === 'weapon' ? `Weapons: ${i.cat}` : i.slot === 'consumable' ? 'Usable' : i.slot[0].toUpperCase() + i.slot.slice(1); (groups.get(k) ?? groups.set(k, []).get(k)!).push(i); }
+  const judged = ITEMS.filter((i) => itemQa(i.id)).length, passed = ITEMS.filter((i) => itemQa(i.id) === 'pass').length;
+  return `<p class="small">Each row runs from the weakest item to the strongest. Tier 0-1 should look plain, the top tiers god-given. QA: ${passed} pass / ${judged} judged by the automatic checker (right object, one object, look matches tier); the rest still show older art.</p>` +
+    [...groups].map(([k, list]) => `<h4>${k}</h4><div class="galrow">${list.sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)).map((i) => {
+      const url = artUrl('items', i.id); const q = itemQa(i.id);
+      return `<div class="galcell r${rarityIndex(i.id)}" data-tip="${i.id}">${url ? `<img src="${url}" alt="" loading="lazy" draggable="false">` : '<span class="glyph big">?</span>'}
+        <b>${i.name}</b><small>tier ${i.tier} · ${rarityOf(i.id)}</small><em class="qa ${q ?? 'old'}">${q === 'pass' ? 'QA pass' : q === 'review' ? 'QA review' : 'old art'}</em></div>`;
+    }).join('')}</div>`).join('');
+}
+
 /** Developer panel: jump around the story and map, set character levels, spawn items and coin. */
 export function openDev(data: SaveData, act: DevActions) {
   const root = document.getElementById('dev')!;
@@ -59,12 +75,18 @@ export function openDev(data: SaveData, act: DevActions) {
   let note = '';
   let pick = ITEMS[0].id;
   let qty = 1;
+  let gallery = false;
 
   const close = () => { root.style.display = 'none'; };
   const changed = (msg: string) => { save(data); note = msg; render(); };
 
   const render = () => {
     const progress = data.story.done.length;
+    if (gallery) {
+      root.innerHTML = `<div class="ptop"><h2>Item gallery</h2><div class="pack">${ITEMS.length} items</div><button id="dv-galback">Back</button></div>${galleryHtml()}`;
+      root.querySelector<HTMLButtonElement>('#dv-galback')!.onclick = () => { gallery = false; render(); };
+      return;
+    }
     root.innerHTML = `
       <div class="ptop"><h2>Developer mode</h2><div class="pack"><b>${data.gil} coin</b> · ${progress}/${BATTLES.length} story battles done · company at ${LOCATION[data.story.at].name} · changes save at once</div>
         <button id="dv-world">World map</button><button id="dv-title">Title screen</button></div>
@@ -86,7 +108,7 @@ export function openDev(data: SaveData, act: DevActions) {
         <section class="devcard wide"><h4>Items</h4>
           <div class="row"><label>Item <select id="dv-item">${slotGroups.map(([label, match]) => `<optgroup label="${label}">${ITEMS.filter(match).map((i) => `<option value="${i.id}" ${i.id === pick ? 'selected' : ''}>${i.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
             <label>Qty <input id="dv-qty" type="number" min="1" max="99" value="${qty}"></label><button id="dv-add">Add to pack</button></div>
-          <div class="row"><button id="dv-supplies">+9 of every usable</button><button id="dv-all">One of every item</button><button id="dv-quest">All quest items</button><button id="dv-chaff">+5 of every chaff</button></div>
+          <div class="row"><button id="dv-supplies">+9 of every usable</button><button id="dv-all">One of every item</button><button id="dv-quest">All quest items</button><button id="dv-chaff">+5 of every chaff</button><button id="dv-gallery">Item gallery (check the art)</button></div>
         </section>
         <section class="devcard wide"><h4>Characters</h4>
           <div class="devchars">${data.company.map((c, i) => `<div class="devchar"><b>${c.name}</b><small>${JOB[c.job]?.name ?? c.job} · Lv ${c.level}</small>
@@ -118,6 +140,7 @@ export function openDev(data: SaveData, act: DevActions) {
     $('#dv-supplies').onclick = () => { for (const i of ITEMS.filter((x) => x.slot === 'consumable')) data.pack[i.id] = (data.pack[i.id] ?? 0) + 9; changed('Added 9 of every usable item.'); };
     $('#dv-all').onclick = () => { for (const i of ITEMS) data.pack[i.id] = (data.pack[i.id] ?? 0) + 1; changed(`Added one of every item (${ITEMS.length}).`); };
     $('#dv-quest').onclick = () => { for (const i of ITEMS.filter((x) => x.slot === 'quest')) data.pack[i.id] = Math.max(1, data.pack[i.id] ?? 0); changed('Quest items granted.'); };
+    $('#dv-gallery').onclick = () => { gallery = true; render(); root.scrollTop = 0; };
     $('#dv-chaff').onclick = () => { for (const i of ITEMS.filter((x) => x.slot === 'chaff')) data.pack[i.id] = (data.pack[i.id] ?? 0) + 5; changed('Added 5 of every chaff item.'); };
     const lv = (i: string) => +root.querySelector<HTMLInputElement>(`[data-lv="${i}"]`)!.value;
     root.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => (b.onclick = () => { const c = data.company[+b.dataset.set!]; setLevel(c, lv(b.dataset.set!)); changed(`${c.name} is now level ${c.level}.`); }));

@@ -8,7 +8,8 @@
  *  - paid Gemini icon sheets, if present, are sliced into icons.
  *   node scripts/art/process.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
 
@@ -169,5 +170,12 @@ for (const dir of Object.keys(have)) {
   const d = `${OUT}/${dir}`;
   if (existsSync(d)) for (const f of readdirSync(d)) if (/\.(webp|png|svg)$/.test(f)) have[dir][f.replace(/\.\w+$/, '')] = 1;
 }
-writeFileSync(`${OUT}/index.json`, JSON.stringify(Object.fromEntries(Object.entries(have).map(([k, v]) => [k, Object.keys(v).sort()]))) + '\n');
+// content stamp (names and sizes of every file) so browsers fetch regenerated images; QA verdicts for the item gallery
+const sig = createHash('sha1');
+for (const dir of Object.keys(have).sort()) for (const n of Object.keys(have[dir]).sort()) {
+  const f = readdirSync(`${OUT}/${dir}`).find((x) => x.replace(/\.\w+$/, '') === n);
+  if (f) sig.update(`${dir}/${f}:${statSync(`${OUT}/${dir}/${f}`).size};`);
+}
+const qa = Object.fromEntries(manifest.filter((e) => e.kind === 'itemArt' && e.qa).map((e) => [e.id.slice(5), e.qa]));
+writeFileSync(`${OUT}/index.json`, JSON.stringify({ ...Object.fromEntries(Object.entries(have).map(([k, v]) => [k, Object.keys(v).sort()])), v: sig.digest('hex').slice(0, 10), qa }) + '\n');
 console.log('processed', derived, 'derived;', Object.entries(have).map(([k, v]) => `${k}:${Object.keys(v).length}`).join(' '));

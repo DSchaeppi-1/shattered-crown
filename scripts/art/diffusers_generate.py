@@ -40,6 +40,7 @@ def save(manifest, changed):
     for e in disk:
         if e["id"] in mine:
             e["status"] = mine[e["id"]]["status"]; e["attempts"] = mine[e["id"]]["attempts"]; e["variant"] = mine[e["id"]].get("variant", 0)
+            if "qa" in mine[e["id"]]: e["qa"] = mine[e["id"]]["qa"]
     MANIFEST.write_text(json.dumps(disk, indent=1) + "\n")
     done = sum(e["status"] == "done" for e in disk)
     check = ROOT / "art" / "CHECKLIST.md"
@@ -174,6 +175,42 @@ def cutout(img, kind):
     return remove(img.convert("RGB"), session=_sessions[model])
 
 
+MAX_TRIES = 4
+_judge = None
+
+
+def judged_item(e, prompt, neg, sd, steps, guide, pipe, base_seed, first):
+    """Item art must be the right object, one object, as grand as its tier. Re-roll until the CLIP judge passes it, keep the best."""
+    global _judge
+    sys.path.insert(0, str(Path(__file__).parent))
+    import judge as J
+    if _judge is None:
+        items = [x for x in json.loads(MANIFEST.read_text()) if x["kind"] == "itemArt"]
+        _judge = J.Judge([x.get("noun", x["id"]) for x in items], [x.get("cat", x.get("noun", x["id"])) for x in items])
+    best = None
+    img = first
+    for k in range(MAX_TRIES):
+        if k:
+            g = torch.Generator().manual_seed(seed_for(e, base_seed) + 7919 * k)
+            # from the third attempt, a plainer prompt where the object noun dominates
+            p = sd.get("ps", prompt) if k >= 2 else prompt
+            img = pipe(p, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps, guidance_scale=guide, generator=g).images[0]
+        cut = single_copy(cutout(img, "itemArt"))
+        r = _judge.judge(cut, e)
+        if is_multi(cut):
+            r["one"] = False; r["pass"] = False
+        r["attempts"] = k + 1
+        if best is None or J.score(r) > J.score(best[2]):
+            best = (img, cut, r)
+        if r["pass"]:
+            break
+    img, cut, r = best
+    r["attempts"] = k + 1
+    e["qa"] = "pass" if r["pass"] else "review"
+    J.write_report([r])
+    return img, cut, r
+
+
 def seed_for(entry, base):
     return (sum(ord(c) * (i + 1) for i, c in enumerate(entry['id'])) + base + 977 * entry.get('variant', 0)) % (2**31)
 
@@ -241,22 +278,12 @@ def main():
                 img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
                            guidance_scale=guide, generator=g).images[0]
             cut = None
-            if e.get("bg", "none") != "none":
+            if e["kind"] == "itemArt":
+                img, cut, verdict = judged_item(e, prompt, neg, sd, steps, guide, pipe, a.seed, img)
+                print(f"  {e['id']}: {verdict['attempts']} attempt(s), {'pass' if verdict['pass'] else 'REVIEW'} "
+                      f"(rank {verdict['rank']}, single {verdict['single']:.2f}, ornament {verdict['ornate']:+.1f}, grandeur {verdict['divine']:+.1f})", flush=True)
+            elif e.get("bg", "none") != "none":
                 cut = cutout(img, e["kind"])
-                if e["kind"] == "itemArt" and cut is not None:
-                    cut = single_copy(cut)
-                # items must be ONE object: re-roll when the cut-out holds several comparable pieces
-                tries = 0
-                while e["kind"] == "itemArt" and cut is not None and is_multi(cut) and tries < 3:
-                    tries += 1
-                    g = torch.Generator().manual_seed(seed_for(e, a.seed) + 7919 * tries)
-                    img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
-                               guidance_scale=guide, generator=g).images[0]
-                    cut = cutout(img, e["kind"])
-                    if cut is not None:
-                        cut = single_copy(cut)
-                if tries:
-                    print(f"  {e['id']}: {tries} re-roll(s) for a single object", flush=True)
             img.save(out)
             if cut is not None:
                 cut.save(RAW / f"{e['id']}.cut.png")

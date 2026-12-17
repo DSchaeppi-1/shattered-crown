@@ -25,6 +25,10 @@ export interface Entry {
   mode: 'gen' | 'derive' | 'bust' | 'svg' | 'paid';
   /** Items: power tier (0 = basic) and element; process.mjs scales the aura with them. */
   tier?: number; elem?: string;
+  /** Items: the object the art must show, used by the CLIP judge. */
+  noun?: string;
+  /** Items: identity group for the judge (gear category, or the noun itself for supplies and trophies). */
+  cat?: string;
   /** Stable Diffusion settings for `gen`/`bust` entries. */
   sd?: { p: string; w: number; h: number; steps?: number };
   status: 'todo' | 'done' | 'failed'; attempts: number;
@@ -93,21 +97,37 @@ const ID_WORDS: Record<string, string> = {
   charterIron: 'torn piece of an old royal parchment charter in a small lead box', sealedDispatch: 'rolled military dispatch with a ducal wax seal', charterArchive: 'torn piece of an old royal parchment charter with gold ink',
   stewardSeal: 'heavy brass signet seal stamp with a ducal crest', striderPlume: 'long colourful tail feather', gremlinEar: 'pointed green goblin ear trophy', cinderAsh: 'small glowing pile of warm grey ash in a clay dish',
   prowlerPelt: 'folded glossy black panther fur pelt', bleachedBone: 'bleached skeleton knuckle bone', gazerLens: 'clouded round crystal lens with an eye pupil', bloatrootPod: 'split green seed pod',
+  // consumables: each its own object (the category word alone made every one a potion)
+  tonic: 'potion bottle with red liquid', strongTonic: 'potion bottle with red liquid', grandTonic: 'potion flask with red liquid', manaDraught: 'potion bottle with blue liquid', strongDraught: 'potion flask with blue liquid',
+  panacea: 'elixir flask with golden liquid', antivenom: 'small vial of green antidote', clearsight: 'small eye-drop vial', voiceLeaf: 'green herb leaf', trueformBalm: 'small jar of balm', thawSalve: 'small round tin of salve',
+  cureAll: 'round flask of medicine', emberFeather: 'red phoenix feather', shuriken: 'four-pointed metal throwing star, shuriken', fangstar: 'serrated metal throwing star, shuriken', moonstar: 'crescent-bladed throwing star, shuriken',
+  firebomb: 'round black bomb with a lit fuse', frostbomb: 'round frosted bomb with a fuse', stormbomb: 'round bomb crackling with lightning, fuse',
+  // gear whose category word is too vague
+  ironFan: 'iron war fan', lyre: 'small lyre', silkScarf: 'long silk scarf', cashmereScarf: 'long wool scarf', dragonSilk: 'long shimmering silk scarf',
+  warLexicon: 'thick spell book', beastLexicon: 'leather-bound bestiary book', papyrusCodex: 'papyrus codex book', forbiddenTome: 'forbidden spell tome book',
+  leatherCap: 'leather cap', featherCap: 'cap with a feather plume', redHood: 'red cloth hood', headband: 'cloth headband', triCorn: 'tricorn hat', greenCap: 'green ranger cap', twistBand: 'twisted metal circlet',
+  miter: 'tall bishop miter hat', blackHood: 'black cloth hood', goldPin: 'golden hairpin', flashCap: 'cap with a lightning feather', thiefCap: 'rogue cap',
+  barbute: 'barbute helmet', crossHelm: 'great helm with a cross visor',
+  leatherMail: 'leather armor cuirass', linenCuirass: 'quilted linen armor cuirass', chainMail: 'chain mail shirt', bronzeMail: 'bronze armor cuirass', mirrorMail: 'mirror-polished armor cuirass',
+  tunic: 'cloth tunic', leatherJerkin: 'leather jerkin', leatherVest: 'leather vest', chainVest: 'chain mail vest', silverVest: 'metal scale vest', adamantVest: 'dark metal scale vest', wizardGarb: 'wizard coat',
+  brigandine: 'brigandine armor vest', wrestlerGi: 'martial arts gi jacket', strongSleeve: 'sleeveless fighter vest', nightGarb: 'black ninja garb', rubberSuit: 'black fitted bodysuit',
+  powerBand: 'leather wristband', magicBand: 'arcane gauntlet glove', jewelChain: 'jeweled necklace', diamondBangle: 'diamond bangle bracelet',
+  hatchet: 'small hatchet axe', greatAxe: 'great two-handed axe', reaver: 'large battle axe', pistol: 'wheel-lock pistol', handBow: 'small hand crossbow', obelisk: 'heavy lance', monkeyPole: 'long fighting staff pole', bambooPole: 'bamboo fighting pole', muskPole: 'long fighting pole',
   wyrmScale: 'large iridescent dragon scale', frayedRope: 'coil of frayed rope', dentedBuckle: 'dented brass belt buckle', tarnishedLocket: 'tarnished silver locket on a chain', crackedSignet: 'gold signet ring with a cracked red stone',
 };
 // 6. Items: large art, then a derived 64px icon
 /** How impressive an item looks scales with its power: tier 0 is the plain base version, high tiers are ornate and radiant. */
 const TIER_LOOK = [
-  'plain simple basic crude cheap, dull colors, no decoration',
-  'simple sturdy plain, little decoration, dull steel',
+  'plain simple basic crude cheap, dull colors, no decoration, mundane',
+  'simple sturdy plain, little decoration, dull steel, mundane',
   'well made, polished, fine trim',
   'fine craftsmanship, silver and gold trim, engraved, small gem',
   'ornate, gold filigree, glowing gems, faint magical aura',
   'ornate masterwork, intricate gold filigree, bright glowing gems, magical aura',
-  'exquisite, radiant magical aura, glowing runes, floating sparkles',
-  'legendary, brilliant glowing aura, glowing runes, light rays',
-  'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
-  'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
+  'legendary, radiant magical aura, glowing runes, floating sparkles',
+  'legendary, brilliant radiant aura, glowing runes, light rays',
+  'divine god-forged relic, celestial radiance, holy light halo, ethereal glow, floating light motes, awe-inspiring',
+  'divine god-forged relic, celestial radiance, holy light halo, ethereal glow, floating light motes, awe-inspiring',
 ];
 /** One concrete noun per item so the model draws the right thing (names like "Short Cape" or "Spiked Boots" confuse it). */
 function wordFor(it: { id: string; name: string; cat: string }): string {
@@ -120,8 +140,16 @@ function wordFor(it: { id: string; name: string; cat: string }): string {
   if (/chain|amulet|locket|pendant/.test(n)) return 'necklace with a pendant';
   return ITEM_WORDS[it.cat] ?? it.cat;
 }
-/** Names that read as plurals make the model draw several: leave them out and keep the noun. */
-const nameFor = (name: string) => (/boots|slippers|gloves|greaves|sandals/i.test(name) ? '' : `${name}, `);
+/** Colour and material hints taken from the name. The raw name is not used: "Twin Ward" draws two, "Star" draws a star. */
+const ADJ: [RegExp, string][] = [
+  [/frost|rime|ice/i, 'icy blue'], [/ember|flame|fire|pyre|blaze/i, 'fiery red'], [/gloom|shadow|night|dusk|black|raven|ghost/i, 'dark'],
+  [/crimson|blood|red/i, 'crimson'], [/silver/i, 'silver'], [/gold|gilt/i, 'golden'], [/diamond|crystal|prism/i, 'crystal'], [/bronze/i, 'bronze'],
+  [/iron/i, 'iron'], [/platin/i, 'platinum'], [/coral/i, 'coral'], [/venom|scorpion/i, 'venomous green'], [/storm|thunder|spark|flash/i, 'lightning'],
+  [/gale|zephyr|wind|feather/i, 'wind'], [/rune|sage|oracle|arcane|wizard|sorcer/i, 'arcane'], [/dawn|light|angel|pale|white|queen|holy/i, 'radiant white and gold'],
+  [/oak|ash|cypress|bamboo|wood/i, 'wooden'], [/leather/i, 'leather'], [/linen|silk|cashmere/i, 'cloth'], [/dragon|wyrm/i, 'dragon'], [/star|moon/i, 'steel'],
+];
+const adjFor = (name: string, noun = '') => ADJ.filter(([re]) => re.test(name)).slice(0, 2).map(([, w]) => w).filter((w) => !noun.includes(w)).join(' ');
+const GEAR_SLOTS = ['weapon', 'shield', 'head', 'body', 'accessory'];
 const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
 for (const it of order) {
   const word = wordFor(it);
@@ -129,8 +157,10 @@ for (const it of order) {
   const tier = it.slot === 'chaff' || it.slot === 'quest' ? 0 : it.tier;
   const look = TIER_LOOK[Math.min(9, tier)];
   const elem = it.element && tier >= 2 ? `, ${it.element} element` : '';
-  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, tier, elem: it.element, prompt: `${STYLE_PREFIX} One single fantasy ${it.cat} item, ${look}: "${it.name}"${elem}. Centered on a plain background. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey',
-    sd: { p: `white background, simple background, isolated, no humans, 1object, full view, centered, masterpiece, best quality, detailed illustration, still life, a single ${word}, ${nameFor(it.name)}${look}${elem}`, w: 640, h: 640, steps: 14 } });
+  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, tier, elem: it.element, noun: word, cat: GEAR_SLOTS.includes(it.slot) ? it.cat : word, prompt: `${STYLE_PREFIX} One single fantasy ${it.cat} item, ${look}: "${it.name}"${elem}. Centered on a plain background. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey',
+    sd: { p: `a single ${adjFor(it.name, word) ? `${adjFor(it.name, word)} ` : ''}${word}, white background, simple background, isolated, no humans, 1object, full view, centered, ${look}${elem}, masterpiece, best quality, detailed illustration, still life`,
+      // fallback for later attempts: the object first and little else, so the noun is not drowned by the look words
+      ps: `a single ${word}, ${look.split(', ').slice(0, 2).join(', ')}, white background, simple background, isolated, no humans, 1object, centered, best quality`, w: 640, h: 640, steps: 14 } });
   add({ id: `icon-${it.id}`, group: '6 Item icons', kind: 'icon', priority: 71, prompt: `Derived from item-${it.id}`, refs: [`item-${it.id}`], out: `icons/${it.id}.webp`, aspect: '1:1', bg: 'grey', mode: 'derive' });
 }
 

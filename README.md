@@ -52,6 +52,11 @@ art so they always match. `scripts/art/generate.mjs` is an alternative paid rout
 the key; the key is read from the environment only and never committed). Reference images used for art direction are not
 part of the repo (`art/reference/` is git-ignored).
 
+Item art is checked automatically: `scripts/art/judge.py` (open CLIP ViT-L/14, local) scores every item picture for the
+right object, a single object, and a look that matches its power (tier 0-1 plain, top tiers god-given). The generator
+re-rolls failures and records the verdicts in `art/qa/ITEMS.md`; `node scripts/art/item-sheets.mjs` draws one review sheet
+per item kind, weakest to strongest, and Dev mode has an Item gallery with the same verdicts.
+
 Playing: the title screen has Continue, Start new game (opens on a short cold open, then straight into the first fight) and
 Dev mode (jump around the story and map, set character levels, spawn items and coin). In battle the Auto button (or `A`)
 lets the AI play your turns. The Inventory (world map or company screen) is an icon grid in four tabs: Equipment, Usable,

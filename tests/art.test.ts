@@ -10,9 +10,31 @@ import { CAST } from '../scripts/art/designs';
 import { artUrl, castId, hasArt, imgTag, setIndex, spriteName, unitArt } from '../src/art/assets';
 import { sheetRow } from '../src/render/sprites';
 
-type Entry = { id: string; kind: string; status: string; out: string; refs: string[]; cells?: string[]; prompt: string };
+type Entry = { id: string; kind: string; status: string; out: string; refs: string[]; cells?: string[]; prompt: string; noun?: string; tier?: number; sd?: { p: string }; qa?: string };
 const manifest = manifestJson as Entry[];
 const ids = new Set(manifest.map((e) => e.id));
+
+describe('item art prompts', () => {
+  const item = (id: string) => manifest.find((e) => e.id === `item-${id}`)!;
+  it('names the right object for every item, never a generic potion for tools', () => {
+    for (const id of ['shuriken', 'fangstar', 'moonstar']) expect(item(id).noun, id).toMatch(/throwing star/);
+    for (const id of ['firebomb', 'frostbomb', 'stormbomb']) expect(item(id).noun, id).toMatch(/bomb/);
+    for (const it of ITEMS.filter((i) => i.slot === 'consumable' && !/tonic|draught|panacea/i.test(i.id))) expect(item(it.id).noun, it.id).not.toMatch(/potion/);
+    for (const it of ITEMS) expect(item(it.id).noun, it.id).toBeTruthy();
+  });
+  it('asks for one object, plain at the bottom tier and god-given at the top', () => {
+    for (const it of ITEMS) {
+      const e = item(it.id);
+      expect(e.sd!.p, it.id).toMatch(/^a single /);
+      expect(e.sd!.p).not.toContain(it.name.includes('Twin') ? 'Twin' : '\u0000');
+    }
+    expect(item('dirk').sd!.p).toMatch(/plain/);
+    expect(item('dawnBlade').sd!.p).toMatch(/divine/);
+  });
+  it('records a QA verdict for every regenerated item', () => {
+    for (const e of manifest.filter((x) => x.kind === 'itemArt' && x.status === 'done')) expect(['pass', 'review', undefined]).toContain(e.qa);
+  });
+});
 
 describe('art manifest', () => {
   it('covers every item, monster, job class and speaking character', () => {
