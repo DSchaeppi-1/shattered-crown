@@ -3704,7 +3704,7 @@
   "refs": [
    "item-wizardCape"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-wizardCape",
@@ -3718,7 +3718,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wayfarerBoots",
@@ -3734,13 +3734,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-wayfarerBoots"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-wayfarerBoots",
@@ -3754,7 +3755,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-powerBand",
@@ -3770,13 +3771,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-powerBand"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-powerBand",
@@ -3812,7 +3814,7 @@
   "refs": [
    "item-wardRing"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-wardRing",

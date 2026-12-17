@@ -37,18 +37,20 @@ progress is in **`art/CHECKLIST.md`**, and the look is described in `art/STYLE.m
 
 ```bash
 npx tsx scripts/art/build-manifest.ts      # rebuild the manifest after adding items, monsters or locations
-GEMINI_API_KEY=... node scripts/art/generate.mjs [--group "2 Cast"] [--limit 20]   # resumes where it stopped
-node scripts/art/process.mjs               # key out backgrounds, slice icon sheets, write public/art/ + index.json
+python scripts/art/diffusers_generate.py   # free local generation; resumes where it stopped (--group, --only, --limit, --redo id,id)
+node scripts/art/make-ui.mjs               # draw the menu kit (SVG/PNG) into public/art/ui
+node scripts/art/process.mjs               # sprite sheets, 64px icons, resizing, public/art/ + index.json
+node scripts/art/contact.mjs out.png id... # labelled contact sheet for reviewing results
 ```
 
-Generation order is menu kit, cast, monsters, job classes, maps, item icons, item art. Sprites are generated from the
-finished portrait or class art (`refs` in the manifest) so they match. In the cloud sandbox use `node scripts/art/generate.mjs --api openai` (the default when `GEMINI_API_KEY` is unset): it talks to
-Gemini's OpenAI-compatible endpoint and the egress proxy injects the saved network secret, so the script never sees the key.
-**Image models need billing enabled on the Google AI project that owns the key**; on the free tier they return 429 with
-`limit: 0` and the run stops cleanly. The key is read from the environment only; never
-commit it. `.mcp.json` also registers `mcp-image` (pinned to 0.20.1) so Claude Code can generate the same entries
-interactively into `assets/generated/`; give it the key as a **network secret** on host `generativelanguage.googleapis.com`
-under header `x-goog-api-key`, or as the `GEMINI_API_KEY` environment variable.
+Generation is free and runs locally: Animagine XL 4.0 (SDXL anime model) through `diffusers` on CPU in bf16, with the
+SDXL fp16-fix VAE and the LCM LoRA for the fast tier (items, tiles), and `rembg` for background cut-outs. Portraits,
+class art and monsters use the high-quality sampler (~2 minutes each); items and tiles use the fast one (~1 minute).
+Set up a venv with `torch diffusers transformers accelerate safetensors peft rembg onnxruntime`, point `HF_HOME` and
+`U2NET_HOME` at writable caches, then run the generator. Map sprites, item icons and busts are derived from the parent
+art so they always match. `scripts/art/generate.mjs` is an alternative paid route through the Gemini API (needs billing on
+the key; the key is read from the environment only and never committed). Reference images used for art direction are not
+part of the repo (`art/reference/` is git-ignored).
 
 In the game: cut-scenes show the speaker's portrait on their side with typed text; battle units use the sprite sheet
 (3 frames x 4 facings relative to the camera); company, formation and unit cards show portraits and class art; shops and
