@@ -8,7 +8,7 @@
  *  - paid Gemini icon sheets, if present, are sliced into icons.
  *   node scripts/art/process.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
 
@@ -101,6 +101,23 @@ async function spriteSheet(parentBuf) {
   return sharp({ create: { width: 768, height: 1024, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(cells);
 }
 
+
+const AURA = { fire: '#ff7a3a', ice: '#7fd4ff', lightning: '#ffe44d', water: '#4da6ff', wind: '#9dffb0', earth: '#c9a06a', holy: '#fff2a8', dark: '#a56bff' };
+/** Rare gear glows: tier 4 and up gets a halo (element-coloured when it has an element) that grows with power. */
+async function withAura(buf, tier, elem) {
+  if (!(tier >= 4)) return sharp(buf).trim().png().toBuffer();
+  const t = await sharp(buf).trim().png().toBuffer({ resolveWithObject: true });
+  const pad = Math.round(Math.max(t.info.width, t.info.height) * 0.24);
+  const padded = await sharp(t.data).extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer({ resolveWithObject: true });
+  const hex = (AURA[elem] ?? '#ffd66b').slice(1);
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const strength = [0.5, 0.65, 0.8, 0.95, 1.1, 1.1][Math.min(5, tier - 4)];
+  const alpha = await sharp(padded.data).extractChannel(3).blur(Math.max(1, pad * (tier >= 8 ? 0.55 : 0.4))).linear(2.6 * strength, 0).png().toBuffer();
+  const glow = await sharp({ create: { width: padded.info.width, height: padded.info.height, channels: 3, background: { r, g, b } } }).joinChannel(alpha).png().toBuffer();
+  return sharp(glow).composite([{ input: padded.data }]).png().toBuffer();
+}
+const entryById = new Map(manifest.map((x) => [x.id, x]));
+
 let derived = 0;
 for (const e of manifest) {
   const name = e.out.replace(/^[a-z]+\//, '').replace(/\.\w+$/, '');
@@ -111,7 +128,8 @@ for (const e of manifest) {
       if (!parent) continue;
       if (e.kind === 'sprite') await save(await spriteSheet(parent), e.out);
       else if (e.kind === 'icon') {
-        const t = await sharp(parent).trim().resize(56, 56, { fit: 'inside' }).png().toBuffer();
+        const pe = entryById.get(e.refs[0]);
+        const t = await sharp(await withAura(parent, pe?.tier ?? 0, pe?.elem)).resize(56, 56, { fit: 'inside' }).png().toBuffer();
         await save(sharp({ create: { width: 64, height: 64, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: t, gravity: 'centre' }]), e.out);
       } else continue;
       e.status = 'done'; derived++;
@@ -131,7 +149,7 @@ for (const e of manifest) {
         case 'sprite': await save(sharp(buf).resize({ width: 768, withoutEnlargement: true }), e.out); break;
         case 'portrait': case 'class': await save(sharp(buf).trim().resize({ height: 1200, withoutEnlargement: true }), e.out); break;
         case 'bust': case 'monster': await save(sharp(buf).trim().resize({ width: 900, height: 900, fit: 'inside', withoutEnlargement: true }), e.out); break;
-        case 'itemArt': await save(sharp(buf).trim().resize({ width: 480, height: 480, fit: 'inside', withoutEnlargement: true }), e.out); break;
+        case 'itemArt': await save(sharp(await withAura(buf, e.tier ?? 0, e.elem)).resize({ width: 480, height: 480, fit: 'inside', withoutEnlargement: true }), e.out); break;
         case 'ui': await save(sharp(buf), e.out, 'png'); break;
         case 'map': await save(sharp(buf).resize({ width: 2000, kernel: 'lanczos3' }).sharpen(), e.out); break;
         case 'tiles': await save(sharp(buf).resize(512, 512), e.out); break;
@@ -146,5 +164,10 @@ writeFileSync('art/manifest.json', JSON.stringify(manifest, null, 1) + '\n');
 let md = readFileSync('art/CHECKLIST.md', 'utf8').replace(/\*\*\d+ \/ \d+ done\.\*\*/, `**${manifest.filter((x) => x.status === 'done').length} / ${manifest.length} done.**`);
 for (const e of manifest) md = md.replace(new RegExp(`- \\[[ x]\\] ${e.id}(?: \\(failed\\))?$`, 'm'), `- [${e.status === 'done' ? 'x' : ' '}] ${e.id}`);
 writeFileSync('art/CHECKLIST.md', md);
+// files from an earlier pass stay playable while their entry is being regenerated
+for (const dir of Object.keys(have)) {
+  const d = `${OUT}/${dir}`;
+  if (existsSync(d)) for (const f of readdirSync(d)) if (/\.(webp|png|svg)$/.test(f)) have[dir][f.replace(/\.\w+$/, '')] = 1;
+}
 writeFileSync(`${OUT}/index.json`, JSON.stringify(Object.fromEntries(Object.entries(have).map(([k, v]) => [k, Object.keys(v).sort()]))) + '\n');
 console.log('processed', derived, 'derived;', Object.entries(have).map(([k, v]) => `${k}:${Object.keys(v).length}`).join(' '));

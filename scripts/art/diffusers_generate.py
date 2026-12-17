@@ -62,6 +62,19 @@ def load(device):
     return pipe, StableDiffusionXLImg2ImgPipeline(**pipe.components).to(device)
 
 
+def is_multi(cut) -> bool:
+    """True when an RGBA cut-out holds several comparable separate pieces (a set instead of one item)."""
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(cut.convert("RGBA").resize((256, 256)))[..., 3] > 40
+    a = ndimage.binary_closing(a, iterations=3)
+    lab, n = ndimage.label(a)
+    if n < 2:
+        return False
+    sizes = sorted(ndimage.sum(a, lab, range(1, n + 1)), reverse=True)
+    return bool(sizes[1] > 0.30 * sizes[0] and sizes[1] > 0.03 * a.size)
+
+
 def use_tier(pipe, img2img, hq):
     """Switch both pipelines between full sampling (LoRA off) and LCM fast sampling (LoRA on)."""
     base = pipe.scheduler.config
@@ -129,10 +142,7 @@ def main():
         if e["kind"] in ("map", "backdrop"):
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, very aesthetic")
         elif e["kind"] == "itemArt":
-            prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
-                                     "white background, simple background, isolated, no humans, 1object, single item, full view, entire object visible, centered, masterpiece, best quality, absurdres, detailed illustration")
-            prompt = prompt.replace("cloth outfit on a mannequin", "folded cloth outfit")
-            sd = {**sd, "w": 640, "h": 640}
+            prompt = sd["p"]
         elif hq:
             # background tags first: CLIP only reads 77 tokens and scenery creeps in otherwise
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
@@ -155,11 +165,22 @@ def main():
                 steps = 14 if e["kind"] == "itemArt" else HQ_STEPS if hq else sd.get("steps", 8)
                 img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
                            guidance_scale=guide, generator=g).images[0]
-            img.save(out)
+            cut = None
             if e.get("bg", "none") != "none":
                 cut = cutout(img, e["kind"])
-                if cut is not None:
-                    cut.save(RAW / f"{e['id']}.cut.png")
+                # items must be ONE object: re-roll when the cut-out holds several comparable pieces
+                tries = 0
+                while e["kind"] == "itemArt" and cut is not None and is_multi(cut) and tries < 3:
+                    tries += 1
+                    g = torch.Generator().manual_seed(seed_for(e, a.seed) + 7919 * tries)
+                    img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
+                               guidance_scale=guide, generator=g).images[0]
+                    cut = cutout(img, e["kind"])
+                if tries:
+                    print(f"  {e['id']}: {tries} re-roll(s) for a single object", flush=True)
+            img.save(out)
+            if cut is not None:
+                cut.save(RAW / f"{e['id']}.cut.png")
             e["status"] = "done"; n += 1
             print(f"{e['id']} ok {time.time() - t:.0f}s", flush=True)
         except Exception as err:  # keep going; a failed entry is retried next run

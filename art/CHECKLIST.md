@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **598 / 635 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **398 / 635 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
@@ -82,11 +82,11 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [x] tiles-greywater
 - [x] backdrop-greywater
 
-## 6 Item icons (205/224)
+## 6 Item icons (206/224)
 
-205 done. Remaining: icon-striderPlume, icon-gremlinEar, icon-cinderAsh, icon-prowlerPelt, icon-bleachedBone, icon-gazerLens, icon-bloatrootPod, icon-wyrmScale, icon-frayedRope, icon-dentedBuckle, icon-tarnishedLocket, icon-crackedSignet, icon-ducalSilver, icon-reeveLetter, icon-charterMarrow, icon-charterIron, icon-sealedDispatch, icon-charterArchive, icon-stewardSeal
+206 done. Remaining: icon-gremlinEar, icon-cinderAsh, icon-prowlerPelt, icon-bleachedBone, icon-gazerLens, icon-bloatrootPod, icon-wyrmScale, icon-frayedRope, icon-dentedBuckle, icon-tarnishedLocket, icon-crackedSignet, icon-ducalSilver, icon-reeveLetter, icon-charterMarrow, icon-charterIron, icon-sealedDispatch, icon-charterArchive, icon-stewardSeal
 
-## 7 Item art (205/224)
+## 7 Item art (209/224)
 
-205 done. Remaining: item-striderPlume, item-gremlinEar, item-cinderAsh, item-prowlerPelt, item-bleachedBone, item-gazerLens, item-bloatrootPod, item-wyrmScale, item-frayedRope, item-dentedBuckle, item-tarnishedLocket, item-crackedSignet, item-ducalSilver, item-reeveLetter, item-charterMarrow, item-charterIron, item-sealedDispatch, item-charterArchive, item-stewardSeal
+209 done. Remaining: item-bleachedBone, item-gazerLens, item-bloatrootPod, item-wyrmScale, item-frayedRope, item-dentedBuckle, item-tarnishedLocket, item-crackedSignet, item-ducalSilver, item-reeveLetter, item-charterMarrow, item-charterIron, item-sealedDispatch, item-charterArchive, item-stewardSeal
 

@@ -2,7 +2,7 @@ import { ITEM, itemSummary, type ItemDef, type Slot } from '../data/items';
 import { canEquip, equipItem, SLOTS, SLOT_LABEL, type Character } from '../engine/character';
 import type { SaveData } from '../game/save';
 import { artUrl } from '../art/assets';
-import { itemIcon } from './itemview';
+import { itemIcon, rarityIndex, rarityOf } from './itemview';
 
 export type InvTab = 'equipment' | 'usable' | 'quest' | 'chaff';
 
@@ -65,7 +65,7 @@ export function openInventory(data: SaveData, onClose: () => void, onChange: () 
     if (!list.some(([i]) => i.id === sel)) sel = list[0]?.[0].id ?? null;
     const counts = Object.fromEntries(TABS.map((t) => [t.id, packFor(data, t.id).reduce((s, [, n]) => s + n, 0)])) as Record<InvTab, number>;
     const cell = ([i, n]: [ItemDef, number]) =>
-      `<button class="cell ${i.id === sel ? 'on' : ''}" data-id="${i.id}" title="${i.name}">${itemIcon(i.id)}${n > 1 ? `<span class="qty">×${n}</span>` : ''}</button>`;
+      `<button class="cell r${rarityIndex(i.id)} ${i.id === sel ? 'on' : ''}" data-id="${i.id}" data-tip="${i.id}">${itemIcon(i.id)}${n > 1 ? `<span class="qty">×${n}</span>` : ''}</button>`;
     // The usable tab groups remedies apart from throwing tools.
     const grid = tab === 'usable'
       ? [['Potions & cures', list.filter(([i]) => i.wp === undefined)], ['Throwing tools', list.filter(([i]) => i.wp !== undefined)]]
@@ -78,8 +78,8 @@ export function openInventory(data: SaveData, onClose: () => void, onChange: () 
     const who = it && tab === 'equipment' ? data.company.filter((c) => slotFor(c, it.id)) : [];
     const detail = it ? `
       <div class="dart">${art ? `<img src="${art}" alt="${it.name}" draggable="false">` : `<span class="glyph big">${GLYPH[it.slot]}</span>`}</div>
-      <h3>${it.name} <small>×${have}</small></h3>
-      <div class="small">${it.slot === 'consumable' ? (it.wp !== undefined ? 'throwing tool' : 'remedy') : it.slot}${it.cat !== it.slot && it.slot !== 'consumable' ? ` · ${it.cat}` : ''}${GEAR.includes(it.slot) ? ` · tier ${it.tier}` : ''}</div>
+      <h3 class="r${rarityIndex(it.id)}">${it.name} <small>×${have}</small></h3>
+      <div class="small r${rarityIndex(it.id)}">${rarityOf(it.id)} · ${it.slot === 'consumable' ? (it.wp !== undefined ? 'throwing tool' : 'remedy') : it.slot}${it.cat !== it.slot && it.slot !== 'consumable' ? ` · ${it.cat}` : ''}${GEAR.includes(it.slot) ? ` · tier ${it.tier}` : ''}</div>
       ${itemSummary(it) ? `<p>${itemSummary(it)}</p>` : ''}
       ${it.slot === 'chaff' ? `<p class="small">Sells for <b>${it.price}</b> coin each (${it.price * have} for all ${have}). Chaff is worth only its price.</p>` : ''}
       ${it.slot === 'quest' ? '<p class="small">Quest item: kept for the story, never sold.</p>' : ''}

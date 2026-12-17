@@ -41,10 +41,12 @@ export function playScene(lines: Line[], heading?: string, backdrop?: string): P
       // Custom properties resolve url() against the stylesheet, so hand it an absolute URL.
       if (backdrop) box.style.setProperty('--bd', `url("${new URL(backdrop, document.baseURI).href}")`);
       box.innerHTML = `<div class="dstage">${portrait('left')}${portrait('right')}</div>
+        <div class="dbox">
         ${heading && i === 0 ? `<div class="dhead">${heading}</div>` : ''}
         ${l.who ? `<div class="dwho" style="color:${COLORS[l.who] ?? '#ffe9b0'}">${l.who}</div>` : ''}
         <div class="dtext ${l.who ? '' : 'narr'}"></div>
-        <div class="dnav"><span>${i + 1}/${lines.length}</span><button id="dskip">Skip</button><button id="dnext">${i + 1 < lines.length ? 'Next ▸' : 'Continue ▸'}</button></div>`;
+        <div class="dnav"><span>${i + 1}/${lines.length}</span><button id="dskip">Skip</button><button id="dnext">${i + 1 < lines.length ? 'Next ▸' : 'Continue ▸'}</button></div>
+        </div>`;
       (document.getElementById('dskip') as HTMLButtonElement).onclick = (e) => { e.stopPropagation(); close(); };
       (document.getElementById('dnext') as HTMLButtonElement).onclick = (e) => { e.stopPropagation(); advance(); };
       full = l.text; typing = true;

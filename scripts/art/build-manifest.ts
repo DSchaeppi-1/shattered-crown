@@ -23,6 +23,8 @@ export interface Entry {
    * scripts/art/make-ui.mjs, `paid` = only the Gemini route (icon sheets).
    */
   mode: 'gen' | 'derive' | 'bust' | 'svg' | 'paid';
+  /** Items: power tier (0 = basic) and element; process.mjs scales the aura with them. */
+  tier?: number; elem?: string;
   /** Stable Diffusion settings for `gen`/`bust` entries. */
   sd?: { p: string; w: number; h: number; steps?: number };
   status: 'todo' | 'done' | 'failed'; attempts: number;
@@ -94,9 +96,28 @@ const ID_WORDS: Record<string, string> = {
   wyrmScale: 'large iridescent dragon scale', frayedRope: 'coil of frayed rope', dentedBuckle: 'dented brass belt buckle', tarnishedLocket: 'tarnished silver locket on a chain', crackedSignet: 'gold signet ring with a cracked red stone',
 };
 // 6. Items: large art, then a derived 64px icon
+/** How impressive an item looks scales with its power: tier 0 is the plain base version, high tiers are ornate and radiant. */
+const TIER_LOOK = [
+  'plain, simple, basic, crude, unadorned, mundane, no glow',
+  'simple, sturdy, plain steel, little decoration, no glow',
+  'well made, polished, fine trim, one small gem',
+  'fine craftsmanship, silver and gold trim, engraved, small gems',
+  'ornate, gold filigree, glowing gems, faint magical aura',
+  'ornate masterwork, intricate gold filigree, bright glowing gems, magical aura',
+  'exquisite, radiant magical aura, glowing runes, floating sparkles',
+  'legendary, brilliant glowing aura, glowing runes, light rays, floating sparks',
+  'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
+  'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
+];
 const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
 for (const it of order) {
-  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, prompt: `${STYLE_PREFIX} Detailed inspect illustration of one fantasy ${it.cat} item: "${it.name}"${it.element ? `, ${it.element} aligned` : ''}${it.slot === 'weapon' ? ', shown diagonally with ornate detailing' : ''}. Centered on a soft dark teal vignette with faint gold light. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey', sd: { p: `${SD_BASE}, no humans, still life, single object, centered, fantasy rpg ${ID_WORDS[it.id] ?? ITEM_WORDS[it.cat] ?? it.cat}, ${it.name}${it.element ? `, ${it.element} glow` : ''}`, w: 768, h: 768, steps: 6 } });
+  const word = ID_WORDS[it.id] ?? ITEM_WORDS[it.cat] ?? it.cat;
+  // consumables and keepsakes are not "powered up": potions get fancier with strength, scrap stays scrap
+  const tier = it.slot === 'chaff' || it.slot === 'quest' ? 0 : it.tier;
+  const look = TIER_LOOK[Math.min(9, tier)];
+  const elem = it.element ? `, ${it.element} element` : '';
+  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, tier, elem: it.element, prompt: `${STYLE_PREFIX} One single fantasy ${it.cat} item, ${look}: "${it.name}"${elem}. Centered on a plain background. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey',
+    sd: { p: `white background, simple background, no humans, 1object, solo, single ${word}, ${it.name}, ${look}${elem}, masterpiece, best quality, detailed illustration`, w: 640, h: 640, steps: 14 } });
   add({ id: `icon-${it.id}`, group: '6 Item icons', kind: 'icon', priority: 71, prompt: `Derived from item-${it.id}`, refs: [`item-${it.id}`], out: `icons/${it.id}.webp`, aspect: '1:1', bg: 'grey', mode: 'derive' });
 }
 

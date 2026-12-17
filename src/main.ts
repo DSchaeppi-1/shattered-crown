@@ -21,6 +21,7 @@ import { load, save, reset, hasSave, type SaveData } from './game/save';
 import { openParty } from './ui/party';
 import { openShop } from './ui/shop';
 import { openInventory } from './ui/inventory';
+import { initTips } from './ui/itemview';
 import { openDev } from './ui/dev';
 import { ITEM_NAME } from './data/items';
 import * as hud from './ui/hud';
@@ -506,4 +507,5 @@ document.getElementById('rotR')!.onclick = () => scene.rotate(1);
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, scaled(ms / 1000) * 1000));
 (window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, get sprites() { return sprites; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish, fx, settings, tileAt: (x: number, y: number) => tileTop(map, x, y), audio: { musicPlaying, audioReady } };
+initTips();
 void initArt().then(() => title());

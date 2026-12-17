@@ -7,6 +7,7 @@ import { FAMILY, MONSTER, skillsOf } from '../data/monsters';
 import type { SaveData } from '../game/save';
 import { imgTag, unitArt, hasArt } from '../art/assets';
 import { openInventory } from './inventory';
+import { itemIcon, rarityIndex } from './itemview';
 
 /** Full-screen company screen: change jobs, learn abilities with JP, set ability slots. */
 export function openParty(data: SaveData, onClose: () => void, onChange: () => void) {
@@ -14,6 +15,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
   root.style.display = 'block';
   let sel = 0;
   let browseJob = data.company[0].job;
+  let pick: (typeof SLOTS)[number] | null = null;
 
   const render = () => {
     const c = data.company[sel];
@@ -32,27 +34,42 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
     const slot = (name: string, kind: string, cur: string | null) =>
       `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
 
+    const SHORT: Record<(typeof SLOTS)[number], string> = { rh: 'Weapon', lh: 'Off-hand', head: 'Head', body: 'Body', acc: 'Accessory' };
+    const gslot = (slot: (typeof SLOTS)[number]) => {
+      const cur = c.equip[slot];
+      return `<button class="gslot ${cur ? `filled r${rarityIndex(cur)}` : ''} ${pick === slot ? 'on' : ''}" data-gslot="${slot}" ${cur ? `data-tip="${cur}"` : ''} title="${cur ? '' : SLOT_LABEL[slot]}"><span class="gname">${SHORT[slot]}</span>${cur ? itemIcon(cur) : '<span class="gempty">+</span>'}</button>`;
+    };
+    const doll = () => {
+      const a = unitArt(c);
+      return `<div class="doll"><div class="dollcol">${gslot('head')}${gslot('body')}${gslot('acc')}</div>
+        <div class="dollart">${a ? imgTag(a.kind, a.name, 'dollimg') : '<span class="glyph big">♜</span>'}<div class="dollname"><b>Lv ${c.level}</b> · ${JOB[c.job].name}</div></div>
+        <div class="dollcol">${gslot('rh')}${gslot('lh')}</div></div>`;
+    };
+    const pickPanel = () => {
+      if (!pick) return '';
+      const cur = c.equip[pick];
+      const options = Object.entries(data.pack).filter(([id, n]) => n > 0 && canEquip(c, id, pick!) && id !== cur).map(([id]) => id).sort((x, y) => ITEM[y].tier - ITEM[x].tier);
+      return `<div class="pickpanel"><h4>${SLOT_LABEL[pick]} <small>pick an item from the pack</small></h4>
+        ${cur ? `<button class="pk" data-pick="">${itemIcon(cur)}<b>Remove ${ITEM_NAME(cur)}</b><small>back to the pack</small></button>` : ''}
+        ${options.map((id) => `<button class="pk r${rarityIndex(id)}" data-pick="${id}" data-tip="${id}">${itemIcon(id)}<b>${ITEM_NAME(id)}</b><small>${itemSummary(ITEM[id])}</small></button>`).join('') || '<i class="small">Nothing in the pack fits this slot for their job.</i>'}</div>`;
+    };
     root.innerHTML = `
       <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> <button id="pinv">Inventory</button></div><button id="pclose">Done</button></div>
       <div class="pbody">
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
-          <div class="pstats ${unitArt(c) ? 'withart' : ''}">
-            ${(() => { const a = unitArt(c); return a ? imgTag(a.kind, a.name, 'pfull') : ''; })()}
+          <div class="pstats ${mon ? (unitArt(c) ? 'withart' : '') : 'dollmode'}">
+            ${mon ? (() => { const a = unitArt(c); return a ? imgTag(a.kind, a.name, 'pfull') : ''; })() : doll()}
+            <div class="${mon ? '' : 'pinfo'}">
             <h3>${c.name}${c.story ? '' : ` <button id="dismiss" title="Send this recruit home; their gear returns to the pack">Dismiss</button>`} <small>${mon ? `${FAMILY[mon.family].name} (tier ${mon.tier})` : c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
             <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
             <div>Brave ${c.brave} · Faith ${c.faith} · ${d.weapon.name} (WP ${d.weapon.wp}${d.offhand ? ` + ${d.offhand.name}` : ''}) · Shield ${d.shieldEv}%/${d.shieldMev}% · Cape ${d.accEv}%/${d.accMev}%</div>
-            ${mon ? `<div>${elems || 'No elemental affinities.'}</div>` : `<div class="slots">${SLOTS.map((slot) => {
-              const cur = c.equip[slot];
-              const options = Object.entries(data.pack).filter(([id, n]) => n > 0 && canEquip(c, id, slot)).map(([id]) => id);
-              return `<label>${SLOT_LABEL[slot]}<select data-equip="${slot}" title="${cur ? itemSummary(ITEM[cur]) : ''}">
-                <option value="">${cur ? '— remove —' : '—'}</option>${cur ? `<option value="${cur}" selected>${ITEM_NAME(cur)}</option>` : ''}
-                ${options.filter((id) => id !== cur).map((id) => `<option value="${id}" title="${itemSummary(ITEM[id])}">${ITEM_NAME(id)} (${itemSummary(ITEM[id])})</option>`).join('')}</select></label>`;
-            }).join('')}</div>
+            ${mon ? `<div>${elems || 'No elemental affinities.'}</div>` : `${pickPanel()}
             <div class="slots">
               <label>Secondary<select data-slot="secondary">${opt(null, '—', c.secondary)}${secondaryJobs.map((j) => opt(j, JOB[j].command, c.secondary)).join('')}</select></label>
               ${slot('Reaction', 'reaction', c.reaction)}${slot('Support', 'support', c.support)}${slot('Movement', 'movement', c.movement)}
             </div>`}
+            </div>
           </div>
           ${mon ? monsterPanel() : `
           <h4>Jobs <small>click a job to view its abilities; "Become" to change</small></h4>
@@ -83,10 +100,11 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
     };
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
     root.querySelector<HTMLButtonElement>('#pinv')!.onclick = () => openInventory(data, render, onChange);
-    root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
+    root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { pick = null; sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
     root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));
     root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); validateEquip(c, data.pack); browseJob = c.job; onChange(); render(); }));
-    root.querySelectorAll<HTMLSelectElement>('[data-equip]').forEach((sel) => (sel.onchange = () => { equipItem(c, sel.dataset.equip as typeof SLOTS[number], sel.value || null, data.pack); onChange(); render(); }));
+    root.querySelectorAll<HTMLElement>('[data-gslot]').forEach((b) => (b.onclick = () => { const sl = b.dataset.gslot as (typeof SLOTS)[number]; pick = pick === sl ? null : sl; render(); }));
+    root.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => (b.onclick = () => { equipItem(c, pick!, b.dataset.pick || null, data.pack); pick = null; onChange(); render(); }));
     root.querySelectorAll<HTMLElement>('[data-learn]').forEach((b) => (b.onclick = () => { learn(c, b.dataset.learn!); onChange(); render(); }));
     root.querySelectorAll<HTMLSelectElement>('[data-slot]').forEach((s) => (s.onchange = () => {
       const v = s.value || null;
