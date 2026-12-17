@@ -13,15 +13,17 @@
   "top": "shield"
  },
  "item-angelRing": {
-  "divine": -3.65,
+  "attempts": 1,
+  "divine": 2.8,
   "id": "item-angelRing",
   "identity": true,
   "noun": "one ring",
   "one": true,
+  "ornate": -2.69,
   "pass": true,
   "power": true,
   "rank": 1,
-  "single": 0.813,
+  "single": 0.89,
   "tier": 6,
   "top": "one ring"
  },
@@ -236,17 +238,19 @@
   "top": "golden hairpin"
  },
  "item-chainMail": {
-  "divine": -2.19,
+  "attempts": 4,
+  "divine": -1.1,
   "id": "item-chainMail",
   "identity": true,
   "noun": "chain mail shirt",
   "one": true,
+  "ornate": -1.93,
   "pass": true,
   "power": true,
-  "rank": 37,
-  "single": 0.833,
+  "rank": 3,
+  "single": 0.86,
   "tier": 1,
-  "top": "mirror-polished armor cuirass"
+  "top": "chain mail vest"
  },
  "item-chainVest": {
   "divine": 7.13,
@@ -661,17 +665,19 @@
   "top": "rogue cap"
  },
  "item-featherCape": {
-  "divine": -0.02,
+  "attempts": 4,
+  "divine": 1.5,
   "id": "item-featherCape",
   "identity": false,
   "noun": "cloth cape with a clasp",
   "one": true,
+  "ornate": -1.57,
   "pass": false,
   "power": true,
-  "rank": 91,
-  "single": 0.9,
+  "rank": 21,
+  "single": 0.937,
   "tier": 6,
-  "top": "clouded round crystal lens with an eye pupil"
+  "top": "crescent-bladed throwing star"
  },
  "item-firebomb": {
   "attempts": 5,
@@ -831,17 +837,19 @@
   "top": "great helm with a cross visor"
  },
  "item-giltMail": {
-  "divine": 1.59,
+  "attempts": 3,
+  "divine": 0.28,
   "id": "item-giltMail",
-  "identity": false,
+  "identity": true,
   "noun": "plate armor",
-  "one": false,
-  "pass": false,
+  "one": true,
+  "ornate": -2.07,
+  "pass": true,
   "power": true,
-  "rank": 29,
-  "single": 0.037,
+  "rank": 3,
+  "single": 0.757,
   "tier": 3,
-  "top": "dagger"
+  "top": "shield"
  },
  "item-giltShield": {
   "divine": -0.56,
@@ -1040,30 +1048,34 @@
   "top": "great two-handed axe"
  },
  "item-hushRing": {
-  "divine": 3.4,
+  "attempts": 1,
+  "divine": 3.44,
   "id": "item-hushRing",
-  "identity": false,
+  "identity": true,
   "noun": "one ring",
   "one": true,
-  "pass": false,
+  "ornate": 2.24,
+  "pass": true,
   "power": true,
-  "rank": 8,
-  "single": 0.659,
+  "rank": 1,
+  "single": 0.915,
   "tier": 4,
-  "top": "shield"
+  "top": "one ring"
  },
  "item-ironBracer": {
-  "divine": 8.73,
+  "attempts": 4,
+  "divine": 8.54,
   "id": "item-ironBracer",
   "identity": false,
   "noun": "one metal arm bracer",
   "one": true,
+  "ornate": -1.31,
   "pass": false,
   "power": true,
-  "rank": 15,
-  "single": 0.839,
+  "rank": 20,
+  "single": 0.972,
   "tier": 7,
-  "top": "dagger"
+  "top": "heavy lance"
  },
  "item-ironFan": {
   "divine": 13.0,
@@ -1118,17 +1130,19 @@
   "top": "spear"
  },
  "item-jewelChain": {
-  "divine": 4.3,
+  "attempts": 4,
+  "divine": 2.62,
   "id": "item-jewelChain",
-  "identity": true,
+  "identity": false,
   "noun": "jeweled necklace",
   "one": true,
-  "pass": true,
+  "ornate": 0.38,
+  "pass": false,
   "power": true,
-  "rank": 1,
-  "single": 0.929,
+  "rank": 13,
+  "single": 0.953,
   "tier": 9,
-  "top": "jeweled necklace"
+  "top": "shield"
  },
  "item-katCloud": {
   "divine": 3.46,
@@ -1328,17 +1342,19 @@
   "top": "dark metal scale vest"
  },
  "item-leatherMail": {
-  "divine": 4.09,
+  "attempts": 3,
+  "divine": -1.9,
   "id": "item-leatherMail",
-  "identity": false,
+  "identity": true,
   "noun": "leather armor cuirass",
   "one": true,
-  "pass": false,
-  "power": false,
-  "rank": 28,
-  "single": 0.831,
+  "ornate": -6.29,
+  "pass": true,
+  "power": true,
+  "rank": 1,
+  "single": 0.947,
   "tier": 0,
-  "top": "shield"
+  "top": "leather armor cuirass"
  },
  "item-leatherVest": {
   "divine": -3.48,
@@ -1380,17 +1396,19 @@
   "top": "potion bottle with blue liquid"
  },
  "item-linenCuirass": {
-  "divine": 2.81,
+  "attempts": 1,
+  "divine": -1.54,
   "id": "item-linenCuirass",
-  "identity": false,
+  "identity": true,
   "noun": "quilted linen armor cuirass",
   "one": true,
-  "pass": false,
-  "power": false,
-  "rank": 35,
-  "single": 0.927,
+  "ornate": -3.65,
+  "pass": true,
+  "power": true,
+  "rank": 2,
+  "single": 0.718,
   "tier": 0,
-  "top": "shield"
+  "top": "mirror-polished armor cuirass"
  },
  "item-linenRobe": {
   "divine": 0.64,
@@ -1445,17 +1463,19 @@
   "top": "golden harp"
  },
  "item-magicBand": {
-  "divine": 2.51,
+  "attempts": 1,
+  "divine": 1.72,
   "id": "item-magicBand",
   "identity": true,
   "noun": "arcane gauntlet glove",
   "one": true,
+  "ornate": 0.51,
   "pass": true,
   "power": true,
   "rank": 2,
-  "single": 0.974,
+  "single": 0.863,
   "tier": 6,
-  "top": "shield"
+  "top": "elixir flask with golden liquid"
  },
  "item-manaDraught": {
   "divine": 2.67,
@@ -1775,17 +1795,19 @@
   "top": "dagger"
  },
  "item-plateMail": {
-  "divine": -0.88,
+  "attempts": 1,
+  "divine": -2.07,
   "id": "item-plateMail",
-  "identity": false,
+  "identity": true,
   "noun": "plate armor",
   "one": true,
-  "pass": false,
+  "ornate": -3.28,
+  "pass": true,
   "power": true,
-  "rank": 9,
-  "single": 0.918,
+  "rank": 2,
+  "single": 0.976,
   "tier": 3,
-  "top": "thick spell book"
+  "top": "shield"
  },
  "item-platinDagger": {
   "divine": -2.16,
@@ -1935,17 +1957,19 @@
   "top": "dagger"
  },
  "item-redSlippers": {
-  "divine": 7.26,
+  "attempts": 2,
+  "divine": 7.15,
   "id": "item-redSlippers",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "pass": false,
+  "ornate": 6.16,
+  "pass": true,
   "power": true,
-  "rank": 81,
-  "single": 0.63,
+  "rank": 1,
+  "single": 0.962,
   "tier": 5,
-  "top": "dagger"
+  "top": "pair of leather boots"
  },
  "item-rimeShield": {
   "divine": -1.92,
@@ -2200,15 +2224,17 @@
   "top": "dagger"
  },
  "item-silverMail": {
-  "divine": 1.36,
+  "attempts": 1,
+  "divine": -0.49,
   "id": "item-silverMail",
-  "identity": false,
+  "identity": true,
   "noun": "plate armor",
   "one": true,
-  "pass": false,
+  "ornate": -3.73,
+  "pass": true,
   "power": true,
-  "rank": 6,
-  "single": 0.852,
+  "rank": 3,
+  "single": 0.985,
   "tier": 2,
   "top": "shield"
  },

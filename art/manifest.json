@@ -3891,7 +3891,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-elfCape",
@@ -3911,7 +3911,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3931,7 +3933,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorRing",
@@ -3951,7 +3953,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -3971,7 +3975,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-hushRing",
@@ -3991,7 +3995,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4011,7 +4017,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-redSlippers",
@@ -4031,7 +4037,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4051,7 +4059,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherCape",
@@ -4071,7 +4079,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4091,7 +4101,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-magicBand",
@@ -4111,7 +4121,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4131,7 +4143,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-angelRing",
@@ -4151,7 +4163,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4171,7 +4185,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-ironBracer",
@@ -4191,7 +4205,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4211,7 +4227,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-jewelChain",
@@ -4231,7 +4247,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4251,7 +4269,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherMail",
@@ -4271,7 +4289,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4291,7 +4311,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenCuirass",
@@ -4311,7 +4331,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4373,7 +4395,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chainMail",
@@ -4393,7 +4415,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4413,7 +4437,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverMail",
@@ -4433,7 +4457,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4453,7 +4479,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-plateMail",
@@ -4473,7 +4499,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -4493,7 +4521,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-giltMail",
@@ -4513,7 +4541,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [

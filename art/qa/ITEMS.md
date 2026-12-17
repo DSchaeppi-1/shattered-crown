@@ -1,6 +1,6 @@
 # Item art QA
 
-Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
+Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 
 - identity: the intended object ranks in the top 3 of all item nouns
 - one: probability of a single object >= 0.7 (against two, three or a set)
@@ -8,7 +8,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 
 | item | tier | object | rank (top guess) | single | ornament | grandeur | result |
 |---|---|---|---|---|---|---|---|
-| magicBand | 6 | arcane gauntlet glove | 2 (shield) | 0.97 | +0.0 | +2.5 | pass |
+| magicBand | 6 | arcane gauntlet glove | 2 (elixir flask with golden liquid) | 0.86 | +0.5 | +1.7 | pass |
 | bambooPole | 2 | bamboo fighting pole | 1 (bamboo fighting pole) | 0.10 | +0.0 | +5.2 | REVIEW: one |
 | barbute | 2 | barbute helmet | 70 (dagger) | 0.65 | +0.0 | +3.7 | REVIEW: identity |
 | blackHood | 5 | black cloth hood | 55 (dagger) | 0.97 | +0.0 | +7.3 | REVIEW: identity |
@@ -18,13 +18,13 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | bronzeMail | 1 | bronze armor cuirass | 2 (shield) | 0.16 | -1.4 | +2.6 | REVIEW: one |
 | featherCap | 0 | cap with a feather plume | 4 (rogue cap) | 0.33 | +0.0 | +4.4 | REVIEW: one, power |
 | flashCap | 6 | cap with a lightning feather | 27 (forbidden spell tome book) | 0.97 | +0.0 | +3.8 | REVIEW: identity |
-| chainMail | 1 | chain mail shirt | 37 (mirror-polished armor cuirass) | 0.83 | +0.0 | -2.2 | pass |
+| chainMail | 1 | chain mail shirt | 3 (chain mail vest) | 0.86 | -1.9 | -1.1 | pass |
 | chainVest | 1 | chain mail vest | 33 (tarnished silver locket on a chain) | 0.94 | +0.0 | +7.1 | REVIEW: identity, power |
 | shortCape | 0 | cloth cape with a clasp | 4 (forbidden spell tome book) | 0.90 | -5.8 | +1.6 | REVIEW: identity |
 | leatherCape | 1 | cloth cape with a clasp | 6 (thick spell book) | 0.93 | -3.9 | +0.6 | REVIEW: identity |
 | wizardCape | 2 | cloth cape with a clasp | 31 (elixir flask with golden liquid) | 0.93 | -8.4 | -1.7 | REVIEW: identity |
 | elfCape | 4 | cloth cape with a clasp | 36 (cap with a feather plume) | 0.97 | -2.2 | +1.5 | REVIEW: identity |
-| featherCape | 6 | cloth cape with a clasp | 91 (clouded round crystal lens with an eye pupil) | 0.90 | +0.0 | -0.0 | REVIEW: identity |
+| featherCape | 6 | cloth cape with a clasp | 21 (crescent-bladed throwing star) | 0.94 | -1.6 | +1.5 | REVIEW: identity |
 | headband | 2 | cloth headband | 62 (dagger) | 0.99 | +0.0 | +0.7 | REVIEW: identity |
 | tunic | 0 | cloth tunic | 7 (shield) | 1.00 | +0.0 | +1.2 | REVIEW: identity, power |
 | moonstar | 4 | crescent-bladed throwing star | 47 (elixir flask with golden liquid) | 0.25 | +0.0 | +7.0 | REVIEW: identity, one |
@@ -66,7 +66,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | greenCap | 3 | green ranger cap | 35 (pointed green goblin ear trophy) | 0.04 | +0.0 | -2.3 | REVIEW: identity, one |
 | obelisk | 5 | heavy lance | 4 (dagger) | 0.04 | +0.0 | +4.0 | REVIEW: identity, one |
 | ironFan | 4 | iron war fan | 46 (dagger) | 0.11 | +0.0 | +13.0 | REVIEW: identity, one |
-| jewelChain | 9 | jeweled necklace | 1 (jeweled necklace) | 0.93 | +0.0 | +4.3 | pass |
+| jewelChain | 9 | jeweled necklace | 13 (shield) | 0.95 | +0.4 | +2.6 | REVIEW: identity |
 | katCrimson | 2 | katana | 3 (dagger) | 0.02 | +0.0 | +4.7 | REVIEW: one |
 | katIron | 2 | katana | 6 (sword) | 0.02 | +0.0 | +3.3 | REVIEW: identity, one |
 | katGrave | 3 | katana | 10 (dagger) | 0.95 | +0.0 | +5.0 | REVIEW: identity |
@@ -77,7 +77,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | katWail | 5 | katana | 2 (ninja blade) | 0.04 | +0.0 | +0.8 | REVIEW: one |
 | katVerdict | 9 | katana | 4 (dagger) | 0.04 | +0.0 | +4.7 | REVIEW: identity, one |
 | reaver | 5 | large battle axe | 3 (great two-handed axe) | 0.97 | +5.4 | +5.1 | pass |
-| leatherMail | 0 | leather armor cuirass | 28 (shield) | 0.83 | +0.0 | +4.1 | REVIEW: identity, power |
+| leatherMail | 0 | leather armor cuirass | 1 (leather armor cuirass) | 0.95 | -6.3 | -1.9 | pass |
 | leatherCap | 0 | leather cap | 5 (metal helmet) | 0.89 | +0.0 | -2.4 | REVIEW: identity |
 | leatherJerkin | 0 | leather jerkin | 30 (dark metal scale vest) | 0.63 | +0.0 | +1.7 | REVIEW: power |
 | leatherVest | 1 | leather vest | 12 (mirror-polished armor cuirass) | 0.10 | +0.0 | -3.5 | REVIEW: identity, one |
@@ -129,13 +129,12 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | duskEdge | 5 | ninja blade | 63 (shield) | 0.99 | +0.0 | +1.8 | REVIEW: identity |
 | slumberEdge | 5 | ninja blade | 8 (dagger) | 0.96 | +0.0 | +4.1 | REVIEW: identity |
 | ghostEdge | 6 | ninja blade | 11 (dagger) | 0.89 | +0.0 | +1.2 | REVIEW: identity |
-| redSlippers | 5 | one leather boot | 81 (dagger) | 0.63 | +0.0 | +7.3 | REVIEW: identity |
-| ironBracer | 7 | one metal arm bracer | 15 (dagger) | 0.84 | +0.0 | +8.7 | REVIEW: identity |
+| ironBracer | 7 | one metal arm bracer | 20 (heavy lance) | 0.97 | -1.3 | +8.5 | REVIEW: identity |
 | wardRing | 3 | one ring | 1 (one ring) | 0.97 | +0.5 | -1.3 | pass |
-| hushRing | 4 | one ring | 8 (shield) | 0.66 | +0.0 | +3.4 | REVIEW: identity |
+| hushRing | 4 | one ring | 1 (one ring) | 0.92 | +2.2 | +3.4 | pass |
 | mirrorRing | 4 | one ring | 2 (diamond bangle bracelet) | 0.95 | +1.6 | +0.8 | pass |
 | bloodHarp | 5 | one ring | 36 (golden harp) | 0.36 | +0.0 | +4.9 | REVIEW: identity, one |
-| angelRing | 6 | one ring | 1 (one ring) | 0.81 | +0.0 | -3.6 | pass |
+| angelRing | 6 | one ring | 1 (one ring) | 0.89 | -2.7 | +2.8 | pass |
 | katDawn | 9 | one ring | 28 (dagger) | 0.02 | +0.0 | +0.6 | REVIEW: identity, one, power |
 | marchBoots | 0 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -4.5 | +1.1 | pass |
 | rubberBoots | 1 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -5.5 | +0.8 | pass |
@@ -143,10 +142,11 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | featherBoots | 2 | pair of leather boots | 1 (pair of leather boots) | 0.89 | -3.4 | -0.1 | pass |
 | wayfarerBoots | 3 | pair of leather boots | 1 (pair of leather boots) | 0.96 | +2.6 | +3.2 | pass |
 | swiftBoots | 4 | pair of leather boots | 1 (pair of leather boots) | 0.95 | +5.5 | +8.9 | pass |
+| redSlippers | 5 | pair of leather boots | 1 (pair of leather boots) | 0.96 | +6.2 | +7.2 | pass |
 | papyrusCodex | 4 | papyrus codex book | 4 (thick spell book) | 0.70 | +0.0 | -0.7 | pass |
-| silverMail | 2 | plate armor | 6 (shield) | 0.85 | +0.0 | +1.4 | REVIEW: identity |
-| giltMail | 3 | plate armor | 29 (dagger) | 0.04 | +0.0 | +1.6 | REVIEW: identity, one |
-| plateMail | 3 | plate armor | 9 (thick spell book) | 0.92 | +0.0 | -0.9 | REVIEW: identity |
+| silverMail | 2 | plate armor | 3 (shield) | 0.98 | -3.7 | -0.5 | pass |
+| giltMail | 3 | plate armor | 3 (shield) | 0.76 | -2.1 | +0.3 | pass |
+| plateMail | 3 | plate armor | 2 (shield) | 0.98 | -3.3 | -2.1 | pass |
 | diamondMail | 4 | plate armor | 23 (dented brass belt buckle) | 0.86 | +0.0 | +6.2 | REVIEW: identity |
 | carabinMail | 5 | plate armor | 70 (bleached skeleton knuckle bone) | 0.80 | +0.0 | -1.4 | REVIEW: identity |
 | platinMail | 5 | plate armor | 26 (elixir flask with golden liquid) | 0.99 | +0.0 | +3.3 | REVIEW: identity |
@@ -157,7 +157,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 | strongTonic | 1 | potion bottle with red liquid | 1 (potion bottle with red liquid) | 0.65 | +0.0 | +0.2 | REVIEW: power |
 | strongDraught | 2 | potion flask with blue liquid | 2 (potion bottle with blue liquid) | 0.05 | +0.0 | +2.6 | REVIEW: one |
 | grandTonic | 3 | potion flask with red liquid | 4 (elixir flask with golden liquid) | 0.42 | +0.0 | +4.4 | REVIEW: identity, one |
-| linenCuirass | 0 | quilted linen armor cuirass | 35 (shield) | 0.93 | +0.0 | +2.8 | REVIEW: identity, power |
+| linenCuirass | 0 | quilted linen armor cuirass | 2 (mirror-polished armor cuirass) | 0.72 | -3.6 | -1.5 | pass |
 | redHood | 1 | red cloth hood | 18 (dagger) | 0.03 | +0.0 | -3.1 | REVIEW: identity, one |
 | emberFeather | 0 | red phoenix feather | 21 (potion bottle with red liquid) | 0.99 | +0.0 | +2.4 | REVIEW: identity, power |
 | thiefCap | 7 | rogue cap | 10 (shield) | 0.99 | +0.0 | -5.0 | REVIEW: identity, power |
