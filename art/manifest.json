@@ -3387,7 +3387,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-marchBoots",
@@ -3408,7 +3408,8 @@
    "h": 640,
    "steps": 14
   },
-  "variant": 1
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3428,7 +3429,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-shortCape",
@@ -3449,7 +3450,8 @@
    "h": 640,
    "steps": 14
   },
-  "variant": 1
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -3469,7 +3471,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-spikedBoots",
@@ -3490,7 +3492,8 @@
    "h": 640,
    "steps": 14
   },
-  "variant": 1
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [

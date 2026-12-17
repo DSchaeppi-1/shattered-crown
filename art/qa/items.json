@@ -1459,17 +1459,19 @@
   "top": "potion bottle with blue liquid"
  },
  "item-marchBoots": {
-  "divine": -0.54,
+  "attempts": 4,
+  "divine": -1.29,
   "id": "item-marchBoots",
   "identity": false,
   "noun": "one leather boot",
   "one": true,
+  "ornate": -4.09,
   "pass": false,
   "power": true,
-  "rank": 72,
-  "single": 0.977,
+  "rank": 18,
+  "single": 0.99,
   "tier": 0,
-  "top": "shield"
+  "top": "twisted metal circlet"
  },
  "item-menderStaff": {
   "divine": 1.5,
@@ -1955,17 +1957,19 @@
   "top": "shield"
  },
  "item-rubberBoots": {
-  "divine": -3.82,
+  "attempts": 4,
+  "divine": 0.85,
   "id": "item-rubberBoots",
   "identity": false,
   "noun": "one leather boot",
   "one": true,
+  "ornate": -1.17,
   "pass": false,
   "power": true,
-  "rank": 40,
-  "single": 0.99,
+  "rank": 43,
+  "single": 0.852,
   "tier": 1,
-  "top": "wooden staff"
+  "top": "elixir flask with golden liquid"
  },
  "item-rubberSuit": {
   "divine": 4.04,
@@ -2046,17 +2050,19 @@
   "top": "dagger"
  },
  "item-shortCape": {
-  "divine": -3.0,
+  "attempts": 3,
+  "divine": -4.91,
   "id": "item-shortCape",
-  "identity": false,
+  "identity": true,
   "noun": "cloth cape with a clasp",
-  "one": false,
-  "pass": false,
+  "one": true,
+  "ornate": -9.26,
+  "pass": true,
   "power": true,
-  "rank": 4,
-  "single": 0.405,
+  "rank": 2,
+  "single": 0.951,
   "tier": 0,
-  "top": "tricorn hat"
+  "top": "shield"
  },
  "item-shortFang": {
   "divine": 2.99,
@@ -2294,17 +2300,19 @@
   "top": "spear"
  },
  "item-spikedBoots": {
-  "divine": 1.04,
+  "attempts": 4,
+  "divine": -3.04,
   "id": "item-spikedBoots",
   "identity": false,
   "noun": "one leather boot",
   "one": true,
+  "ornate": -6.75,
   "pass": false,
-  "power": false,
-  "rank": 58,
-  "single": 0.807,
+  "power": true,
+  "rank": 24,
+  "single": 0.935,
   "tier": 1,
-  "top": "elixir flask with golden liquid"
+  "top": "shield"
  },
  "item-starmetalKnife": {
   "divine": -0.95,
