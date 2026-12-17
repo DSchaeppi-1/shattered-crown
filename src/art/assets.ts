@@ -17,6 +17,7 @@ export async function initArt(): Promise<void> {
   try {
     const res = await fetch(`${BASE}index.json`, { cache: 'no-cache' });
     if (res.ok) setIndex(await res.json());
+    applyUiSkin();
   } catch { /* offline or missing: procedural art only */ }
 }
 export function setIndex(i: Partial<ArtIndex>) { index = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, new Set(i[k as ArtKind] ?? [])])) as never; }
@@ -35,6 +36,20 @@ export function loadArt(kind: ArtKind, name: string): Promise<HTMLImageElement |
     cache.set(url, p);
   }
   return p;
+}
+
+/**
+ * Menu kit: when the generated frames exist, expose them as CSS variables (absolute URLs, since custom properties
+ * resolve url() against the stylesheet) and flag the body so style.css switches from the CSS-only skin to the art.
+ */
+export function applyUiSkin() {
+  const root = document.documentElement;
+  const abs = (n: string) => { const u = artUrl('ui', n); return u ? `url("${new URL(u, document.baseURI).href}")` : null; };
+  for (const n of ['panel', 'panel-wide', 'button', 'button-hover', 'tab', 'dialogue-box', 'portrait-card', 'cursor', 'bg-title']) {
+    const v = abs(n); if (v) root.style.setProperty(`--ui-${n}`, v);
+  }
+  document.body.classList.toggle('art-ui', hasArt('ui', 'panel') && hasArt('ui', 'button'));
+  document.body.classList.toggle('art-title', hasArt('ui', 'bg-title'));
 }
 
 /** Cast id from a display name: "Gast the Red" -> "gast", "Oriel Fane" -> "oriel". */

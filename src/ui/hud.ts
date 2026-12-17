@@ -3,7 +3,7 @@ import type { Preview } from '../engine/battle';
 import { JOB } from '../data/jobs';
 import { jobLevelOf } from '../engine/character';
 import { ITEM_NAME } from '../data/items';
-import { imgTag, unitArt } from '../art/assets';
+import { artUrl, imgTag, unitArt } from '../art/assets';
 
 const $ = (id: string) => document.getElementById(id)!;
 const STATUS_LABEL: Record<string, string> = { poison: 'Poison', regen: 'Regen', protect: 'Protect', shell: 'Shell', haste: 'Haste', slow: 'Slow', stop: 'Stop', blind: 'Blind', silence: 'Silence', frog: 'Frog', doom: 'Doom', sleep: 'Sleep', charging: 'Charging', immobilize: 'Immobilize', disable: 'Disable', float: 'Float', reflect: 'Reflect', berserk: 'Berserk', confuse: 'Confuse', charm: 'Charm', petrify: 'Stone', reraise: 'Reraise', devout: 'Devout', atheist: 'Atheist', airborne: 'Airborne', performing: 'Performing' };
@@ -75,7 +75,9 @@ export function popup(text: string, x: number, y: number, color = '#fff') {
 export function banner(text: string, buttons: { label: string; onClick: () => void }[] = [], sub = '') {
   const el = $('banner');
   el.style.display = 'flex';
-  el.innerHTML = `<div><h1>${text}</h1>${sub ? `<p class="bsub">${sub}</p>` : ''}</div>`;
+  const logo = text === 'Shattered Crown' ? artUrl('ui', 'title-logo') : null;
+  el.classList.toggle('titlescreen', text === 'Shattered Crown');
+  el.innerHTML = `<div>${logo ? `<img class="logo" src="${logo}" alt="${text}" draggable="false">` : `<h1>${text}</h1>`}${sub ? `<p class="bsub">${sub}</p>` : ''}</div>`;
   for (const btn of buttons) { const b = document.createElement('button'); b.textContent = btn.label; b.onclick = btn.onClick; el.firstElementChild!.append(b); }
 }
 export function hideBanner() { $('banner').style.display = 'none'; }

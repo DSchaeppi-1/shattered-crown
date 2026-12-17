@@ -1,33 +1,33 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **0 / 401 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **17 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
 ## 1 Menu kit (0/12)
 
-- [ ] ui-panel
-- [ ] ui-panel-wide
-- [ ] ui-button
-- [ ] ui-button-hover
-- [ ] ui-portrait-card
-- [ ] ui-cursor
-- [ ] ui-tab
-- [ ] ui-divider
-- [ ] ui-dialogue-box
-- [ ] ui-gauge
-- [ ] ui-title-logo
-- [ ] ui-bg-title
+- [x] ui-panel
+- [x] ui-panel-wide
+- [x] ui-button
+- [x] ui-button-hover
+- [x] ui-portrait-card
+- [x] ui-cursor
+- [x] ui-tab
+- [x] ui-divider
+- [x] ui-dialogue-box
+- [x] ui-gauge
+- [x] ui-title-logo
+- [x] ui-bg-title
 
 ## 2 Cast (0/30)
 
-- [ ] portrait-rowan
+- [x] portrait-rowan
 - [ ] bust-rowan
-- [ ] sprite-rowan
-- [ ] portrait-ilse
+- [x] sprite-rowan
+- [x] portrait-ilse
 - [ ] bust-ilse
-- [ ] sprite-ilse
-- [ ] portrait-teodor
+- [x] sprite-ilse
+- [x] portrait-teodor
 - [ ] bust-teodor
 - [ ] sprite-teodor
 - [ ] portrait-mara
@@ -82,17 +82,9 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [ ] tiles-greywater
 - [ ] backdrop-greywater
 
-## 6 Item icons (0/9)
+## 6 Item icons (0/205)
 
-- [ ] icons-1
-- [ ] icons-2
-- [ ] icons-3
-- [ ] icons-4
-- [ ] icons-5
-- [ ] icons-6
-- [ ] icons-7
-- [ ] icons-8
-- [ ] icons-9
+0 done. Remaining: icon-marchBoots, icon-shortCape, icon-spikedBoots, icon-rubberBoots, icon-leatherCape, icon-featherBoots, icon-wizardCape, icon-wayfarerBoots, icon-powerBand, icon-wardRing, icon-diamondBangle, icon-swiftBoots, icon-elfCape, icon-mirrorRing, icon-hushRing, icon-redSlippers, icon-featherCape, icon-magicBand, icon-angelRing, icon-ironBracer, icon-jewelChain, icon-leatherMail, icon-linenCuirass, icon-bronzeMail, icon-chainMail, icon-silverMail, icon-plateMail, icon-giltMail, icon-diamondMail, icon-platinMail, icon-carabinMail, icon-crystalMail, icon-mirrorMail, icon-tunic, icon-leatherJerkin, icon-leatherVest, icon-chainVest, icon-silverVest, icon-adamantVest, icon-wizardGarb, icon-brigandine, icon-wrestlerGi, icon-strongSleeve, icon-nightGarb, icon-rubberSuit, icon-linenRobe, icon-silkRobe, icon-sorcererRobe, icon-chameleonRobe, icon-whiteRobe, icon-blackRobe, icon-lightRobe, icon-lordRobe, icon-tonic, icon-manaDraught, icon-antivenom, icon-clearsight, icon-voiceLeaf, icon-emberFeather, icon-shuriken, icon-strongTonic, icon-trueformBalm, icon-thawSalve, icon-firebomb, icon-frostbomb, icon-stormbomb, icon-strongDraught, icon-cureAll, icon-fangstar, icon-grandTonic, icon-moonstar, icon-panacea, icon-leatherCap, icon-featherCap, icon-redHood, icon-headband, icon-triCorn, icon-greenCap, icon-twistBand, icon-miter, icon-blackHood, icon-goldPin, icon-flashCap, icon-thiefCap, icon-leatherHelm, icon-bronzeHelm, icon-ironHelm, icon-barbute, icon-silverHelm, icon-giltHelm, icon-crossHelm, icon-diamondHelm, icon-platinHelm, icon-crystalHelm, icon-bucklerS, icon-roundTarge, icon-bronzeShield, icon-kiteShield, icon-silverShield, icon-giltShield, icon-rimeShield, icon-emberShield, icon-wardingShield, icon-diamondShield, icon-platinShield, icon-crystalShield, icon-hatchet, icon-greatAxe, icon-reaver, icon-warLexicon, icon-beastLexicon, icon-papyrusCodex, icon-forbiddenTome, icon-ashBow, icon-silverBow, icon-frostBow, icon-stormBow, icon-steelBow, icon-galeBow, icon-hawkBow, icon-silkScarf, icon-cashmereScarf, icon-dragonSilk, icon-handBow, icon-gloomBow, icon-crossbow, icon-venomBow, icon-huntBow, icon-siegeBow, icon-dirk, icon-silverKnife, icon-gloomKnife, icon-hushKnife, icon-platinDagger, icon-parryingDagger, icon-starmetalKnife, icon-widowKnife, icon-zephyrKnife, icon-flail, icon-flameLash, icon-morningstar, icon-scorpionFlail, icon-pistol, icon-silverGun, icon-stoneGun, icon-lyre, icon-bloodHarp, icon-faeHarp, icon-katCrimson, icon-katIron, icon-katGrave, icon-katMercy, icon-katCloud, icon-katTwin, icon-katWail, icon-katLong, icon-katDawn, icon-katVerdict, icon-oathblade, icon-bulwarkBlade, icon-queensGuard, icon-dawnBlade, icon-shadowKnife, icon-nightEdge, icon-shortFang, icon-duskEdge, icon-slumberEdge, icon-ghostEdge, icon-cypressPole, icon-bambooPole, icon-muskPole, icon-ironFan, icon-monkeyPole, icon-javelin, icon-spear, icon-silverSpear, icon-partisan, icon-obelisk, icon-dawnLance, icon-plainRod, icon-emberRod, icon-frostRod, icon-sparkRod, icon-venomRod, icon-sageRod, icon-wyrmRod, icon-oakStaff, icon-paleStaff, icon-menderStaff, icon-prismStaff, icon-oracleStaff, icon-goldStaff, icon-thunderMace, icon-sageStaff, icon-levySword, icon-longSword, icon-ironSword, icon-silverSword, icon-coralBlade, icon-oldBlade, icon-dreamBlade, icon-diamondSword, icon-platinSword, icon-frostBrand, icon-runeSword
 
 ## 7 Item art (0/205)
 

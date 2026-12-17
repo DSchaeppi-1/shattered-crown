@@ -115,3 +115,19 @@ select { background: #0f3b3f; border-color: var(--gold); color: var(--parch); }
 .dport.dim { filter: brightness(.55) saturate(.8) drop-shadow(0 6px 12px #000a); opacity: .9; transform: scale(.97); }
 @keyframes slidein { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; } }
 .dwho { font-size: 18px; text-shadow: 0 1px 0 #0008; }
+
+/* ---- Generated menu kit (applied when public/art/ui exists; see applyUiSkin) ---- */
+body.art-ui .panel, body.art-ui .sbox, body.art-ui .ibox, body.art-ui .wside {
+  background: none; box-shadow: none; border: 22px solid transparent; border-radius: 0;
+  border-image: var(--ui-panel) 48 fill / 22px / 0 stretch; padding: 4px 8px; backdrop-filter: none;
+}
+body.art-ui .wtop { border: none; background: var(--ui-panel-wide, var(--ui-panel)) center / 100% 100% no-repeat; padding: 0 24px; }
+body.art-ui #dialogue { background: none; box-shadow: none; border: 30px solid transparent; border-radius: 0; border-image: var(--ui-dialogue-box, var(--ui-panel)) 64 fill / 30px / 0 stretch; padding: 0 6px; }
+body.art-ui button { background: none; border: 18px solid transparent; border-image: var(--ui-button) 40 fill / 18px / 0 stretch; border-radius: 0; box-shadow: none; padding: 0 10px; margin: 2px; }
+body.art-ui button:hover:not(:disabled) { border-image: var(--ui-button-hover) 40 fill / 18px / 0 stretch; background: none; box-shadow: none; }
+body.art-ui .plist .on, body.art-ui .tabs .on, body.art-ui .speeds .on, body.art-ui .fcard.on { border-image: var(--ui-button-hover) 40 fill / 18px / 0 stretch; }
+body.art-ui .tabs button { border-image: var(--ui-tab, var(--ui-button)) 40 fill / 18px / 0 stretch; }
+body.art-ui .card { background: none; }
+body.art-ui { cursor: auto; }
+#banner .logo { display: block; width: min(760px, 86vw); margin: 0 auto 8px; filter: drop-shadow(0 6px 16px #000c); }
+body.art-title #banner.titlescreen { background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.5)), var(--ui-bg-title) center / cover; }

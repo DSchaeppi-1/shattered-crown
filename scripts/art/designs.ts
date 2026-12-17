@@ -2,7 +2,7 @@
 export const STYLE_PREFIX = 'Original fantasy anime illustration, clean line art, soft cel shading, large expressive eyes, detailed hair, layered capes and sashes with gold filigree trim, refined costume design, slim heroic proportions. No text, no logos, no watermark.';
 
 export const CAST: Record<string, { name: string; gender: 'male' | 'female'; design: string }> = {
-  rowan: { name: 'Rowan', gender: 'male', design: 'young mercenary captain, mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile' },
+  rowan: { name: 'Rowan', gender: 'male', design: 'young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile' },
   ilse: { name: 'Ilse', gender: 'female', design: 'quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots' },
   teodor: { name: 'Teodor', gender: 'male', design: 'big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression' },
   mara: { name: 'Mara', gender: 'female', design: 'apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile' },

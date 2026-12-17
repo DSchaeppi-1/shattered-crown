@@ -1,1 +1,1 @@
-{"items":[],"icons":[],"classes":[],"portraits":[],"busts":[],"monsters":[],"sprites":[],"ui":[],"maps":[],"backdrops":[]}
+{"items":[],"icons":[],"classes":[],"portraits":["ilse","rowan"],"busts":[],"monsters":[],"sprites":["ilse","rowan"],"ui":["bg-title","button","button-hover","cursor","dialogue-box","divider","gauge","panel","panel-wide","portrait-card","tab","title-logo"],"maps":[],"backdrops":[]}

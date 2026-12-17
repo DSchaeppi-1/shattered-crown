@@ -18,7 +18,7 @@ describe('art manifest', () => {
   it('covers every item, monster, job class and speaking character', () => {
     for (const it of ITEMS) {
       expect(ids.has(`item-${it.id}`), `item art ${it.id}`).toBe(true);
-      expect(manifest.some((e) => e.cells?.includes(it.id)), `icon ${it.id}`).toBe(true);
+      expect(ids.has(`icon-${it.id}`), `icon ${it.id}`).toBe(true);
     }
     for (const m of MONSTERS) { expect(ids.has(`monster-${m.id}`), m.id).toBe(true); expect(ids.has(`sprite-${m.id}`), m.id).toBe(true); }
     for (const j of JOBS) {
@@ -41,7 +41,6 @@ describe('art manifest', () => {
       expect(e.prompt.length).toBeGreaterThan(30);
       expect(e.prompt).not.toMatch(/genshin|lumine|final fantasy|baten|traveler/i);
     }
-    for (const e of manifest.filter((x) => x.kind === 'iconSheet')) expect(e.cells!.length).toBeLessThanOrEqual(25);
   });
 
   it('only marks art done when the processed file exists', () => {
@@ -49,8 +48,7 @@ describe('art manifest', () => {
     for (const e of manifest.filter((x) => x.status === 'done')) {
       const [dir, file] = e.out.split('/');
       const name = file.replace(/\.\w+$/, '');
-      if (e.kind === 'iconSheet') for (const c of e.cells!) expect(index.icons).toContain(c);
-      else expect(index[dir], e.id).toContain(name);
+      expect(index[dir], e.id).toContain(name);
     }
   });
 });
