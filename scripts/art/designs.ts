@@ -40,14 +40,14 @@ export const JOB_LOOKS: Record<string, Look> = {
 };
 
 export const FAMILY_LOOKS: Record<string, string> = {
-  strider: 'large long-legged running bird with feathers and a saddle-sized back',
-  gremlin: 'knee-high cave goblin creature with big ears, sharp grin, ragged leather straps',
-  cinder: 'floating ball of ember and smoke with a toothy mouth and glowing eyes',
-  prowler: 'sleek hill panther with long tail, glowing eyes, quick predatory pose',
-  ossuar: 'armored skeleton warrior with glowing eye sockets and tattered cloak',
-  gazer: 'winged floating eyeball with feathers and a heavy lidded stare',
-  bloatroot: 'bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom',
-  wyrm: 'mountain dragon with horns, wings, thick tail and a breath-weapon glow',
+  strider: 'giant long-legged running bird like an ostrich with colorful feathers, two legs, beak, standing',
+  gremlin: 'small green goblin, knee-high humanoid creature, big pointed ears, sharp teeth grin, ragged leather clothes, standing on two legs',
+  cinder: 'round floating fireball creature, a bomb made of ember and smoke with a toothy mouth and glowing eyes, no limbs',
+  prowler: 'black panther, four-legged big cat on all fours, long tail, glowing eyes, quadruped',
+  ossuar: 'undead skeleton warrior, humanoid skeleton, skull face with glowing eye sockets, visible rib cage and bones, armor pieces, tattered cloak',
+  gazer: 'floating giant eyeball monster with feathered wings, one big eye',
+  bloatroot: 'carnivorous plant monster, a bulbous flower pod with a huge toothy mouth, thick vines, leaves, rooted in the ground, no animal features',
+  wyrm: 'dragon with horns, wings, four legs and a thick tail, breath weapon glow',
 };
 export const TIER_LOOKS = ['young smaller form, simple colors', 'mature form, richer colors, more armor or markings', 'elder form, imposing, ornate markings and glow'];
 

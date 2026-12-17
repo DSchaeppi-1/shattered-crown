@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **42 / 597 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **90 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
@@ -19,7 +19,7 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [x] ui-title-logo
 - [x] ui-bg-title
 
-## 2 Cast (0/30)
+## 2 Cast (30/30)
 
 - [x] portrait-rowan
 - [x] bust-rowan
@@ -52,9 +52,9 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [x] bust-isolde
 - [x] sprite-isolde
 
-## 3 Monsters (0/48)
+## 3 Monsters (48/48)
 
-0 done. Remaining: monster-plumedStrider, sprite-plumedStrider, monster-duskStrider, sprite-duskStrider, monster-emberStrider, sprite-emberStrider, monster-gremlin, sprite-gremlin, monster-graveGremlin, sprite-graveGremlin, monster-gremlinChief, sprite-gremlinChief, monster-cinderling, sprite-cinderling, monster-cindermaw, sprite-cindermaw, monster-pyreCinder, sprite-pyreCinder, monster-prowler, sprite-prowler, monster-duskpaw, sprite-duskpaw, monster-bloodcat, sprite-bloodcat, monster-rattlebones, sprite-rattlebones, monster-boneReaver, sprite-boneReaver, monster-bonelord, sprite-bonelord, monster-gazer, sprite-gazer, monster-dreadGazer, sprite-dreadGazer, monster-plaguewatch, sprite-plaguewatch, monster-bloatroot, sprite-bloatroot, monster-gorgeroot, sprite-gorgeroot, monster-elderBloatroot, sprite-elderBloatroot, monster-ashwyrm, sprite-ashwyrm, monster-frostwyrm, sprite-frostwyrm, monster-stormwyrm, sprite-stormwyrm
+48 done. Remaining: none
 
 ## 4 Classes (0/78)
 
