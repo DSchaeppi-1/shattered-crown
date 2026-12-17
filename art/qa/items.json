@@ -1365,17 +1365,19 @@
   "top": "leather armor cuirass"
  },
  "item-leatherVest": {
-  "divine": -3.48,
+  "attempts": 4,
+  "divine": -0.2,
   "id": "item-leatherVest",
   "identity": false,
   "noun": "leather vest",
-  "one": false,
+  "one": true,
+  "ornate": -5.01,
   "pass": false,
   "power": true,
-  "rank": 12,
-  "single": 0.103,
+  "rank": 72,
+  "single": 0.99,
   "tier": 1,
-  "top": "mirror-polished armor cuirass"
+  "top": "small hand crossbow"
  },
  "item-levySword": {
   "divine": 3.14,

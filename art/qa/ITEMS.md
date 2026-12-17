@@ -80,7 +80,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 | leatherMail | 0 | leather armor cuirass | 1 (leather armor cuirass) | 0.95 | -6.3 | -1.9 | pass |
 | leatherCap | 0 | leather cap | 5 (metal helmet) | 0.89 | +0.0 | -2.4 | REVIEW: identity |
 | leatherJerkin | 0 | leather jerkin | 26 (shield) | 0.99 | -1.9 | +0.9 | REVIEW: identity |
-| leatherVest | 1 | leather vest | 12 (mirror-polished armor cuirass) | 0.10 | +0.0 | -3.5 | REVIEW: identity, one |
+| leatherVest | 1 | leather vest | 72 (small hand crossbow) | 0.99 | -5.0 | -0.2 | REVIEW: identity |
 | powerBand | 3 | leather wristband | 17 (one ring) | 0.86 | +0.5 | +2.6 | REVIEW: identity |
 | beastLexicon | 3 | leather-bound bestiary book | 4 (thick spell book) | 0.28 | +0.0 | +4.4 | REVIEW: one |
 | striderPlume | 0 | long colourful tail feather | 1 (long colourful tail feather) | 0.08 | +0.0 | +3.4 | REVIEW: one, power |

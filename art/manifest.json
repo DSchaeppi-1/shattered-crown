@@ -4857,7 +4857,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherVest",
@@ -4877,7 +4877,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
