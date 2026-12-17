@@ -1,4 +1,5 @@
 import { JOB } from '../data/jobs';
+import { imgTag, unitArt } from '../art/assets';
 import type { SaveData } from '../game/save';
 
 /**
@@ -23,7 +24,7 @@ export function openFormation(data: SaveData, slots: number, opts: { title: stri
           const on = chosen.indexOf(c.id);
           const locked = c.id === opts.required;
           return `<button class="fcard ${on >= 0 ? 'on' : ''}" data-id="${c.id}" ${locked ? 'title="Must deploy"' : ''}>
-            ${on >= 0 ? `<span class="fnum">${on + 1}</span>` : ''}<b>${c.name}</b>${locked ? ' ★' : ''}<br><small>${JOB[c.job].name} · Lv ${c.level}</small></button>`;
+            ${(() => { const a = unitArt(c); return a ? imgTag(a.kind, a.name, 'fimg') : ''; })()}${on >= 0 ? `<span class="fnum">${on + 1}</span>` : ''}<b>${c.name}</b>${locked ? ' ★' : ''}<br><small>${JOB[c.job].name} · Lv ${c.level}</small></button>`;
         }).join('')}</div>
       </div>`;
     root.querySelectorAll<HTMLButtonElement>('[data-id]').forEach((b) => {

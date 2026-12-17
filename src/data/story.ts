@@ -6,7 +6,7 @@
 import type { FamilyId } from './monsters';
 import type { EnemySpec } from './roster';
 
-export interface Line { who: string; text: string }
+export interface Line { who: string; text: string; /** Which side of the scene the speaker stands on; defaults by character. */ side?: 'left' | 'right' }
 
 export interface Location {
   id: string; name: string;

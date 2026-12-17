@@ -29,16 +29,28 @@ procedural Three.js (`src/render/fx.ts`), chosen from each ability's data (`src/
 - `docs/MONSTERS.md`: monster families, Poach, Beastmaster and the Poachers' Den.
 - `docs/DESIGN.md`: mechanics reference and roadmap.
 
-## Image generation (optional)
+## Art (anime portraits, sprites, items, maps, menus)
 
-`.mcp.json` registers the `mcp-image` MCP server (pinned to 0.20.1) so Claude Code can generate art into
-`assets/generated/`. It needs a Gemini API key, which is never committed. Provide it in one of two ways:
+The game ships with procedural placeholder art and upgrades itself as generated art appears: every image is optional,
+and anything missing falls back to the placeholder. The full list of ~400 images lives in `art/manifest.json`, the
+progress is in **`art/CHECKLIST.md`**, and the look is described in `art/STYLE.md`.
 
-- **Network secret** in the cloud environment's settings: host `generativelanguage.googleapis.com`, header
-  `x-goog-api-key`. The config's placeholder key is then replaced by the proxy.
-- **Environment variable** `GEMINI_API_KEY` (cloud environment settings, or your shell when running locally).
+```bash
+npx tsx scripts/art/build-manifest.ts      # rebuild the manifest after adding items, monsters or locations
+GEMINI_API_KEY=... node scripts/art/generate.mjs [--group "2 Cast"] [--limit 20]   # resumes where it stopped
+node scripts/art/process.mjs               # key out backgrounds, slice icon sheets, write public/art/ + index.json
+```
 
-Claude Code asks once to approve a project MCP server; it loads when a session starts.
+Generation order is menu kit, cast, monsters, job classes, maps, item icons, item art. Sprites are generated from the
+finished portrait or class art (`refs` in the manifest) so they match. The key is read from the environment only; never
+commit it. `.mcp.json` also registers `mcp-image` (pinned to 0.20.1) so Claude Code can generate the same entries
+interactively into `assets/generated/`; give it the key as a **network secret** on host `generativelanguage.googleapis.com`
+under header `x-goog-api-key`, or as the `GEMINI_API_KEY` environment variable.
+
+In the game: cut-scenes show the speaker's portrait on their side with typed text; battle units use the sprite sheet
+(3 frames x 4 facings relative to the camera); company, formation and unit cards show portraits and class art; shops and
+the pack show item icons, and clicking an item opens the large inspect art; the world map and location panel use the
+painted map and backdrops.
 
 ## Development
 

@@ -13,6 +13,7 @@ import { BATTLE, BATTLES, CHAPTERS, LOCATION, type StoryBattle } from './data/st
 import { openWorld } from './ui/world';
 import { openFormation } from './ui/formation';
 import { playScene } from './ui/dialogue';
+import { initArt, artUrl } from './art/assets';
 import { Rng } from './engine/rng';
 import { ABILITY, type ActionAbility } from './data/abilities';
 import { JOB } from './data/jobs';
@@ -131,7 +132,7 @@ async function begin(def: StoryBattle, patrol: boolean) {
   if (!patrol) {
     playMusic('title');
     const opens = BATTLES.find((b) => b.chapter === def.chapter) === def;
-    await playScene(def.intro, opens ? CHAPTERS[def.chapter] : def.title);
+    await playScene(def.intro, opens ? CHAPTERS[def.chapter] : def.title, artUrl('backdrops', def.location) ?? undefined);
   }
   hud.banner(patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title, [{ label: 'Begin battle', onClick: () => { hud.hideBanner(); hud.log(goal); playMusic(battle.objective.kind === 'leader' ? 'boss' : 'battle'); advance(); } }], goal);
 }
@@ -181,7 +182,7 @@ function finish() {
     save(data);
     const spoils = `Spoils: ${gil + bonus} coin${gained.length ? `, ${gained.map(ITEM_NAME).join(', ')}` : ''}${joined.length ? `. ${joined.join(', ')} joined the company` : ''}${poached.length ? `. Poached for the Den: ${poached.map(ITEM_NAME).join(', ')}` : ''}.`;
     hud.log(spoils);
-    hud.banner('Victory', [{ label: 'Continue', onClick: async () => { hud.hideBanner(); if (!patrol) await playScene(def.outro, def.title); world(); } }], spoils);
+    hud.banner('Victory', [{ label: 'Continue', onClick: async () => { hud.hideBanner(); if (!patrol) await playScene(def.outro, def.title, artUrl('backdrops', def.location) ?? undefined); world(); } }], spoils);
   } else {
     save(data);
     const o = battle.objective;
@@ -475,5 +476,5 @@ document.getElementById('rotL')!.onclick = () => scene.rotate(-1);
 document.getElementById('rotR')!.onclick = () => scene.rotate(1);
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, scaled(ms / 1000) * 1000));
-(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish, fx, settings, tileAt: (x: number, y: number) => tileTop(map, x, y), audio: { musicPlaying, audioReady } };
-title();
+(window as unknown as { game: unknown }).game = { get battle() { return battle; }, get mode() { return mode; }, get data() { return data; }, get sprites() { return sprites; }, onClick, isActive, planTurn, advance, ABILITY, BATTLE, prepare, world, finish, fx, settings, tileAt: (x: number, y: number) => tileTop(map, x, y), audio: { musicPlaying, audioReady } };
+void initArt().then(() => title());

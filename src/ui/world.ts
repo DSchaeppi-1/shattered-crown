@@ -1,5 +1,6 @@
 import { BATTLES, CHAPTERS, LOCATION, LOCATIONS, nextBattle, revealed, type Location, type StoryBattle } from '../data/story';
 import type { SaveData } from '../game/save';
+import { artUrl } from '../art/assets';
 
 export interface WorldActions {
   story: (b: StoryBattle) => void;
@@ -69,8 +70,9 @@ export function openWorld(data: SaveData, act: WorldActions) {
 
     root.innerHTML = `
       <div class="wtop"><h2>${CHAPTERS[chapter]}</h2><span>${data.gil} coin · ${data.company.length} in company · ${done.length}/${BATTLES.length} story battles</span></div>
-      <div class="wmap">${BACKDROP}<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="wlinks">${lines}</svg>${nodes}</div>
+      <div class="wmap ${artUrl('maps', 'world') ? 'painted' : ''}">${artUrl('maps', 'world') ? `<img class="wbg" src="${artUrl('maps', 'world')}" alt="" draggable="false">` : BACKDROP}<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="wlinks">${lines}</svg>${nodes}</div>
       <div class="wside">
+        ${artUrl('backdrops', view.id) ? `<img class="wthumb" src="${artUrl('backdrops', view.id)}" alt="" draggable="false">` : ''}
         <h3>${KIND_ICON[view.kind]} ${view.name}${atView ? ' <small>(you are here)</small>' : ''}</h3>
         <p>${view.blurb}</p>
         <p class="whint">${hint}</p>${note ? `<p class="wnote">${note}</p>` : ''}

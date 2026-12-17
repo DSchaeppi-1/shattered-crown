@@ -5,6 +5,8 @@ import { canEquip, canLearn, changeJob, derived, equipItem, isUnlocked, jobLevel
 import { JOB_LEVEL_JP } from '../engine/formulas';
 import { FAMILY, MONSTER, skillsOf } from '../data/monsters';
 import type { SaveData } from '../game/save';
+import { imgTag, unitArt, hasArt } from '../art/assets';
+import { inspectItem, itemIcon } from './itemview';
 
 /** Full-screen company screen: change jobs, learn abilities with JP, set ability slots. */
 export function openParty(data: SaveData, onClose: () => void, onChange: () => void) {
@@ -31,11 +33,12 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
 
     root.innerHTML = `
-      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> · ${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_NAME(k)} ×${n}`).join(' · ')}</div><button id="pclose">Done</button></div>
+      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> <span class="chips">${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `<button class="chip" data-inspect="${k}" title="${ITEM_NAME(k)}">${itemIcon(k)}<span>${ITEM_NAME(k)} ×${n}</span></button>`).join('')}</span></div><button id="pclose">Done</button></div>
       <div class="pbody">
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
-          <div class="pstats">
+          <div class="pstats ${unitArt(c) ? 'withart' : ''}">
+            ${(() => { const a = unitArt(c); return a ? imgTag(a.kind, a.name, 'pfull') : ''; })()}
             <h3>${c.name}${c.story ? '' : ` <button id="dismiss" title="Send this recruit home; their gear returns to the pack">Dismiss</button>`} <small>${mon ? `${FAMILY[mon.family].name} (tier ${mon.tier})` : c.gender === 'male' ? '♂' : '♀'} ${c.sign} · Lv ${c.level} · EXP ${c.exp}</small></h3>
             <div>HP ${d.maxHp} · MP ${d.maxMp} · Speed ${d.speed} · PA ${d.pa} · MA ${d.ma} · Move ${d.move} · Jump ${d.jump} · C-Ev ${d.classEv}%</div>
             <div>Brave ${c.brave} · Faith ${c.faith} · ${d.weapon.name} (WP ${d.weapon.wp}${d.offhand ? ` + ${d.offhand.name}` : ''}) · Shield ${d.shieldEv}%/${d.shieldMev}% · Cape ${d.accEv}%/${d.accMev}%</div>
@@ -56,8 +59,8 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
           <div class="jobs">${JOBS.filter((j) => !j.unique || c.jobs[j.id]).map((j) => {
             const unlocked = isUnlocked(c, j.id);
             const lv = jobLevelOf(c, j.id);
-            return `<div class="job ${unlocked ? '' : 'locked'} ${j.id === c.job ? 'cur' : ''} ${j.id === browseJob ? 'browse' : ''}" data-browse="${j.id}" title="${j.blurb}\nRequires: ${reqText(j.id)}">
-              <b>${j.name}</b><small>${unlocked ? `Lv ${lv} · JP ${c.jobs[j.id]?.jp ?? 0}` : `Needs ${reqText(j.id)}`}</small>
+            return `<div class="job ${hasArt('classes', `${j.id}-${c.gender}`) ? 'withart' : ''} ${unlocked ? '' : 'locked'} ${j.id === c.job ? 'cur' : ''} ${j.id === browseJob ? 'browse' : ''}" data-browse="${j.id}" title="${j.blurb}\nRequires: ${reqText(j.id)}">
+              ${imgTag('classes', `${j.id}-${c.gender}`, 'jimg')}<b>${j.name}</b><small>${unlocked ? `Lv ${lv} · JP ${c.jobs[j.id]?.jp ?? 0}` : `Needs ${reqText(j.id)}`}</small>
               ${unlocked && j.id !== c.job ? `<button data-job="${j.id}">Become</button>` : j.id === c.job ? '<em>current</em>' : ''}
             </div>`;
           }).join('')}</div>
@@ -79,6 +82,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       sel = 0; browseJob = data.company[0].job; onChange(); render();
     };
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
+    root.querySelectorAll<HTMLElement>('[data-inspect]').forEach((b) => (b.onclick = () => inspectItem(b.dataset.inspect!, data)));
     root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
     root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));
     root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); validateEquip(c, data.pack); browseJob = c.job; onChange(); render(); }));

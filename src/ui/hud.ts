@@ -3,6 +3,7 @@ import type { Preview } from '../engine/battle';
 import { JOB } from '../data/jobs';
 import { jobLevelOf } from '../engine/character';
 import { ITEM_NAME } from '../data/items';
+import { imgTag, unitArt } from '../art/assets';
 
 const $ = (id: string) => document.getElementById(id)!;
 const STATUS_LABEL: Record<string, string> = { poison: 'Poison', regen: 'Regen', protect: 'Protect', shell: 'Shell', haste: 'Haste', slow: 'Slow', stop: 'Stop', blind: 'Blind', silence: 'Silence', frog: 'Frog', doom: 'Doom', sleep: 'Sleep', charging: 'Charging', immobilize: 'Immobilize', disable: 'Disable', float: 'Float', reflect: 'Reflect', berserk: 'Berserk', confuse: 'Confuse', charm: 'Charm', petrify: 'Stone', reraise: 'Reraise', devout: 'Devout', atheist: 'Atheist', airborne: 'Airborne', performing: 'Performing' };
@@ -11,7 +12,8 @@ export function unitCard(u: Unit, label: string): string {
   const st = u.crystal ? ['Crystal'] : u.deathCount !== null ? [`KO (${u.deathCount})`] :
     Object.keys(u.statuses).filter((s) => s !== 'charging' && s !== 'performing').map((s) => (s === 'doom' ? `Doom ${u.statuses.doom}` : STATUS_LABEL[s] ?? s));
   const jp = u.char.jobs[u.job]?.jp ?? 0;
-  return `<div class="card ${u.team}">
+  const art = unitArt(u);
+  return `<div class="card ${u.team} ${art ? 'withimg' : ''}">${art ? imgTag(art.kind, art.name, 'cardimg') : ''}
     <div class="cname">${label} <b>${u.name}</b>${u.leader ? ' <em class="tag">Leader</em>' : ''}${u.guest ? ' <em class="tag">Guest</em>' : ''} <span>${JOB[u.job].name} ${jobLevelOf(u.char, u.job)} · Lv ${u.level}</span></div>
     <div>HP ${u.hp}/${u.maxHp} &nbsp; MP ${u.mp}/${u.maxMp} &nbsp; CT ${Math.max(0, u.ct)}</div>
     <div>Br ${u.brave} · Fa ${u.faith} · ${u.sign} · Mv ${u.move} Jp ${u.jump} Sp ${u.speed}</div>

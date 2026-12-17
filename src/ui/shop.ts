@@ -1,6 +1,7 @@
 import { ITEMS, ITEM, itemSummary, type ItemDef } from '../data/items';
 import { canEquip, SLOTS } from '../engine/character';
 import type { SaveData } from '../game/save';
+import { inspectItem, itemIcon } from './itemview';
 
 const TABS: { label: string; match: (i: ItemDef) => boolean }[] = [
   { label: 'Weapons', match: (i) => i.slot === 'weapon' },
@@ -36,11 +37,12 @@ export function openShop(data: SaveData, onClose: () => void, onChange: () => vo
       <div class="ptop"><h2>Outfitter</h2><div class="pack"><b>${data.gil} coin</b> · stock tier ${tier} (more after victories)</div><button id="pclose">Done</button></div>
       <div class="tabs">${TABS.map((t, i) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}">${t.label}</button>`).join('')}</div>
       <div class="shopcols">
-        <div><h4>${den ? 'Poached goods' : 'For sale'}</h4><div class="abils">${stock.map((i) => `<div class="ab"><b>${i.name}</b>${den ? ` <small>×${data.den![i.id]}</small>` : ''}<span><button data-buy="${i.id}" ${data.gil < price(i) ? 'disabled' : ''}>${price(i)}</button></span>
+        <div><h4>${den ? 'Poached goods' : 'For sale'}</h4><div class="abils">${stock.map((i) => `<div class="ab has-icon" data-inspect="${i.id}">${itemIcon(i.id)}<b>${i.name}</b>${den ? ` <small>×${data.den![i.id]}</small>` : ''}<span><button data-buy="${i.id}" ${data.gil < price(i) ? 'disabled' : ''}>${price(i)}</button></span>
           <div class="desc">${itemSummary(i)}</div>${i.slot !== 'consumable' ? `<div class="desc">Usable now by: ${users(i)}</div>` : ''}</div>`).join('') || `<i>${den ? 'Nothing yet. A Rogue\'s Poach support turns felled monsters into goods sold here.' : 'Nothing in stock.'}</i>`}</div></div>
-        <div><h4>Your pack</h4><div class="abils">${owned.map(([id, n]) => `<div class="ab"><b>${ITEM[id].name}</b> <small>×${n}</small><span><button data-sell="${id}" ${ITEM[id].price ? '' : 'disabled'}>Sell ${Math.floor(ITEM[id].price / 2)}</button></span><div class="desc">${itemSummary(ITEM[id])}</div></div>`).join('') || '<i>Empty.</i>'}</div></div>
+        <div><h4>Your pack</h4><div class="abils">${owned.map(([id, n]) => `<div class="ab has-icon" data-inspect="${id}">${itemIcon(id)}<b>${ITEM[id].name}</b> <small>×${n}</small><span><button data-sell="${id}" ${ITEM[id].price ? '' : 'disabled'}>Sell ${Math.floor(ITEM[id].price / 2)}</button></span><div class="desc">${itemSummary(ITEM[id])}</div></div>`).join('') || '<i>Empty.</i>'}</div></div>
       </div>`;
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
+    root.querySelectorAll<HTMLElement>('[data-inspect]').forEach((el) => (el.onclick = (e) => { if ((e.target as HTMLElement).closest('button')) return; inspectItem(el.dataset.inspect!, data); }));
     root.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => (b.onclick = () => { tab = +b.dataset.tab!; render(); }));
     root.querySelectorAll<HTMLElement>('[data-buy]').forEach((b) => (b.onclick = () => {
       const i = ITEM[b.dataset.buy!]; if (data.gil < price(i)) return;

@@ -1,0 +1,111 @@
+/**
+ * Builds art/manifest.json (every image the game wants) and art/CHECKLIST.md from game data.
+ * Existing status is kept, so rerunning after adding items or monsters only adds new todo entries.
+ *   npx tsx scripts/art/build-manifest.ts
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { ITEMS } from '../../src/data/items';
+import { MONSTERS, FAMILY } from '../../src/data/monsters';
+import { JOBS } from '../../src/data/jobs';
+import { LOCATIONS } from '../../src/data/story';
+import { BIOMES, CAST, FAMILY_LOOKS, JOB_LOOKS, STYLE_PREFIX, TIER_LOOKS } from './designs';
+
+export type Kind = 'ui' | 'portrait' | 'bust' | 'sprite' | 'monster' | 'class' | 'map' | 'tiles' | 'backdrop' | 'iconSheet' | 'itemArt';
+export interface Entry {
+  id: string; group: string; kind: Kind; priority: number;
+  prompt: string; refs: string[]; out: string;
+  aspect: string; bg: 'grey' | 'magenta' | 'none';
+  /** icon sheets: item ids by cell, row-major (5x5). */
+  cells?: string[];
+  status: 'todo' | 'done' | 'failed'; attempts: number;
+}
+
+const entries: Entry[] = [];
+const add = (e: Omit<Entry, 'status' | 'attempts' | 'refs'> & { refs?: string[] }) => entries.push({ refs: [], status: 'todo', attempts: 0, ...e });
+const BG = { grey: 'Plain flat light grey background (#e6e6e6), full figure visible, nothing else in frame.', magenta: 'Plain flat pure magenta (#ff00ff) background.', none: '' };
+
+// 1. Menu kit
+const UI: [string, string, string][] = [
+  ['panel', '1:1', 'Ornate rectangular menu panel frame, dark teal interior, thin gold double border with elegant corner flourishes and small gem studs, empty center, flat front view'],
+  ['panel-wide', '16:5', 'Ornate wide title plate banner frame, dark teal with gold filigree borders and scrolled end caps, empty center'],
+  ['button', '16:5', 'Menu button, dark teal pill with thin gold border, subtle inner glow, empty, flat front view'],
+  ['button-hover', '16:5', 'Menu button highlighted, brighter teal with warm gold glow border, empty, flat front view'],
+  ['portrait-card', '2:1', 'Character status card frame: dark teal plaque with gold border, a square portrait window on the left, empty text area on the right'],
+  ['cursor', '1:1', 'Small ornate gold diamond gem cursor with a faceted purple-blue jewel in the center, front view'],
+  ['tab', '16:5', 'Tab header shape, dark teal with gold outline, empty'],
+  ['divider', '16:1', 'Thin ornate gold divider line with a small central gem and scroll ends'],
+  ['dialogue-box', '16:5', 'Visual-novel dialogue box frame, translucent dark teal glass with thin gold filigree border and a small name-plate notch at top left, empty'],
+  ['gauge', '16:1', 'Slim ornate gold-bordered gauge bar frame with empty dark inside'],
+  ['title-logo', '16:5', 'Fantasy game logo lettering reading SHATTERED CROWN with a cracked golden crown above, gold and teal, ornate'],
+  ['bg-title', '16:9', 'Painted fantasy valley at dusk, a broken golden crown monument on a hill, rivers, distant castle, moody teal and amber sky'],
+];
+for (const [id, aspect, p] of UI) add({ id: `ui-${id}`, group: '1 Menu kit', kind: 'ui', priority: 10, prompt: `Game UI asset, ${p}. Flat vector-like painted style, dark teal (#0f3b3f) and antique gold (#d8b765), ${id === 'title-logo' ? 'the lettering is the only text' : 'no text'}. Plain flat grey background.`, out: `ui/${id}.png`, aspect, bg: 'grey' });
+
+// 2. Cast: portrait, bust, sprite
+for (const [id, c] of Object.entries(CAST)) {
+  add({ id: `portrait-${id}`, group: '2 Cast', kind: 'portrait', priority: 20, prompt: `${STYLE_PREFIX} Full-body character key art, three-quarter standing pose: ${c.name}, ${c.design}. ${BG.grey}`, out: `portraits/${id}.webp`, aspect: '3:4', bg: 'grey' });
+  add({ id: `bust-${id}`, group: '2 Cast', kind: 'bust', priority: 21, prompt: `${STYLE_PREFIX} Dialogue close-up bust, head and shoulders, same character as the reference: ${c.name}, ${c.design}. Neutral expression. ${BG.grey}`, refs: [`portrait-${id}`], out: `busts/${id}.webp`, aspect: '1:1', bg: 'grey' });
+  add({ id: `sprite-${id}`, group: '2 Cast', kind: 'sprite', priority: 22, prompt: `Chibi game sprite sheet of the character in the reference: 2.5 heads tall, same outfit and colors. 3 columns by 4 rows of equal cells. Columns: idle, walk step A, walk step B. Rows: walking toward the camera facing right, toward the camera facing left, away from the camera facing right, away from the camera facing left (isometric). Consistent size, feet on the bottom of each cell, figure centered. ${BG.magenta}`, refs: [`portrait-${id}`], out: `sprites/${id}.webp`, aspect: '3:4', bg: 'magenta' });
+}
+
+// 3. Monsters
+for (const m of MONSTERS) {
+  const f = FAMILY[m.family];
+  add({ id: `monster-${m.id}`, group: '3 Monsters', kind: 'monster', priority: 30 + m.tier, prompt: `${STYLE_PREFIX} Large fantasy monster illustration, three-quarter view, "${m.name}": ${FAMILY_LOOKS[m.family]}; ${TIER_LOOKS[m.tier - 1]}. ${f.blurb} ${BG.grey}`, out: `monsters/${m.id}.webp`, aspect: '4:3', bg: 'grey' });
+  add({ id: `sprite-${m.id}`, group: '3 Monsters', kind: 'sprite', priority: 35 + m.tier, prompt: `Chibi game sprite sheet of the monster in the reference, simplified and cute but same colors and features. 3 columns by 4 rows of equal cells. Columns: idle, move A, move B. Rows: toward the camera facing right, toward the camera facing left, away facing right, away facing left (isometric). Feet on the bottom of each cell, centered. ${BG.magenta}`, refs: [`monster-${m.id}`], out: `sprites/${m.id}.webp`, aspect: '3:4', bg: 'magenta' });
+}
+
+// 4. Classes (job x gender)
+for (const j of JOBS) {
+  const look = JOB_LOOKS[j.id];
+  if (!look) continue;
+  for (const g of ['male', 'female'] as const) {
+    if ((j.gender && j.gender !== g) || (!look.both && !look[g])) continue;
+    const id = `${j.id}-${g}`;
+    add({ id: `class-${id}`, group: '4 Classes', kind: 'class', priority: 40, prompt: `${STYLE_PREFIX} Full-body ${g} ${j.name} job outfit: ${look.both ?? look[g]}. Original design, three-quarter standing pose. ${BG.grey}`, out: `classes/${id}.webp`, aspect: '3:4', bg: 'grey' });
+    add({ id: `sprite-${id}`, group: '4 Classes', kind: 'sprite', priority: 41, prompt: `Chibi game sprite sheet of the character in the reference: 2.5 heads tall, same outfit. 3 columns by 4 rows of equal cells. Columns: idle, walk A, walk B. Rows: toward the camera facing right, toward the camera facing left, away facing right, away facing left (isometric). Feet on the bottom of each cell, centered. ${BG.magenta}`, refs: [`class-${id}`], out: `sprites/${id}.webp`, aspect: '3:4', bg: 'magenta' });
+  }
+}
+
+// 5. Maps
+add({ id: 'map-world', group: '5 Maps', kind: 'map', priority: 50, prompt: `Painted fantasy world map, a river valley called Calder seen from above at a slight angle, saturated colors, tiny buildings and trees, bright blue winding river, regions: a snowy mountain pass in the upper right, a dark forest in the upper left, salt marsh in the south, iron-stained terraced hills in the center, a walled city in the east and two fortresses, with a winter camp in the lower left. Open sea edges with soft clouds. No text, no labels. ${BG.none}`, out: 'maps/world.webp', aspect: '16:10', bg: 'none' });
+for (const l of LOCATIONS) {
+  add({ id: `tiles-${l.id}`, group: '5 Maps', kind: 'tiles', priority: 51, prompt: `Seamless tileable top-down ground texture, painted fantasy style: ${BIOMES[l.id] ?? l.name}. No objects, no text.`, out: `maps/tiles-${l.id}.webp`, aspect: '1:1', bg: 'none' });
+  add({ id: `backdrop-${l.id}`, group: '5 Maps', kind: 'backdrop', priority: 52, prompt: `Painted fantasy backdrop scene, wide landscape, no characters, no text: ${l.name}, ${l.blurb}`, out: `backdrops/${l.id}.webp`, aspect: '16:9', bg: 'none' });
+}
+
+// 6. Items: icon sheets (25 per sheet), then large art
+const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
+for (let i = 0; i < order.length; i += 25) {
+  const cells = order.slice(i, i + 25);
+  add({ id: `icons-${i / 25 + 1}`, group: '6 Item icons', kind: 'iconSheet', priority: 60, cells: cells.map((c) => c.id), prompt: `A 5 by 5 grid of 25 separate fantasy RPG inventory icons on a plain dark teal background, each centered in its own equal square cell with generous margin, painted anime game style, soft shading, gold outline accents, no text, no numbers. Row by row, left to right, the icons are: ${cells.map((c, k) => `${k + 1}. ${c.name} (${c.cat}${c.element ? ', ' + c.element : ''})`).join('; ')}.`, out: `icons/sheet-${i / 25 + 1}.png`, aspect: '1:1', bg: 'none' });
+}
+for (const it of order) {
+  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, prompt: `${STYLE_PREFIX} Detailed inspect illustration of one fantasy ${it.cat} item: "${it.name}"${it.element ? `, ${it.element} aligned` : ''}${it.slot === 'weapon' ? ', shown diagonally with ornate detailing' : ''}. Centered on a soft dark teal vignette with faint gold light. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'none' });
+}
+
+// merge previous status
+const path = 'art/manifest.json';
+if (existsSync(path)) {
+  const prev = new Map((JSON.parse(readFileSync(path, 'utf8')) as Entry[]).map((e) => [e.id, e]));
+  for (const e of entries) { const p = prev.get(e.id); if (p) { e.status = p.status; e.attempts = p.attempts; } }
+}
+writeFileSync(path, JSON.stringify(entries, null, 1) + '\n');
+writeCheck(entries);
+
+export function writeCheck(list: Entry[]) {
+  const groups = [...new Set(list.map((e) => e.group))].sort();
+  const done = list.filter((e) => e.status === 'done').length;
+  let md = `# Art checklist\n\nGenerated from \`art/manifest.json\` by \`scripts/art/build-manifest.ts\` and updated by \`scripts/art/generate.mjs\`. **${done} / ${list.length} done.**\n\n`;
+  md += 'Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.\n\n';
+  for (const g of groups) {
+    const es = list.filter((e) => e.group === g);
+    md += `## ${g} (${es.filter((e) => e.status === 'done').length}/${es.length})\n\n`;
+    if (es.length > 40) {
+      const todo = es.filter((e) => e.status !== 'done');
+      md += `${es.length - todo.length} done. Remaining: ${todo.length ? todo.map((e) => e.id).join(', ') : 'none'}\n\n`;
+    } else md += es.map((e) => `- [${e.status === 'done' ? 'x' : ' '}] ${e.id}${e.status === 'failed' ? ' (failed)' : ''}`).join('\n') + '\n\n';
+  }
+  writeFileSync('art/CHECKLIST.md', md);
+}
+console.log(`${entries.length} entries`);

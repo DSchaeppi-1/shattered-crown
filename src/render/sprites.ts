@@ -3,6 +3,15 @@ import { tileTop, type MapData } from './terrain';
 import type { Unit } from '../engine/unit';
 import { scaled } from '../game/settings';
 import { MONSTER, type FamilyId } from '../data/monsters';
+import { loadArt, spriteName } from '../art/assets';
+
+/** Sheet cell for a facing: columns idle/walk A/walk B, rows toward-right, toward-left, away-right, away-left (on screen). */
+export function sheetRow(fx: number, fy: number, camera: THREE.Camera): number {
+  const f = new THREE.Vector3(); camera.getWorldDirection(f);
+  const depth = fx * f.x + fy * f.z;           // > 0: facing away from the camera
+  const right = fx * -f.z + fy * f.x;          // > 0: facing screen-right
+  return (depth > 0 ? 2 : 0) + (right > 0 ? 0 : 1);
+}
 
 /** Body colors per family, by tier (1..3). */
 const MONSTER_HUE: Record<FamilyId, string[]> = {
@@ -93,6 +102,9 @@ export class UnitSprite {
   private fall = 0;
   private flashColor = 0;
   private flashUntil = 0;
+  /** Generated sprite sheet (3 columns x 4 rows), when one exists for this unit. */
+  private sheet: THREE.Texture | null = null;
+  private frame = 0;
 
   constructor(readonly unit: Unit, private map: MapData) {
     const tex = new THREE.CanvasTexture(drawFigure(unit));
@@ -110,15 +122,34 @@ export class UnitSprite {
     this.aura = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.44, 28).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: 0xd8a8ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     this.aura.position.y = 0.03;
+    // A team-colored ring under the feet tells sides apart on generated art (the procedural figure colors its cloak).
+    const teamColor = unit.guest ? 0x9ff0c0 : unit.team === 'player' ? 0x6fa0ff : unit.leader ? 0xd9a8ff : 0xff7a66;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.4, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: teamColor, transparent: true, opacity: 0.8, depthWrite: false }));
+    ring.position.y = 0.025;
+    this.obj.add(ring);
     this.obj.add(this.sprite, this.arrow, this.barBg, this.bar, this.aura);
     this.place(unit.x, unit.y);
     this.refresh();
+    const name = spriteName(unit);
+    if (name) void loadArt('sprites', name).then((img) => {
+      if (!img) return;
+      const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+      t.magFilter = THREE.LinearFilter; t.repeat.set(1 / 3, 1 / 4);
+      this.sheet = t;
+      this.sprite.material.map = t; this.sprite.material.needsUpdate = true;
+      const cellAspect = (img.width / 3) / (img.height / 4);
+      this.sprite.scale.set(1.3 * cellAspect, 1.3, 1);
+    });
   }
 
   place(x: number, y: number) { this.obj.position.copy(tileTop(this.map, x, y)); }
 
   refresh(camera?: THREE.Camera) {
     const u = this.unit;
+    if (this.sheet && camera) {
+      const row = sheetRow(u.fx, u.fy, camera);
+      this.sheet.offset.set(this.frame / 3, 1 - (row + 1) / 4);
+    }
     this.arrow.position.x = u.fx * 0.38; this.arrow.position.z = u.fy * 0.38;
     this.arrow.rotation.y = Math.atan2(u.fx, u.fy);
     const ratio = u.hp / u.maxHp;
@@ -169,12 +200,14 @@ export class UnitSprite {
   async walk(path: { x: number; y: number }[], onStep?: () => void) {
     for (let i = 1; i < path.length; i++) {
       onStep?.();
+      this.frame = i % 2 ? 1 : 2;
       const a = tileTop(this.map, path[i - 1].x, path[i - 1].y), b = tileTop(this.map, path[i].x, path[i].y);
       await tween(0.16, (t) => {
         this.obj.position.lerpVectors(a, b, t);
         this.obj.position.y += Math.sin(t * Math.PI) * (0.15 + Math.abs(b.y - a.y) * 0.5);
       });
     }
+    this.frame = 0;
   }
 
   async lunge(dx: number, dy: number) {
