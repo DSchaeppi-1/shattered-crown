@@ -1913,7 +1913,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-brawler-male",
@@ -1930,7 +1930,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2283,7 +2283,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-seer-male",
@@ -2300,7 +2300,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2320,7 +2320,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-seer-female",
@@ -2337,7 +2337,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2505,7 +2505,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-wayshaper-male",
@@ -2522,7 +2522,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2616,7 +2616,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-skylancer-female",
@@ -2633,7 +2633,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2801,7 +2801,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-numerist-male",
@@ -2818,7 +2818,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2875,7 +2875,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-troubadour-male",
@@ -2892,7 +2892,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -2912,7 +2912,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "class-dervish-female",
@@ -2929,7 +2929,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3459,7 +3459,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-marchBoots",
@@ -3476,7 +3476,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3496,7 +3496,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-shortCape",
@@ -3513,7 +3513,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3533,7 +3533,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-spikedBoots",
@@ -3550,7 +3550,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3570,7 +3570,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-rubberBoots",
@@ -3587,7 +3587,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3607,7 +3607,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherCape",
@@ -3624,7 +3624,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3644,7 +3644,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherBoots",
@@ -3661,7 +3661,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3681,7 +3681,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wizardCape",
@@ -3698,7 +3698,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3718,7 +3718,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wayfarerBoots",
@@ -3735,7 +3735,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3755,7 +3755,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-powerBand",
@@ -3772,7 +3772,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3792,7 +3792,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wardRing",
@@ -3809,7 +3809,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3829,7 +3829,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondBangle",
@@ -3846,7 +3846,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3866,7 +3866,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-swiftBoots",
@@ -3883,7 +3883,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3903,7 +3903,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-elfCape",
@@ -3920,7 +3920,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3940,7 +3940,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorRing",
@@ -3957,7 +3957,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -3977,7 +3977,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-hushRing",
@@ -3994,7 +3994,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4014,7 +4014,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-redSlippers",
@@ -4031,7 +4031,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4051,7 +4051,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherCape",
@@ -4068,7 +4068,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4088,7 +4088,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-magicBand",
@@ -4105,7 +4105,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4125,7 +4125,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-angelRing",
@@ -4142,7 +4142,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4162,7 +4162,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-ironBracer",
@@ -4179,7 +4179,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4199,7 +4199,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-jewelChain",
@@ -4216,7 +4216,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4236,7 +4236,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherMail",
@@ -4253,7 +4253,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4273,7 +4273,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenCuirass",
@@ -4290,7 +4290,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4310,7 +4310,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-bronzeMail",
@@ -4327,7 +4327,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4347,7 +4347,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chainMail",
@@ -4364,7 +4364,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4384,7 +4384,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverMail",
@@ -4401,7 +4401,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4421,7 +4421,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-plateMail",
@@ -4438,7 +4438,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4458,7 +4458,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-giltMail",
@@ -4475,7 +4475,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4495,7 +4495,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondMail",
@@ -4512,7 +4512,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4532,7 +4532,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-platinMail",
@@ -4549,7 +4549,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4569,7 +4569,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-carabinMail",
@@ -4586,7 +4586,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 2
  },
  {
   "refs": [
@@ -4606,7 +4606,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-crystalMail",
@@ -4623,7 +4623,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4643,7 +4643,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorMail",
@@ -4660,7 +4660,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 2
  },
  {
   "refs": [
@@ -4680,7 +4680,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tunic",
@@ -4697,7 +4697,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4717,7 +4717,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherJerkin",
@@ -4734,7 +4734,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4754,7 +4754,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherVest",
@@ -4771,7 +4771,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4791,7 +4791,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chainVest",
@@ -4808,7 +4808,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4828,7 +4828,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverVest",
@@ -4845,7 +4845,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4865,7 +4865,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-adamantVest",
@@ -4882,7 +4882,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4902,7 +4902,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wizardGarb",
@@ -4919,7 +4919,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4939,7 +4939,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-brigandine",
@@ -4956,7 +4956,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -4976,7 +4976,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wrestlerGi",
@@ -4993,7 +4993,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5013,7 +5013,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-strongSleeve",
@@ -5030,7 +5030,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5050,7 +5050,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-nightGarb",
@@ -5067,7 +5067,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5087,7 +5087,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-rubberSuit",
@@ -5104,7 +5104,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5124,7 +5124,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenRobe",
@@ -5141,7 +5141,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5161,7 +5161,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silkRobe",
@@ -5178,7 +5178,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5198,7 +5198,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-sorcererRobe",
@@ -5215,7 +5215,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 2
  },
  {
   "refs": [
@@ -5235,7 +5235,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chameleonRobe",
@@ -5252,7 +5252,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5272,7 +5272,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-whiteRobe",
@@ -5289,7 +5289,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5309,7 +5309,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-blackRobe",
@@ -5326,7 +5326,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5346,7 +5346,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lightRobe",
@@ -5363,7 +5363,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 2
  },
  {
   "refs": [
@@ -5383,7 +5383,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lordRobe",
@@ -5400,7 +5400,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5420,7 +5420,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tonic",
@@ -5437,7 +5437,7 @@
    "h": 768,
    "steps": 6
   },
-  "variant": 0
+  "variant": 1
  },
  {
   "refs": [
@@ -5473,7 +5473,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -5509,13 +5510,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 1
  },
  {
   "refs": [
    "item-antivenom"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-antivenom",

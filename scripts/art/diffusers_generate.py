@@ -29,7 +29,7 @@ NEG = ("lowres, bad anatomy, bad hands, text, error, missing finger, extra digit
        "deformed, extra limbs, ugly, drop shadow, shadow, gradient background, jpeg artifacts")
 NEG_CHAR = NEG + ", close-up, out of frame, cut off, floor, ground, 3d, realistic, scenery, background elements, ornate background, decorations, pillars, tower, forest, trees, building, nature, landscape, multiple characters, splash, paint splatter, ribbon, swirl, abstract, particles, magic effects, aura, flowers, bubbles, objects, border"
 # Quality tiers: "hq" = full Euler-ancestral sampling (about 2 minutes per character on this CPU), "fast" = LCM LoRA (about 30 s).
-HQ_KINDS = {"portrait", "class", "monster", "bust", "map", "backdrop"}
+HQ_KINDS = {"portrait", "class", "monster", "bust", "map", "backdrop", "itemArt"}
 HQ_STEPS = 18
 
 
@@ -123,11 +123,16 @@ def main():
             break
         sd = e["sd"]; out = RAW / f"{e['id']}.png"
         g = torch.Generator().manual_seed(seed_for(e, a.seed))
-        neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else NEG
+        neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else (NEG + ", mannequin, hands, person, human, face, blurry, cropped, melted, deformed") if e["kind"] == "itemArt" else NEG
         hq = e["kind"] in HQ_KINDS
         use_tier(pipe, img2img, hq)
         if e["kind"] in ("map", "backdrop"):
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, very aesthetic")
+        elif e["kind"] == "itemArt":
+            prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
+                                     "white background, simple background, isolated, no humans, full view, entire object visible, centered, masterpiece, best quality, absurdres, detailed illustration")
+            prompt = prompt.replace("cloth outfit on a mannequin", "folded cloth outfit")
+            sd = {**sd, "w": 640, "h": 640}
         elif hq:
             # background tags first: CLIP only reads 77 tokens and scenery creeps in otherwise
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
@@ -147,7 +152,7 @@ def main():
                 img = img2img(prompt, image=crop, negative_prompt=NEG_CHAR, strength=0.55, num_inference_steps=26,
                               guidance_scale=guide, generator=g).images[0]
             else:
-                steps = HQ_STEPS if hq else sd.get("steps", 8)
+                steps = 14 if e["kind"] == "itemArt" else HQ_STEPS if hq else sd.get("steps", 8)
                 img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
                            guidance_scale=guide, generator=g).images[0]
             img.save(out)
