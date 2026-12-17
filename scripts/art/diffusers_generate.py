@@ -1,34 +1,36 @@
-#!/usr/bin/env python3
 """
-Free image generation with open anime Stable Diffusion models. Works on a plain CPU (about 40 s per 512x768 image
-with an LCM speed-up LoRA) and much faster on a GPU (free Google Colab T4 or your own card).
+Free image generation with the open anime SDXL model Animagine XL 4.0 plus an LCM speed-up LoRA. On a CPU with AMX/bf16
+(like this sandbox) a 768x1152 character takes about a minute; a GPU or a free Google Colab T4 is faster still.
 
 Generates every `gen` and `bust` entry in art/manifest.json that is still `todo`, saving raw PNGs to art/raw/<id>.png.
 Resume-safe: finished entries are skipped and the manifest and art/CHECKLIST.md are updated after every image.
 
-  pip install torch diffusers transformers accelerate peft safetensors pillow
-  python scripts/art/diffusers_generate.py [--group "2 Cast"] [--only portrait-rowan] [--limit 20] [--seed 7]
+  pip install torch diffusers transformers accelerate peft safetensors pillow "rembg[cpu]"
+  python scripts/art/diffusers_generate.py [--group "2 Cast"] [--only portrait-rowan] [--limit 20]
+  python scripts/art/diffusers_generate.py --redo portrait-mara,class-rogue-male   # new seed for flawed images
 
 Then: node scripts/art/process.mjs   (keys out backgrounds, derives sprites and icons, writes public/art/)
 
-Models (open weights, downloaded from Hugging Face on first use):
-  stablediffusionapi/anything-v5  anime SD 1.5 checkpoint
-  latent-consistency/lcm-lora-sdv1-5  LoRA that makes 4-6 steps enough
+Open weights, downloaded from Hugging Face on first use: cagliostrolab/animagine-xl-4.0,
+latent-consistency/lcm-lora-sdxl, madebyollin/sdxl-vae-fp16-fix.
 """
-import argparse, json, re, sys, time
+import argparse, glob, json, os, re, sys, time
 from pathlib import Path
 
 import torch
 from PIL import Image
-from diffusers import LCMScheduler, StableDiffusionImg2ImgPipeline, StableDiffusionPipeline
+from diffusers import AutoencoderKL, EulerAncestralDiscreteScheduler, LCMScheduler, StableDiffusionXLImg2ImgPipeline, StableDiffusionXLPipeline
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "art" / "manifest.json"
 RAW = ROOT / "art" / "raw"
-NEG = ("lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, "
-       "low quality, jpeg artifacts, signature, watermark, username, blurry, frame, border, ornate background, "
-       "multiple views, split screen, deformed, extra limbs, ugly, drop shadow, gradient background")
-NEG_CHAR = NEG + ", close-up, portrait, out of frame, cut off, lower body out of frame, shadow, floor, ground, gradient background, vignette"
+NEG = ("lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, "
+       "low score, bad score, average score, signature, watermark, username, blurry, frame, border, multiple views, split screen, "
+       "deformed, extra limbs, ugly, drop shadow, shadow, gradient background, jpeg artifacts")
+NEG_CHAR = NEG + ", close-up, out of frame, cut off, floor, ground, 3d, realistic, scenery, background elements, ornate background, decorations, pillars, multiple characters, splash, paint splatter, ribbon, swirl, abstract, particles, magic effects, aura, flowers, bubbles, objects, border"
+# Quality tiers: "hq" = full Euler-ancestral sampling (about 2 minutes per character on this CPU), "fast" = LCM LoRA (about 30 s).
+HQ_KINDS = {"portrait", "class", "monster", "bust", "map", "backdrop"}
+HQ_STEPS = 18
 
 
 def save(manifest, changed):
@@ -37,7 +39,7 @@ def save(manifest, changed):
     mine = {e["id"]: e for e in manifest if e["id"] in changed}
     for e in disk:
         if e["id"] in mine:
-            e["status"] = mine[e["id"]]["status"]; e["attempts"] = mine[e["id"]]["attempts"]
+            e["status"] = mine[e["id"]]["status"]; e["attempts"] = mine[e["id"]]["attempts"]; e["variant"] = mine[e["id"]].get("variant", 0)
     MANIFEST.write_text(json.dumps(disk, indent=1) + "\n")
     done = sum(e["status"] == "done" for e in disk)
     check = ROOT / "art" / "CHECKLIST.md"
@@ -49,28 +51,62 @@ def save(manifest, changed):
 
 
 def load(device):
-    dtype = torch.float32 if device == "cpu" else torch.float16
-    pipe = StableDiffusionPipeline.from_pretrained("stablediffusionapi/anything-v5", torch_dtype=dtype, safety_checker=None, requires_safety_checker=False)
-    pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
-    pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5", weight_name="pytorch_lora_weights.safetensors")
-    pipe.fuse_lora()
+    dtype = torch.bfloat16  # AMX/bf16 on modern CPUs; fine on GPUs too
+    from huggingface_hub import hf_hub_download
+    f = hf_hub_download("cagliostrolab/animagine-xl-4.0", "animagine-xl-4.0-opt.safetensors")
+    vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=dtype)
+    pipe = StableDiffusionXLPipeline.from_single_file(f, torch_dtype=dtype, vae=vae, config="cagliostrolab/animagine-xl-4.0")
+    pipe.load_lora_weights("latent-consistency/lcm-lora-sdxl", weight_name="pytorch_lora_weights.safetensors", adapter_name="lcm")
     pipe.to(device)
     pipe.set_progress_bar_config(disable=True)
-    return pipe, StableDiffusionImg2ImgPipeline(**pipe.components).to(device)
+    return pipe, StableDiffusionXLImg2ImgPipeline(**pipe.components).to(device)
 
 
-def seed_for(entry_id, base):
-    return (sum(ord(c) * (i + 1) for i, c in enumerate(entry_id)) + base) % (2**31)
+def use_tier(pipe, img2img, hq):
+    """Switch both pipelines between full sampling (LoRA off) and LCM fast sampling (LoRA on)."""
+    base = pipe.scheduler.config
+    sched = (EulerAncestralDiscreteScheduler if hq else LCMScheduler).from_config(base)
+    if hq: pipe.disable_lora()
+    else: pipe.enable_lora()
+    pipe.scheduler = img2img.scheduler = sched
+
+
+_sessions = {}
+
+
+def cutout(img, kind):
+    """Transparent-background version (rembg). isnet-anime for characters, isnet-general-use for creatures and objects."""
+    try:
+        from rembg import new_session, remove
+    except ImportError:
+        return None
+    model = "isnet-anime" if kind in ("portrait", "class", "bust") else "isnet-general-use"
+    if model not in _sessions:
+        _sessions[model] = new_session(model)
+    return remove(img.convert("RGB"), session=_sessions[model])
+
+
+def seed_for(entry, base):
+    return (sum(ord(c) * (i + 1) for i, c in enumerate(entry['id'])) + base + 977 * entry.get('variant', 0)) % (2**31)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--group"); ap.add_argument("--only"); ap.add_argument("--limit", type=int, default=10**9)
     ap.add_argument("--seed", type=int, default=7); ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--redo", help="comma separated ids: reset, bump the seed and regenerate")
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text())
+    if a.redo:
+        for e in manifest:
+            if e["id"] in a.redo.split(","):
+                e["status"] = "todo"; e["variant"] = e.get("variant", 0) + 1
+        disk = json.loads(MANIFEST.read_text())
+        for e in disk:
+            m = next(x for x in manifest if x["id"] == e["id"])
+            if "variant" in m: e["variant"] = m["variant"]; e["status"] = m["status"]
+        MANIFEST.write_text(json.dumps(disk, indent=1) + "\n")
     todo = [e for e in manifest if e["status"] != "done" and e["mode"] in ("gen", "bust") and e.get("sd")
             and (not a.only or e["id"] == a.only) and (not a.group or e["group"] == a.group)]
     todo.sort(key=lambda e: e["priority"])
@@ -86,8 +122,12 @@ def main():
         if n >= a.limit:
             break
         sd = e["sd"]; out = RAW / f"{e['id']}.png"
-        g = torch.Generator().manual_seed(seed_for(e["id"], a.seed))
-        neg = NEG_CHAR if e["kind"] in ("portrait", "class") else NEG
+        g = torch.Generator().manual_seed(seed_for(e, a.seed))
+        neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else NEG
+        hq = e["kind"] in HQ_KINDS
+        use_tier(pipe, img2img, hq)
+        prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, sharp focus, solo, clean lineart, flat colors" if e["kind"] != "map" and e["kind"] != "backdrop" else "masterpiece, best quality, absurdres, vibrant colors, very aesthetic")
+        guide = 5.0 if hq else 1.5
         t = time.time()
         try:
             if e["mode"] == "bust":
@@ -96,13 +136,18 @@ def main():
                     print(f"skip {e['id']}: {parent.name} not generated yet"); continue
                 src = Image.open(parent).convert("RGB")
                 w, h = src.size
-                crop = src.crop((int(w * 0.05), 0, int(w * 0.95), int(w * 0.9))).resize((sd["w"], sd["h"]), Image.LANCZOS)
-                img = img2img(sd["p"], image=crop, negative_prompt=NEG, strength=0.5, num_inference_steps=max(6, sd.get("steps", 5) * 2),
-                              guidance_scale=1.5, generator=g).images[0]
+                crop = src.crop((int(w * 0.12), 0, int(w * 0.88), int(w * 0.76))).resize((sd["w"], sd["h"]), Image.LANCZOS)
+                img = img2img(prompt, image=crop, negative_prompt=NEG_CHAR, strength=0.55, num_inference_steps=26,
+                              guidance_scale=guide, generator=g).images[0]
             else:
-                img = pipe(sd["p"], negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=sd.get("steps", 5),
-                           guidance_scale=1.5, generator=g).images[0]
+                steps = HQ_STEPS if hq else sd.get("steps", 8)
+                img = pipe(prompt, negative_prompt=neg, width=sd["w"], height=sd["h"], num_inference_steps=steps,
+                           guidance_scale=guide, generator=g).images[0]
             img.save(out)
+            if e.get("bg", "none") != "none":
+                cut = cutout(img, e["kind"])
+                if cut is not None:
+                    cut.save(RAW / f"{e['id']}.cut.png")
             e["status"] = "done"; n += 1
             print(f"{e['id']} ok {time.time() - t:.0f}s", flush=True)
         except Exception as err:  # keep going; a failed entry is retried next run

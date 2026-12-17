@@ -67,7 +67,9 @@ const keyedCache = new Map();
 async function keyed(id) {
   if (!keyedCache.has(id)) {
     const e = byId.get(id);
-    keyedCache.set(id, existsSync(raw(id)) ? (e.bg === 'none' ? readFileSync(raw(id)) : await keyOut(readFileSync(raw(id)), e.bg === 'magenta' ? 'grey' : e.bg)) : null);
+    const cut = `art/raw/${id}.cut.png`;
+    // rembg cut-outs (made by diffusers_generate.py) are far cleaner than the flood-fill fallback
+    keyedCache.set(id, existsSync(cut) ? readFileSync(cut) : existsSync(raw(id)) ? (e.bg === 'none' ? readFileSync(raw(id)) : await keyOut(readFileSync(raw(id)), e.bg === 'magenta' ? 'grey' : e.bg)) : null);
   }
   return keyedCache.get(id);
 }

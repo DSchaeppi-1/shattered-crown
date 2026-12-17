@@ -169,7 +169,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-rowan",
@@ -181,16 +181,18 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile",
-   "w": 512,
-   "h": 768
-  }
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
+  },
+  "variant": 1
  },
  {
   "refs": [
    "portrait-rowan"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-rowan",
@@ -202,10 +204,9 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, portrait, upper body, face focus, young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile",
+   "w": 768,
+   "h": 768
   }
  },
  {
@@ -226,7 +227,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-ilse",
@@ -238,10 +239,12 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots",
-   "w": 512,
-   "h": 768
-  }
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -259,10 +262,9 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, portrait, upper body, face focus, quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots",
+   "w": 768,
+   "h": 768
   }
  },
  {
@@ -283,7 +285,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-teodor",
@@ -295,10 +297,12 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression",
-   "w": 512,
-   "h": 768
-  }
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -316,10 +320,9 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, portrait, upper body, face focus, big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression",
+   "w": 768,
+   "h": 768
   }
  },
  {
@@ -340,7 +343,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-mara",
@@ -352,10 +355,12 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile",
-   "w": 512,
-   "h": 768
-  }
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -373,10 +378,9 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, portrait, upper body, face focus, apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile",
+   "w": 768,
+   "h": 768
   }
  },
  {
@@ -397,7 +401,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-oriel",
@@ -409,10 +413,12 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, last archivist, scholarly, silver-grey hair in a loose bun with a gold pin, teal eyes, flowing teal and gold robe with scroll cases and numerals embroidered at the hem, spectacles chain, holds a glowing ledger",
-   "w": 512,
-   "h": 768
-  }
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, last archivist, scholarly, silver-grey hair in a loose bun with a gold pin, teal eyes, flowing teal and gold robe with scroll cases and numerals embroidered at the hem, spectacles chain, holds a glowing ledger",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -430,10 +436,9 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, portrait, upper body, face focus, last archivist, scholarly, silver-grey hair in a loose bun with a gold pin, teal eyes, flowing teal and gold robe with scroll cases and numerals embroidered at the hem, spectacles chain, holds a glowing ledger",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, last archivist, scholarly, silver-grey hair in a loose bun with a gold pin, teal eyes, flowing teal and gold robe with scroll cases and numerals embroidered at the hem, spectacles chain, holds a glowing ledger",
+   "w": 768,
+   "h": 768
   }
  },
  {
@@ -454,7 +459,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-sera",
@@ -466,9 +471,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, captain of the Oathguard, tall, long white-blonde hair, steel-blue eyes, polished white and gold knight armor with a short tabard and cape, long oath-blade, noble stern expression",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, captain of the Oathguard, tall, long white-blonde hair, steel-blue eyes, polished white and gold knight armor with a short tabard and cape, long oath-blade, noble stern expression",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -487,17 +493,16 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, portrait, upper body, face focus, captain of the Oathguard, tall, long white-blonde hair, steel-blue eyes, polished white and gold knight armor with a short tabard and cape, long oath-blade, noble stern expression",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, captain of the Oathguard, tall, long white-blonde hair, steel-blue eyes, polished white and gold knight armor with a short tabard and cape, long oath-blade, noble stern expression",
+   "w": 768,
+   "h": 768
   }
  },
  {
   "refs": [
    "portrait-sera"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-sera",
@@ -511,7 +516,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-hollis",
@@ -523,9 +528,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, middle-aged town reeve, grey beard, tired kind eyes, long brown town-official coat with chain of office, ledger under arm",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, middle-aged town reeve, grey beard, tired kind eyes, long brown town-official coat with chain of office, ledger under arm",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -544,17 +550,16 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, portrait, upper body, face focus, middle-aged town reeve, grey beard, tired kind eyes, long brown town-official coat with chain of office, ledger under arm",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, middle-aged town reeve, grey beard, tired kind eyes, long brown town-official coat with chain of office, ledger under arm",
+   "w": 768,
+   "h": 768
   }
  },
  {
   "refs": [
    "portrait-hollis"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-hollis",
@@ -568,7 +573,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-gast",
@@ -580,9 +585,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, brigand chief, scarred, crimson hair and beard, heavy rust-red plate pauldrons over fur-trimmed coat, great sword, menacing grin",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, brigand chief, scarred, crimson hair and beard, heavy rust-red plate pauldrons over fur-trimmed coat, great sword, menacing grin",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -601,17 +607,16 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, portrait, upper body, face focus, brigand chief, scarred, crimson hair and beard, heavy rust-red plate pauldrons over fur-trimmed coat, great sword, menacing grin",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, brigand chief, scarred, crimson hair and beard, heavy rust-red plate pauldrons over fur-trimmed coat, great sword, menacing grin",
+   "w": 768,
+   "h": 768
   }
  },
  {
   "refs": [
    "portrait-gast"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-gast",
@@ -625,7 +630,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-corvin",
@@ -637,9 +642,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, cold steward, thirties, slicked black hair, violet-grey eyes, long purple and black court coat with silver clockwork brooches, thin cane tipped with an hourglass charm, calm cruel smile",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, cold steward, thirties, slicked black hair, violet-grey eyes, long purple and black court coat with silver clockwork brooches, thin cane tipped with an hourglass charm, calm cruel smile",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -658,17 +664,16 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, portrait, upper body, face focus, cold steward, thirties, slicked black hair, violet-grey eyes, long purple and black court coat with silver clockwork brooches, thin cane tipped with an hourglass charm, calm cruel smile",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, cold steward, thirties, slicked black hair, violet-grey eyes, long purple and black court coat with silver clockwork brooches, thin cane tipped with an hourglass charm, calm cruel smile",
+   "w": 768,
+   "h": 768
   }
  },
  {
   "refs": [
    "portrait-corvin"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-corvin",
@@ -682,7 +687,7 @@
  },
  {
   "refs": [],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-isolde",
@@ -694,9 +699,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, archive warden and conjurer, early twenties, dark curly hair with sky-blue ribbons, grey-blue eyes, indigo warden robe with floating pages and a small spirit drake familiar",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, archive warden and conjurer, early twenties, dark curly hair with sky-blue ribbons, grey-blue eyes, indigo warden robe with floating pages and a small spirit drake familiar",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -715,17 +721,16 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, portrait, upper body, face focus, archive warden and conjurer, early twenties, dark curly hair with sky-blue ribbons, grey-blue eyes, indigo warden robe with floating pages and a small spirit drake familiar",
-   "w": 512,
-   "h": 512,
-   "steps": 5
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, archive warden and conjurer, early twenties, dark curly hair with sky-blue ribbons, grey-blue eyes, indigo warden robe with floating pages and a small spirit drake familiar",
+   "w": 768,
+   "h": 768
   }
  },
  {
   "refs": [
    "portrait-isolde"
   ],
-  "status": "done",
+  "status": "todo",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-isolde",
@@ -751,9 +756,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -786,9 +792,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -821,9 +828,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, large long-legged running bird with feathers and a saddle-sized back, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -856,9 +864,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -891,9 +900,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -926,9 +936,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, knee-high cave goblin creature with big ears, sharp grin, ragged leather straps, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -961,9 +972,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -996,9 +1008,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1031,9 +1044,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, floating ball of ember and smoke with a toothy mouth and glowing eyes, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1066,9 +1080,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1101,9 +1116,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1136,9 +1152,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, sleek hill panther with long tail, glowing eyes, quick predatory pose, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1171,9 +1188,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1206,9 +1224,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1241,9 +1260,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, armored skeleton warrior with glowing eye sockets and tattered cloak, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1276,9 +1296,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1311,9 +1332,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1346,9 +1368,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, winged floating eyeball with feathers and a heavy lidded stare, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1381,9 +1404,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1416,9 +1440,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1451,9 +1476,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, bulbous carnivorous swamp plant monster with many tendrils and a big toothy bloom, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1486,9 +1512,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, young smaller form, simple colors",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, young smaller form, simple colors",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1521,9 +1548,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, mature form, richer colors, more armor or markings",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, mature form, richer colors, more armor or markings",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1556,9 +1584,10 @@
   "aspect": "4:3",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, elder form, imposing, ornate markings and glow",
-   "w": 640,
-   "h": 512
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, monster, fantasy creature, full body, mountain dragon with horns, wings, thick tail and a breath-weapon glow, elder form, imposing, ornate markings and glow",
+   "w": 1024,
+   "h": 768,
+   "steps": 8
   }
  },
  {
@@ -1591,9 +1620,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, levy soldier in a plain blue tunic, leather cap, short sword",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, levy soldier in a plain blue tunic, leather cap, short sword",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1626,9 +1656,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, levy soldier in a plain blue tunic, leather cap, short sword",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, levy soldier in a plain blue tunic, leather cap, short sword",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1661,9 +1692,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, field healer with a satchel of tonic bottles, white coat with rose trim",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, field healer with a satchel of tonic bottles, white coat with rose trim",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1696,9 +1728,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, field healer with a satchel of tonic bottles, white coat with rose trim",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, field healer with a satchel of tonic bottles, white coat with rose trim",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1731,9 +1764,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, heavy armored front-liner with kite shield and long sword, steel and crimson plate",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, heavy armored front-liner with kite shield and long sword, steel and crimson plate",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1766,9 +1800,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, heavy armored front-liner with kite shield and long sword, steel and crimson plate",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, heavy armored front-liner with kite shield and long sword, steel and crimson plate",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1801,9 +1836,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, archer in green hood and cloak with a long bow and quiver",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, archer in green hood and cloak with a long bow and quiver",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1836,9 +1872,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, archer in green hood and cloak with a long bow and quiver",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, archer in green hood and cloak with a long bow and quiver",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1871,9 +1908,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, bare-fisted monk fighter with wrapped fists, sleeveless gi, headband",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, bare-fisted monk fighter with wrapped fists, sleeveless gi, headband",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1906,9 +1944,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, bare-fisted monk fighter with wrapped fists, sleeveless gi, headband",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, bare-fisted monk fighter with wrapped fists, sleeveless gi, headband",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1941,9 +1980,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, white and gold hooded robe, holy staff with a lantern charm",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, white and gold hooded robe, holy staff with a lantern charm",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -1976,9 +2016,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, white and gold hooded robe, holy staff with a lantern charm",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, white and gold hooded robe, holy staff with a lantern charm",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2011,9 +2052,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, black and crimson sorcery robe, pointed hat, rod with a glowing ember",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, black and crimson sorcery robe, pointed hat, rod with a glowing ember",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2046,9 +2088,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, black and crimson sorcery robe, pointed hat, rod with a glowing ember",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, black and crimson sorcery robe, pointed hat, rod with a glowing ember",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2081,9 +2124,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, light-footed thief with a hooded short cape, daggers, many pouches",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, light-footed thief with a hooded short cape, daggers, many pouches",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2116,9 +2160,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, light-footed thief with a hooded short cape, daggers, many pouches",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, light-footed thief with a hooded short cape, daggers, many pouches",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2151,9 +2196,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, time mage in indigo robes with clock-face motifs and a star staff",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, time mage in indigo robes with clock-face motifs and a star staff",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2186,9 +2232,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, time mage in indigo robes with clock-face motifs and a star staff",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, time mage in indigo robes with clock-face motifs and a star staff",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2221,9 +2268,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, mystic in layered purple robes with a veil, dangling charms, pole of paper talismans",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, mystic in layered purple robes with a veil, dangling charms, pole of paper talismans",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2256,9 +2304,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, mystic in layered purple robes with a veil, dangling charms, pole of paper talismans",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, mystic in layered purple robes with a veil, dangling charms, pole of paper talismans",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2291,9 +2340,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, silver-tongued negotiator in a fine waistcoat and coat, flourishing hat, small pistol",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, silver-tongued negotiator in a fine waistcoat and coat, flourishing hat, small pistol",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2326,9 +2376,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, silver-tongued negotiator in a fine waistcoat and coat, flourishing hat, small pistol",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, silver-tongued negotiator in a fine waistcoat and coat, flourishing hat, small pistol",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2361,9 +2412,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, summoner in green and gold ritual robes, jeweled rod, small spirit companion",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, summoner in green and gold ritual robes, jeweled rod, small spirit companion",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2396,9 +2448,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, summoner in green and gold ritual robes, jeweled rod, small spirit companion",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, summoner in green and gold ritual robes, jeweled rod, small spirit companion",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2431,9 +2484,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, earth geomancer in a patched earth-tone tunic, hooded cape, sun-bleached axe",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, earth geomancer in a patched earth-tone tunic, hooded cape, sun-bleached axe",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2466,9 +2520,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, earth geomancer in a patched earth-tone tunic, hooded cape, sun-bleached axe",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, earth geomancer in a patched earth-tone tunic, hooded cape, sun-bleached axe",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2501,9 +2556,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, dragoon with winged horned helm, light plate, long spear",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, dragoon with winged horned helm, light plate, long spear",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2536,9 +2592,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, dragoon with winged horned helm, light plate, long spear",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, dragoon with winged horned helm, light plate, long spear",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2571,9 +2628,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, samurai-like duelist in layered kimono-coat and half armor, long curved katana",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, samurai-like duelist in layered kimono-coat and half armor, long curved katana",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2606,9 +2664,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, samurai-like duelist in layered kimono-coat and half armor, long curved katana",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, samurai-like duelist in layered kimono-coat and half armor, long curved katana",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2641,9 +2700,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, masked ninja-like assassin in dark teal wraps, twin short blades, scarf",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, masked ninja-like assassin in dark teal wraps, twin short blades, scarf",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2676,9 +2736,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, masked ninja-like assassin in dark teal wraps, twin short blades, scarf",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, masked ninja-like assassin in dark teal wraps, twin short blades, scarf",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2711,9 +2772,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, calculator-mage in tall hat and robe covered in glowing numerals, floating abacus",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, calculator-mage in tall hat and robe covered in glowing numerals, floating abacus",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2746,9 +2808,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, calculator-mage in tall hat and robe covered in glowing numerals, floating abacus",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, calculator-mage in tall hat and robe covered in glowing numerals, floating abacus",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2781,9 +2844,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, bard in a plumed hat and elegant coat with a golden harp",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, bard in a plumed hat and elegant coat with a golden harp",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2816,9 +2880,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, dancer in a flowing layered sash outfit with veils, fans of silk, bangles",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, dancer in a flowing layered sash outfit with veils, fans of silk, bangles",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2851,9 +2916,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1boy, full body, standing, mime-like performer in a half-silver half-black harlequin outfit with a mirror shard mask",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, full body, standing, mime-like performer in a half-silver half-black harlequin outfit with a mirror shard mask",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2886,9 +2952,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, mime-like performer in a half-silver half-black harlequin outfit with a mirror shard mask",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, mime-like performer in a half-silver half-black harlequin outfit with a mirror shard mask",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2921,9 +2988,10 @@
   "aspect": "3:4",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, 1girl, full body, standing, sworn white and gold knight with a long oath-blade, cape and a vow ribbon",
-   "w": 512,
-   "h": 768
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, full body, standing, sworn white and gold knight with a long oath-blade, cape and a vow ribbon",
+   "w": 768,
+   "h": 1152,
+   "steps": 8
   }
  },
  {
@@ -2957,8 +3025,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, scenery, fantasy world map, painted map of a river valley seen from above, tiny villages and forests, winding blue river, snowy mountains in the north east, salt marsh in the south, walled city, castle, winter camp, ocean border, clouds, vibrant colors, masterpiece, best quality",
-   "w": 768,
-   "h": 480
+   "w": 1152,
+   "h": 720,
+   "steps": 8
   }
  },
  {
@@ -2976,9 +3045,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, winter camp ground, trampled snow and packed dirt, tents nearby, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -2995,9 +3064,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Ashfall Camp, Winter quarters of the Ashfall Company: four tents, a drill yard and a cook who means well, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Ashfall Camp, Winter quarters of the Ashfall Company: four tents, a drill yard and a cook who means well, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3015,9 +3085,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, river town of cobblestones, wooden planks and a stone bridge, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3034,9 +3104,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Marrowford, A free river town of tolls, barges and stubborn people, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Marrowford, A free river town of tolls, barges and stubborn people, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3054,9 +3125,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, forest floor slope with moss, roots and fallen leaves, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3073,9 +3144,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Thornwood, Old forest on a long slope, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Thornwood, Old forest on a long slope, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3093,9 +3165,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, salt marsh flats with pale mud, reeds and shallow pools, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3112,9 +3184,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Saltmere Flats, Salt marsh and sinking causeways, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Saltmere Flats, Salt marsh and sinking causeways, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3132,9 +3205,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, stone mine terraces of grey and rust iron-stained rock, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3151,9 +3224,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Ironvale Mine, Terraced iron workings, half abandoned since the old Queen's surveyors left, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Ironvale Mine, Terraced iron workings, half abandoned since the old Queen's surveyors left, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3171,9 +3245,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, snowy mountain pass of snow, ice and dark rock, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3190,9 +3264,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Highmoor Pass, The snowbound road between the valley and the Duke's keep, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Highmoor Pass, The snowbound road between the valley and the Duke's keep, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3210,9 +3285,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, walled city market square of warm sandstone paving and awnings, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3229,9 +3304,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Vell, The Duke's city: fine walls, crowded markets, and a steward who counts everything, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Vell, The Duke's city: fine walls, crowded markets, and a steward who counts everything, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3249,9 +3325,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, grand library hall floor of dark teal marble with gold inlay, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3268,9 +3344,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Archive of Vell, Where the old Queen kept every law she ever signed, and a few she did not, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Archive of Vell, Where the old Queen kept every law she ever signed, and a few she did not, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3288,9 +3365,9 @@
   "bg": "none",
   "sd": {
    "p": "no humans, seamless texture, top-down ground, black-water fortress courtyard of cold grey stone and moat edge, painted, masterpiece",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3307,9 +3384,10 @@
   "aspect": "16:9",
   "bg": "none",
   "sd": {
-   "p": "no humans, scenery, fantasy landscape painting, wide shot, Greywater Keep, The Duke's fortress over a black moat, masterpiece, best quality, vivid",
-   "w": 768,
-   "h": 432
+   "p": "no humans, scenery, fantasy landscape painting, wide shot, Greywater Keep, The Duke's fortress over a black moat, masterpiece, high score, vivid",
+   "w": 1152,
+   "h": 640,
+   "steps": 6
   }
  },
  {
@@ -3326,10 +3404,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, March Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, March Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3362,10 +3440,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Short Cape",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Short Cape",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3398,10 +3476,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Spiked Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Spiked Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3434,10 +3512,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Rubber Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Rubber Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3470,10 +3548,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Leather Cape",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Leather Cape",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3506,10 +3584,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Feather Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Feather Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3542,10 +3620,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Wizard's Cape",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Wizard's Cape",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3578,10 +3656,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Wayfarer Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Wayfarer Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3614,10 +3692,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Power Band",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Power Band",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3650,10 +3728,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Ward Ring",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Ward Ring",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3686,10 +3764,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Diamond Bangle",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Diamond Bangle",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3722,10 +3800,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Swift Boots",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Swift Boots",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3758,10 +3836,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Elven Cape",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Elven Cape",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3794,10 +3872,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Mirror Ring",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Mirror Ring",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3830,10 +3908,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Clear Ring",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Clear Ring",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3866,10 +3944,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Red Slippers",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Red Slippers",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3902,10 +3980,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Feather Cape",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Feather Cape",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3938,10 +4016,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Arcane Gauntlet",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Arcane Gauntlet",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -3974,10 +4052,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Angel's Ring",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Angel's Ring",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4010,10 +4088,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Iron Bracer",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Iron Bracer",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4046,10 +4124,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Jewel Chain",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg jewelry accessory, Jewel Chain",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4082,10 +4160,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Leather Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Leather Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4118,10 +4196,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Linen Cuirass",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Linen Cuirass",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4154,10 +4232,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Bronze Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Bronze Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4190,10 +4268,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Chain Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Chain Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4226,10 +4304,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Silversteel Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Silversteel Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4262,10 +4340,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Plate Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Plate Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4298,10 +4376,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Gilt Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Gilt Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4334,10 +4412,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Diamond Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Diamond Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4370,10 +4448,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Platin Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Platin Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4406,10 +4484,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Carabin Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Carabin Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4442,10 +4520,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Crystal Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Crystal Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4478,10 +4556,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Mirror Mail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg plate armor, Mirror Mail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4514,10 +4592,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Tunic",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Tunic",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4550,10 +4628,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Leather Jerkin",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Leather Jerkin",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4586,10 +4664,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Leather Vest",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Leather Vest",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4622,10 +4700,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Chain Vest",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Chain Vest",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4658,10 +4736,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Silversteel Vest",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Silversteel Vest",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4694,10 +4772,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Adamant Vest",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Adamant Vest",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4730,10 +4808,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Wizard's Garb",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Wizard's Garb",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4766,10 +4844,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Brigandine",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Brigandine",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4802,10 +4880,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Wrestler's Gi",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Wrestler's Gi",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4838,10 +4916,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Strongarm Sleeve",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Strongarm Sleeve",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4874,10 +4952,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Night Garb",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Night Garb",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4910,10 +4988,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Rubber Suit",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg cloth outfit on a mannequin, Rubber Suit",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4946,10 +5024,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Linen Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Linen Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -4982,10 +5060,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Silk Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Silk Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5018,10 +5096,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Sorcerer's Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Sorcerer's Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5054,10 +5132,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Chameleon Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Chameleon Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5090,10 +5168,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Pale Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Pale Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5126,10 +5204,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Raven Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Raven Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5162,10 +5240,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Robe of Light",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Robe of Light",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5198,10 +5276,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Regent's Robe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long robe, Regent's Robe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5234,10 +5312,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Tonic",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Tonic",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5270,10 +5348,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Mana Draught",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Mana Draught",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5306,10 +5384,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Antivenom",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Antivenom",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5342,10 +5420,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Clearsight Drops",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Clearsight Drops",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5378,10 +5456,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Voice Leaf",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Voice Leaf",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5414,10 +5492,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Ember Feather",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Ember Feather",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5450,10 +5528,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Star",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Star",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5486,10 +5564,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Strong Tonic",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Strong Tonic",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5522,10 +5600,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Trueform Balm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Trueform Balm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5558,10 +5636,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Thaw Salve",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Thaw Salve",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5594,10 +5672,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Firebomb",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Firebomb",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5630,10 +5708,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Frostbomb",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Frostbomb",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5666,10 +5744,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Stormbomb",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Stormbomb",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5702,10 +5780,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Strong Draught",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Strong Draught",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5738,10 +5816,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Cure-All",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Cure-All",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5774,10 +5852,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Fangstar",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Fangstar",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5810,10 +5888,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Grand Tonic",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Grand Tonic",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5846,10 +5924,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Moonstar",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Moonstar",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5882,10 +5960,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Panacea",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg potion bottle, Panacea",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5918,10 +5996,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Leather Cap",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Leather Cap",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5954,10 +6032,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Plumed Cap",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Plumed Cap",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -5990,10 +6068,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Red Hood",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Red Hood",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6026,10 +6104,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Headband",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Headband",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6062,10 +6140,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Tricorn",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Tricorn",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6098,10 +6176,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Ranger's Cap",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Ranger's Cap",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6134,10 +6212,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Twisted Band",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Twisted Band",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6170,10 +6248,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Miter",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Miter",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6206,10 +6284,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Black Hood",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Black Hood",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6242,10 +6320,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Golden Hairpin",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Golden Hairpin",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6278,10 +6356,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Flash Cap",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Flash Cap",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6314,10 +6392,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Rogue's Cap",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg hat, Rogue's Cap",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6350,10 +6428,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Leather Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Leather Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6386,10 +6464,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Bronze Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Bronze Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6422,10 +6500,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Iron Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Iron Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6458,10 +6536,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Barbute",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Barbute",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6494,10 +6572,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Silversteel Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Silversteel Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6530,10 +6608,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Gilt Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Gilt Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6566,10 +6644,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Crusader Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Crusader Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6602,10 +6680,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Diamond Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Diamond Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6638,10 +6716,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Platin Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Platin Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6674,10 +6752,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Crystal Helm",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg metal helmet, Crystal Helm",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6710,10 +6788,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Wooden Buckler",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Wooden Buckler",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6746,10 +6824,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Round Targe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Round Targe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6782,10 +6860,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Bronze Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Bronze Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6818,10 +6896,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Kite Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Kite Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6854,10 +6932,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Silversteel Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Silversteel Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6890,10 +6968,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Gilt Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Gilt Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6926,10 +7004,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Rime Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Rime Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6962,10 +7040,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Ember Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Ember Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -6998,10 +7076,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Warding Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Warding Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7034,10 +7112,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Diamond Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Diamond Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7070,10 +7148,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Platin Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Platin Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7106,10 +7184,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Crystal Shield",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg shield, Crystal Shield",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7142,10 +7220,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Hatchet",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Hatchet",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7178,10 +7256,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Great Axe",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Great Axe",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7214,10 +7292,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Reaver",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg battle axe, Reaver",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7250,10 +7328,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, War Lexicon",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, War Lexicon",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7286,10 +7364,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Bestiary",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Bestiary",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7322,10 +7400,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Papyrus Codex",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Papyrus Codex",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7358,10 +7436,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Forbidden Tome",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spell book, Forbidden Tome",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7394,10 +7472,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Ashwood Bow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Ashwood Bow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7430,10 +7508,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Silver Bow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Silver Bow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7466,10 +7544,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Frost Bow, ice glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Frost Bow, ice glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7502,10 +7580,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Storm Bow, lightning glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Storm Bow, lightning glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7538,10 +7616,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Silversteel Bow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Silversteel Bow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7574,10 +7652,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Gale Bow, wind glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Gale Bow, wind glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7610,10 +7688,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Hawk's Eye",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg longbow, Hawk's Eye",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7646,10 +7724,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Silk Scarf",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Silk Scarf",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7682,10 +7760,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Cashmere Scarf",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Cashmere Scarf",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7718,10 +7796,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Dragon Silk",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg silk scarf, Dragon Silk",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7754,10 +7832,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Hand Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Hand Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7790,10 +7868,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Gloom Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Gloom Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7826,10 +7904,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7862,10 +7940,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Venom Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Venom Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7898,10 +7976,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Hunting Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Hunting Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7934,10 +8012,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Siege Crossbow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg crossbow, Siege Crossbow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -7970,10 +8048,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Dirk",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Dirk",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8006,10 +8084,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Silversteel Knife",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Silversteel Knife",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8042,10 +8120,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Gloom Knife",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Gloom Knife",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8078,10 +8156,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Hushing Knife",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Hushing Knife",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8114,10 +8192,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Platin Dagger",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Platin Dagger",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8150,10 +8228,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Parrying Dagger",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Parrying Dagger",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8186,10 +8264,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Starmetal Knife",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Starmetal Knife",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8222,10 +8300,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Widow's Kiss",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Widow's Kiss",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8258,10 +8336,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Zephyr Knife, wind glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg dagger, Zephyr Knife, wind glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8294,10 +8372,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Flail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Flail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8330,10 +8408,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Flame Lash, fire glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Flame Lash, fire glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8366,10 +8444,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Morningstar",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Morningstar",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8402,10 +8480,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Scorpion Flail",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flail, Scorpion Flail",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8438,10 +8516,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Wheel-lock",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Wheel-lock",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8474,10 +8552,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Silversteel Gun",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Silversteel Gun",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8510,10 +8588,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Basilisk Gun",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg flintlock pistol, Basilisk Gun",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8546,10 +8624,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Lyre",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Lyre",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8582,10 +8660,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Bloodstring Harp",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Bloodstring Harp",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8618,10 +8696,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Fae Harp",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg golden harp, Fae Harp",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8654,10 +8732,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Crimson Oath",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Crimson Oath",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8690,10 +8768,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Iron Vow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Iron Vow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8726,10 +8804,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Gravetide",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Gravetide",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8762,10 +8840,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Mercy Edge",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Mercy Edge",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8798,10 +8876,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Cloudcleaver",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Cloudcleaver",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8834,10 +8912,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Twin Ward",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Twin Ward",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8870,10 +8948,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Wailing Blade",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Wailing Blade",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8906,10 +8984,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Long Reach",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Long Reach",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8942,10 +9020,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Dawnbringer",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Dawnbringer",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -8978,10 +9056,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Final Verdict",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg katana, Final Verdict",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9014,10 +9092,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Oathblade",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Oathblade",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9050,10 +9128,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Bulwark Blade",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Bulwark Blade",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9086,10 +9164,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Queen's Guard",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Queen's Guard",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9122,10 +9200,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Dawn Blade, holy glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg great knight sword, Dawn Blade, holy glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9158,10 +9236,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Shadow Knife",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Shadow Knife",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9194,10 +9272,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Night Edge",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Night Edge",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9230,10 +9308,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Short Fang",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Short Fang",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9266,10 +9344,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Dusk Edge",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Dusk Edge",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9302,10 +9380,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Slumber Edge",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Slumber Edge",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9338,10 +9416,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Ghost Edge",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg ninja blade, Ghost Edge",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9374,10 +9452,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Cypress Pole",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Cypress Pole",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9410,10 +9488,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, War Bamboo",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, War Bamboo",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9446,10 +9524,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Musk Pole",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Musk Pole",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9482,10 +9560,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Iron Fan",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Iron Fan",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9518,10 +9596,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Monkey King's Pole",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg long pole, Monkey King's Pole",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9554,10 +9632,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Javelin",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Javelin",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9590,10 +9668,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Spear",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Spear",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9626,10 +9704,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Silversteel Spear",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Silversteel Spear",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9662,10 +9740,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Partisan",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Partisan",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9698,10 +9776,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Obelisk Lance",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Obelisk Lance",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9734,10 +9812,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Dawn Lance, holy glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg spear, Dawn Lance, holy glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9770,10 +9848,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Plain Rod",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Plain Rod",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9806,10 +9884,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Ember Rod, fire glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Ember Rod, fire glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9842,10 +9920,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Frost Rod, ice glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Frost Rod, ice glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9878,10 +9956,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Spark Rod, lightning glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Spark Rod, lightning glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9914,10 +9992,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Venom Rod",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Venom Rod",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9950,10 +10028,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Sage's Rod",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Sage's Rod",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -9986,10 +10064,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Wyrm Rod",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg magic rod, Wyrm Rod",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10022,10 +10100,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Oak Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Oak Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10058,10 +10136,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Pale Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Pale Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10094,10 +10172,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Mender's Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Mender's Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10130,10 +10208,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Prism Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Prism Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10166,10 +10244,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Oracle Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Oracle Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10202,10 +10280,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Gilt Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Gilt Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10238,10 +10316,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Thunderer's Mace",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Thunderer's Mace",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10274,10 +10352,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Elder Staff",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg wooden staff, Elder Staff",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10310,10 +10388,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Levy Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Levy Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10346,10 +10424,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Long Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Long Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10382,10 +10460,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Iron Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Iron Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10418,10 +10496,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Silversteel Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Silversteel Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10454,10 +10532,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Coral Blade, lightning glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Coral Blade, lightning glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10490,10 +10568,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Old Blade",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Old Blade",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10526,10 +10604,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Dream Blade",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Dream Blade",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10562,10 +10640,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Diamond Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Diamond Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10598,10 +10676,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Platin Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Platin Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10634,10 +10712,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Frost Brand, ice glow",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Frost Brand, ice glow",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
@@ -10670,10 +10748,10 @@
   "aspect": "1:1",
   "bg": "grey",
   "sd": {
-   "p": "masterpiece, best quality, anime, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Rune Sword",
-   "w": 512,
-   "h": 512,
-   "steps": 4
+   "p": "masterpiece, high score, great score, absurdres, white background, simple background, no humans, still life, single object, centered, fantasy rpg sword, Rune Sword",
+   "w": 768,
+   "h": 768,
+   "steps": 6
   }
  },
  {
