@@ -98,26 +98,39 @@ const ID_WORDS: Record<string, string> = {
 // 6. Items: large art, then a derived 64px icon
 /** How impressive an item looks scales with its power: tier 0 is the plain base version, high tiers are ornate and radiant. */
 const TIER_LOOK = [
-  'plain, simple, basic, crude, unadorned, mundane, no glow',
-  'simple, sturdy, plain steel, little decoration, no glow',
-  'well made, polished, fine trim, one small gem',
-  'fine craftsmanship, silver and gold trim, engraved, small gems',
+  'plain simple basic crude cheap, dull colors, no decoration',
+  'simple sturdy plain, little decoration, dull steel',
+  'well made, polished, fine trim',
+  'fine craftsmanship, silver and gold trim, engraved, small gem',
   'ornate, gold filigree, glowing gems, faint magical aura',
   'ornate masterwork, intricate gold filigree, bright glowing gems, magical aura',
   'exquisite, radiant magical aura, glowing runes, floating sparkles',
-  'legendary, brilliant glowing aura, glowing runes, light rays, floating sparks',
+  'legendary, brilliant glowing aura, glowing runes, light rays',
   'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
   'mythic artifact, blazing aura, swirling energy, dramatic light rays, epic',
 ];
+/** One concrete noun per item so the model draws the right thing (names like "Short Cape" or "Spiked Boots" confuse it). */
+function wordFor(it: { id: string; name: string; cat: string }): string {
+  if (ID_WORDS[it.id]) return ID_WORDS[it.id];
+  const n = it.name.toLowerCase();
+  if (/boots|slippers/.test(n)) return 'one leather boot';
+  if (/cape/.test(n)) return 'cloth cape with a clasp';
+  if (/ring/.test(n)) return 'one ring, jewelry';
+  if (/bangle|band|bracer|gauntlet/.test(n)) return 'one metal arm bracer';
+  if (/chain|amulet|locket|pendant/.test(n)) return 'necklace with a pendant';
+  return ITEM_WORDS[it.cat] ?? it.cat;
+}
+/** Names that read as plurals make the model draw several: leave them out and keep the noun. */
+const nameFor = (name: string) => (/boots|slippers|gloves|greaves|sandals/i.test(name) ? '' : `${name}, `);
 const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
 for (const it of order) {
-  const word = ID_WORDS[it.id] ?? ITEM_WORDS[it.cat] ?? it.cat;
+  const word = wordFor(it);
   // consumables and keepsakes are not "powered up": potions get fancier with strength, scrap stays scrap
   const tier = it.slot === 'chaff' || it.slot === 'quest' ? 0 : it.tier;
   const look = TIER_LOOK[Math.min(9, tier)];
-  const elem = it.element ? `, ${it.element} element` : '';
+  const elem = it.element && tier >= 2 ? `, ${it.element} element` : '';
   add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, tier, elem: it.element, prompt: `${STYLE_PREFIX} One single fantasy ${it.cat} item, ${look}: "${it.name}"${elem}. Centered on a plain background. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey',
-    sd: { p: `white background, simple background, no humans, 1object, solo, single ${word}, ${it.name}, ${look}${elem}, masterpiece, best quality, detailed illustration`, w: 640, h: 640, steps: 14 } });
+    sd: { p: `white background, simple background, isolated, no humans, 1object, full view, centered, masterpiece, best quality, detailed illustration, still life, a single ${word}, ${nameFor(it.name)}${look}${elem}`, w: 640, h: 640, steps: 14 } });
   add({ id: `icon-${it.id}`, group: '6 Item icons', kind: 'icon', priority: 71, prompt: `Derived from item-${it.id}`, refs: [`item-${it.id}`], out: `icons/${it.id}.webp`, aspect: '1:1', bg: 'grey', mode: 'derive' });
 }
 
