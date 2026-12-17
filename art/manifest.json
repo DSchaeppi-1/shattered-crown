@@ -340,7 +340,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-mara",
@@ -383,7 +383,7 @@
   "refs": [
    "portrait-mara"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-mara",
