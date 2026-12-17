@@ -29,6 +29,12 @@ GODLY_MIN = 2.5       # tier 8-9, the top: must look god-given
 IDENTITY_TOP = 3      # the intended noun must rank in the top N of all item nouns (or its group must win)
 
 
+def _plural(noun: str) -> str:
+    if noun.startswith("pair of "):
+        return "pairs of " + noun[8:]
+    return noun if noun.endswith("s") else noun + "s"
+
+
 def _short(noun: str) -> str:
     """The core noun phrase: 'four-pointed metal throwing star, shuriken' -> 'four-pointed metal throwing star'."""
     return noun.split(",")[0].strip()
@@ -79,7 +85,8 @@ class Judge:
         rank = order.index(self.nouns.index(noun)) + 1 if noun in self.nouns else 99
         top = self.nouns[order[0]]
         # count: one object against two, three or a set
-        p = self._probs(img, [f"a single {noun}, one object", f"two {noun}s side by side", f"three {noun}s in a row", f"a set of several {noun}s"])
+        pl = _plural(noun)
+        p = self._probs(img, [f"a single {noun}, one object", f"two {pl} side by side", f"three {pl} in a row", f"a set of several {pl}"])
         single = p[0]
         # power, in x100 cosine units against a plain, cheap version of the same thing:
         #   ornament = looks jeweled and gold-decorated (low tiers must not); grandeur = looks magical or divine (top tiers must)

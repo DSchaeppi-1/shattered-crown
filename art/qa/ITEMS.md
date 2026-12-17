@@ -1,6 +1,6 @@
 # Item art QA
 
-Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
+Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
 
 - identity: the intended object ranks in the top 3 of all item nouns
 - one: probability of a single object >= 0.7 (against two, three or a set)
@@ -15,7 +15,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
 | rubberSuit | 7 | black fitted bodysuit | 93 (potion flask with blue liquid) | 0.92 | +0.0 | +4.0 | REVIEW: identity |
 | nightGarb | 6 | black ninja garb | 75 (shield) | 0.99 | +0.0 | +2.7 | REVIEW: identity |
 | brigandine | 3 | brigandine armor vest | 19 (mirror-polished armor cuirass) | 0.99 | +0.0 | +2.5 | REVIEW: identity |
-| bronzeMail | 1 | bronze armor cuirass | 40 (green ranger cap) | 0.91 | +0.0 | +1.6 | REVIEW: identity, power |
+| bronzeMail | 1 | bronze armor cuirass | 2 (shield) | 0.16 | -1.4 | +2.6 | REVIEW: one |
 | featherCap | 0 | cap with a feather plume | 4 (rogue cap) | 0.33 | +0.0 | +4.4 | REVIEW: one, power |
 | flashCap | 6 | cap with a lightning feather | 27 (forbidden spell tome book) | 0.97 | +0.0 | +3.8 | REVIEW: identity |
 | chainMail | 1 | chain mail shirt | 37 (mirror-polished armor cuirass) | 0.83 | +0.0 | -2.2 | pass |
@@ -29,7 +29,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
 | tunic | 0 | cloth tunic | 7 (shield) | 1.00 | +0.0 | +1.2 | REVIEW: identity, power |
 | moonstar | 4 | crescent-bladed throwing star | 47 (elixir flask with golden liquid) | 0.25 | +0.0 | +7.0 | REVIEW: identity, one |
 | gloomBow | 1 | crossbow | 15 (shield) | 0.62 | +0.0 | +7.3 | REVIEW: identity, power |
-| crossbow | 2 | crossbow | 40 (shield) | 0.73 | +0.0 | +9.6 | REVIEW: identity |
+| crossbow | 2 | crossbow | 1 (crossbow) | 0.93 | -2.7 | -0.1 | pass |
 | venomBow | 3 | crossbow | 2 (small hand crossbow) | 0.93 | +0.0 | +2.7 | pass |
 | huntBow | 4 | crossbow | 2 (golden harp) | 0.03 | +0.0 | +3.8 | REVIEW: one |
 | siegeBow | 6 | crossbow | 1 (crossbow) | 0.52 | +0.0 | +4.0 | pass |
@@ -76,7 +76,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
 | katLong | 5 | katana | 4 (ninja blade) | 0.89 | +0.0 | +3.1 | REVIEW: identity |
 | katWail | 5 | katana | 2 (ninja blade) | 0.04 | +0.0 | +0.8 | REVIEW: one |
 | katVerdict | 9 | katana | 4 (dagger) | 0.04 | +0.0 | +4.7 | REVIEW: identity, one |
-| reaver | 5 | large battle axe | 21 (magic rod) | 0.98 | +0.0 | +4.0 | REVIEW: identity |
+| reaver | 5 | large battle axe | 3 (great two-handed axe) | 0.97 | +5.4 | +5.1 | pass |
 | leatherMail | 0 | leather armor cuirass | 28 (shield) | 0.83 | +0.0 | +4.1 | REVIEW: identity, power |
 | leatherCap | 0 | leather cap | 5 (metal helmet) | 0.89 | +0.0 | -2.4 | REVIEW: identity |
 | leatherJerkin | 0 | leather jerkin | 30 (dark metal scale vest) | 0.63 | +0.0 | +1.7 | REVIEW: power |
@@ -129,9 +129,6 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
 | duskEdge | 5 | ninja blade | 63 (shield) | 0.99 | +0.0 | +1.8 | REVIEW: identity |
 | slumberEdge | 5 | ninja blade | 8 (dagger) | 0.96 | +0.0 | +4.1 | REVIEW: identity |
 | ghostEdge | 6 | ninja blade | 11 (dagger) | 0.89 | +0.0 | +1.2 | REVIEW: identity |
-| marchBoots | 0 | one leather boot | 18 (twisted metal circlet) | 0.99 | -4.1 | -1.3 | REVIEW: identity |
-| rubberBoots | 1 | one leather boot | 43 (elixir flask with golden liquid) | 0.85 | -1.2 | +0.8 | REVIEW: identity |
-| spikedBoots | 1 | one leather boot | 24 (shield) | 0.94 | -6.8 | -3.0 | REVIEW: identity |
 | featherBoots | 2 | one leather boot | 67 (dagger) | 0.95 | +0.0 | +4.2 | REVIEW: identity |
 | wayfarerBoots | 3 | one leather boot | 70 (thick spell book) | 0.93 | +0.0 | -0.6 | REVIEW: identity |
 | swiftBoots | 4 | one leather boot | 89 (forbidden spell tome book) | 0.93 | +0.0 | +5.9 | REVIEW: identity |
@@ -143,6 +140,9 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **40 / 209 pass.**
 | bloodHarp | 5 | one ring | 36 (golden harp) | 0.36 | +0.0 | +4.9 | REVIEW: identity, one |
 | angelRing | 6 | one ring | 1 (one ring) | 0.81 | +0.0 | -3.6 | pass |
 | katDawn | 9 | one ring | 28 (dagger) | 0.02 | +0.0 | +0.6 | REVIEW: identity, one, power |
+| marchBoots | 0 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -4.5 | +1.1 | pass |
+| rubberBoots | 1 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -5.5 | +0.8 | pass |
+| spikedBoots | 1 | pair of leather boots | 1 (pair of leather boots) | 0.81 | -4.1 | +1.2 | pass |
 | papyrusCodex | 4 | papyrus codex book | 4 (thick spell book) | 0.70 | +0.0 | -0.7 | pass |
 | silverMail | 2 | plate armor | 6 (shield) | 0.85 | +0.0 | +1.4 | REVIEW: identity |
 | giltMail | 3 | plate armor | 29 (dagger) | 0.04 | +0.0 | +1.6 | REVIEW: identity, one |

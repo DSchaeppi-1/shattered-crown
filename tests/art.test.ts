@@ -25,7 +25,7 @@ describe('item art prompts', () => {
   it('asks for one object, plain at the bottom tier and god-given at the top', () => {
     for (const it of ITEMS) {
       const e = item(it.id);
-      expect(e.sd!.p, it.id).toMatch(/^a single /);
+      expect(e.sd!.p, it.id).toMatch(/, a single /);
       expect(e.sd!.p).not.toContain(it.name.includes('Twin') ? 'Twin' : '\u0000');
     }
     expect(item('dirk').sd!.p).toMatch(/plain/);

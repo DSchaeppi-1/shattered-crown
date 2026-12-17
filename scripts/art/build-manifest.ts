@@ -133,7 +133,7 @@ const TIER_LOOK = [
 function wordFor(it: { id: string; name: string; cat: string }): string {
   if (ID_WORDS[it.id]) return ID_WORDS[it.id];
   const n = it.name.toLowerCase();
-  if (/boots|slippers/.test(n)) return 'one leather boot';
+  if (/boots|slippers/.test(n)) return 'pair of leather boots';
   if (/cape/.test(n)) return 'cloth cape with a clasp';
   if (/ring/.test(n)) return 'one ring, jewelry';
   if (/bangle|band|bracer|gauntlet/.test(n)) return 'one metal arm bracer';
@@ -150,6 +150,30 @@ const ADJ: [RegExp, string][] = [
 ];
 const adjFor = (name: string, noun = '') => ADJ.filter(([re]) => re.test(name)).slice(0, 2).map(([, w]) => w).filter((w) => !noun.includes(w)).join(' ');
 const GEAR_SLOTS = ['weapon', 'shield', 'head', 'body', 'accessory'];
+/** Booru-style subject tags the anime model was trained on: they pin down the object far better than plain English. */
+const CAT_TAGS: Record<string, string> = {
+  dagger: 'dagger, knife, weapon focus', ninjaBlade: 'knife, weapon focus', sword: 'sword, weapon focus', knightSword: 'sword, weapon focus', katana: 'katana, sheathed, weapon focus',
+  axe: 'axe, weapon focus', rod: 'wand, weapon focus', staff: 'staff, weapon focus', flail: 'flail, weapon focus', gun: 'gun, handgun, weapon focus', crossbow: 'crossbow, weapon focus',
+  bow: 'bow (weapon), weapon focus', polearm: 'spear, polearm, weapon focus', pole: 'staff, weapon focus', harp: 'harp, instrument', book: 'book, object focus', cloth: 'scarf, object focus',
+  shield: 'shield, object focus', helmet: 'helmet, object focus', hat: 'hat, object focus', armor: 'armor, breastplate, object focus', clothes: 'clothes, object focus', robe: 'robe, clothes, object focus',
+};
+function tagFor(it: { id: string; name: string; cat: string }, word: string): string {
+  const w = word.toLowerCase();
+  if (/boots/.test(w)) return 'boots, shoe focus';
+  if (/cape/.test(w)) return 'cape, object focus';
+  if (/ring\b|bangle|bracelet/.test(w)) return 'ring, jewelry, object focus';
+  if (/bracer|wristband|gauntlet/.test(w)) return 'bracer, object focus';
+  if (/necklace|locket/.test(w)) return 'necklace, jewelry, object focus';
+  if (/potion|elixir|flask|vial/.test(w)) return 'potion, bottle, object focus';
+  if (/throwing star/.test(w)) return 'shuriken, object focus';
+  if (/bomb/.test(w)) return 'bomb, object focus';
+  if (/leaf/.test(w)) return 'leaf, object focus';
+  if (/feather|plume/.test(w)) return 'feather, object focus';
+  if (/jar|tin/.test(w)) return 'jar, object focus';
+  if (/coins/.test(w)) return 'coin, object focus';
+  if (/letter|dispatch|parchment|charter/.test(w)) return 'paper, scroll, object focus';
+  return CAT_TAGS[it.cat] ?? 'object focus';
+}
 const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
 for (const it of order) {
   const word = wordFor(it);
@@ -158,9 +182,9 @@ for (const it of order) {
   const look = TIER_LOOK[Math.min(9, tier)];
   const elem = it.element && tier >= 2 ? `, ${it.element} element` : '';
   add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, tier, elem: it.element, noun: word, cat: GEAR_SLOTS.includes(it.slot) ? it.cat : word, prompt: `${STYLE_PREFIX} One single fantasy ${it.cat} item, ${look}: "${it.name}"${elem}. Centered on a plain background. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey',
-    sd: { p: `a single ${adjFor(it.name, word) ? `${adjFor(it.name, word)} ` : ''}${word}, white background, simple background, isolated, no humans, 1object, full view, centered, ${look}${elem}, masterpiece, best quality, detailed illustration, still life`,
+    sd: { p: `${tagFor(it, word)}, a single ${adjFor(it.name, word) ? `${adjFor(it.name, word)} ` : ''}${word}, white background, simple background, isolated, no humans, 1object, full view, centered, ${look}${elem}, masterpiece, best quality, detailed illustration, still life`,
       // fallback for later attempts: the object first and little else, so the noun is not drowned by the look words
-      ps: `a single ${word}, ${look.split(', ').slice(0, 2).join(', ')}, white background, simple background, isolated, no humans, 1object, centered, best quality`, w: 640, h: 640, steps: 14 } });
+      ps: `${tagFor(it, word)}, a single ${word}, ${look.split(', ').slice(0, 2).join(', ')}, white background, simple background, isolated, no humans, 1object, centered, best quality`, w: 640, h: 640, steps: 14 } });
   add({ id: `icon-${it.id}`, group: '6 Item icons', kind: 'icon', priority: 71, prompt: `Derived from item-${it.id}`, refs: [`item-${it.id}`], out: `icons/${it.id}.webp`, aspect: '1:1', bg: 'grey', mode: 'derive' });
 }
 

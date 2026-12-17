@@ -156,17 +156,19 @@
   "top": "metal helmet"
  },
  "item-bronzeMail": {
-  "divine": 1.58,
+  "attempts": 4,
+  "divine": 2.62,
   "id": "item-bronzeMail",
-  "identity": false,
+  "identity": true,
   "noun": "bronze armor cuirass",
-  "one": true,
+  "one": false,
+  "ornate": -1.42,
   "pass": false,
-  "power": false,
-  "rank": 40,
-  "single": 0.907,
+  "power": true,
+  "rank": 2,
+  "single": 0.161,
   "tier": 1,
-  "top": "green ranger cap"
+  "top": "shield"
  },
  "item-bronzeShield": {
   "divine": -1.11,
@@ -325,17 +327,19 @@
   "top": "metal helmet"
  },
  "item-crossbow": {
-  "divine": 9.61,
+  "attempts": 1,
+  "divine": -0.12,
   "id": "item-crossbow",
-  "identity": false,
+  "identity": true,
   "noun": "crossbow",
   "one": true,
-  "pass": false,
+  "ornate": -2.74,
+  "pass": true,
   "power": true,
-  "rank": 40,
-  "single": 0.729,
+  "rank": 1,
+  "single": 0.932,
   "tier": 2,
-  "top": "shield"
+  "top": "crossbow"
  },
  "item-crystalHelm": {
   "divine": 1.02,
@@ -1459,19 +1463,19 @@
   "top": "potion bottle with blue liquid"
  },
  "item-marchBoots": {
-  "attempts": 4,
-  "divine": -1.29,
+  "attempts": 1,
+  "divine": 1.15,
   "id": "item-marchBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "ornate": -4.09,
-  "pass": false,
+  "ornate": -4.5,
+  "pass": true,
   "power": true,
-  "rank": 18,
-  "single": 0.99,
+  "rank": 1,
+  "single": 0.858,
   "tier": 0,
-  "top": "twisted metal circlet"
+  "top": "pair of leather boots"
  },
  "item-menderStaff": {
   "divine": 1.5,
@@ -1891,18 +1895,19 @@
   "top": "dagger"
  },
  "item-reaver": {
-  "attempts": 5,
-  "divine": 3.95,
+  "attempts": 2,
+  "divine": 5.1,
   "id": "item-reaver",
-  "identity": false,
+  "identity": true,
   "noun": "large battle axe",
   "one": true,
-  "pass": false,
+  "ornate": 5.43,
+  "pass": true,
   "power": true,
-  "rank": 21,
-  "single": 0.981,
+  "rank": 3,
+  "single": 0.969,
   "tier": 5,
-  "top": "magic rod"
+  "top": "great two-handed axe"
  },
  "item-redHood": {
   "divine": -3.09,
@@ -1957,19 +1962,19 @@
   "top": "shield"
  },
  "item-rubberBoots": {
-  "attempts": 4,
+  "attempts": 1,
   "divine": 0.85,
   "id": "item-rubberBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "ornate": -1.17,
-  "pass": false,
+  "ornate": -5.55,
+  "pass": true,
   "power": true,
-  "rank": 43,
-  "single": 0.852,
+  "rank": 1,
+  "single": 0.859,
   "tier": 1,
-  "top": "elixir flask with golden liquid"
+  "top": "pair of leather boots"
  },
  "item-rubberSuit": {
   "divine": 4.04,
@@ -2300,19 +2305,19 @@
   "top": "spear"
  },
  "item-spikedBoots": {
-  "attempts": 4,
-  "divine": -3.04,
+  "attempts": 2,
+  "divine": 1.21,
   "id": "item-spikedBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "ornate": -6.75,
-  "pass": false,
+  "ornate": -4.13,
+  "pass": true,
   "power": true,
-  "rank": 24,
-  "single": 0.935,
+  "rank": 1,
+  "single": 0.815,
   "tier": 1,
-  "top": "shield"
+  "top": "pair of leather boots"
  },
  "item-starmetalKnife": {
   "divine": -0.95,
