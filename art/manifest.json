@@ -192,7 +192,7 @@
   "refs": [
    "portrait-rowan"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-rowan",
@@ -207,7 +207,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, young mercenary captain, adult man in his mid twenties, messy chestnut hair, determined brown eyes, short blue company cloak over worn leather jerkin, plain steel sword at hip, travel-scuffed boots, confident half smile",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -250,7 +251,7 @@
   "refs": [
    "portrait-ilse"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-ilse",
@@ -265,7 +266,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, quick dry-witted scout, early twenties, short green-brown ponytail, sharp hazel eyes, forest-green hooded half cape, leather vest, long bow on back, fingerless gloves, tall laced boots",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -308,7 +310,7 @@
   "refs": [
    "portrait-teodor"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-teodor",
@@ -323,7 +325,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, big gentle soldier, late twenties, broad shoulders, short dark hair, kind eyes, dented iron breastplate over wool tunic, hand axe, steady friendly expression",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -366,7 +369,7 @@
   "refs": [
    "portrait-mara"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-mara",
@@ -381,7 +384,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, apothecary and company bookkeeper, mid twenties, long rose-pink braid, violet eyes, white and rose apron-coat with herb pouches and vials on belts, satchel of tonics, caring smile",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -424,7 +428,7 @@
   "refs": [
    "portrait-oriel"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-oriel",
@@ -439,7 +443,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, last archivist, scholarly, silver-grey hair in a loose bun with a gold pin, teal eyes, flowing teal and gold robe with scroll cases and numerals embroidered at the hem, spectacles chain, holds a glowing ledger",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -459,7 +464,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-sera",
@@ -482,7 +487,7 @@
   "refs": [
    "portrait-sera"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-sera",
@@ -497,7 +502,8 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, captain of the Oathguard, tall, long white-blonde hair, steel-blue eyes, polished white and gold knight armor with a short tabard and cape, long oath-blade, noble stern expression",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -517,7 +523,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-hollis",
@@ -533,13 +539,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-hollis"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-hollis",
@@ -554,13 +561,14 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, middle-aged town reeve, grey beard, tired kind eyes, long brown town-official coat with chain of office, ledger under arm",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-hollis"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-hollis",
@@ -574,7 +582,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-gast",
@@ -590,13 +598,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-gast"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-gast",
@@ -611,13 +620,14 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, brigand chief, scarred, crimson hair and beard, heavy rust-red plate pauldrons over fur-trimmed coat, great sword, menacing grin",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-gast"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-gast",
@@ -631,7 +641,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-corvin",
@@ -647,13 +657,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-corvin"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-corvin",
@@ -668,13 +679,14 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1boy, handsome, detailed face, portrait, upper body, face focus, cold steward, thirties, slicked black hair, violet-grey eyes, long purple and black court coat with silver clockwork brooches, thin cane tipped with an hourglass charm, calm cruel smile",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-corvin"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-corvin",
@@ -688,7 +700,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-isolde",
@@ -704,13 +716,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-isolde"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-isolde",
@@ -725,13 +738,14 @@
    "p": "masterpiece, high score, great score, absurdres, white background, simple background, 1girl, beautiful, detailed face, portrait, upper body, face focus, archive warden and conjurer, early twenties, dark curly hair with sky-blue ribbons, grey-blue eyes, indigo warden robe with floating pages and a small spirit drake familiar",
    "w": 768,
    "h": 768
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "portrait-isolde"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-isolde",
