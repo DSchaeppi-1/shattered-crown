@@ -5124,7 +5124,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenRobe",
@@ -5161,7 +5161,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silkRobe",
@@ -5198,7 +5198,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-sorcererRobe",
@@ -5235,7 +5235,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chameleonRobe",
@@ -5272,7 +5272,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-whiteRobe",
@@ -5309,7 +5309,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-blackRobe",
@@ -5346,7 +5346,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lightRobe",
@@ -5383,7 +5383,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lordRobe",
@@ -5420,7 +5420,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tonic",
@@ -5457,7 +5457,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-manaDraught",
@@ -5494,7 +5494,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-antivenom",
@@ -5531,7 +5531,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-clearsight",
@@ -5547,13 +5547,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-clearsight"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-clearsight",
@@ -5567,7 +5568,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-voiceLeaf",
@@ -5583,13 +5584,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-voiceLeaf"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-voiceLeaf",
@@ -5603,7 +5605,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-emberFeather",
@@ -5619,13 +5621,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-emberFeather"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-emberFeather",
@@ -5639,7 +5642,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-shuriken",
@@ -5655,13 +5658,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-shuriken"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-shuriken",
@@ -5675,7 +5679,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-strongTonic",
@@ -5691,13 +5695,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-strongTonic"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-strongTonic",
@@ -5711,7 +5716,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-trueformBalm",
@@ -5727,13 +5732,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-trueformBalm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-trueformBalm",
@@ -5747,7 +5753,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-thawSalve",
@@ -5763,13 +5769,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-thawSalve"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-thawSalve",
@@ -5783,7 +5790,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-firebomb",
@@ -5799,13 +5806,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-firebomb"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-firebomb",
@@ -5819,7 +5827,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-frostbomb",
@@ -5835,13 +5843,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-frostbomb"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-frostbomb",
@@ -5855,7 +5864,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-stormbomb",
@@ -5871,13 +5880,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-stormbomb"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-stormbomb",
@@ -5891,7 +5901,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-strongDraught",
@@ -5907,13 +5917,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-strongDraught"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-strongDraught",
@@ -5927,7 +5938,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-cureAll",
@@ -5943,13 +5954,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-cureAll"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-cureAll",
@@ -5963,7 +5975,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-fangstar",
@@ -5979,13 +5991,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-fangstar"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-fangstar",
@@ -5999,7 +6012,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-grandTonic",
@@ -6015,13 +6028,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-grandTonic"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-grandTonic",
@@ -6035,7 +6049,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-moonstar",
@@ -6051,13 +6065,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-moonstar"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-moonstar",
@@ -6071,7 +6086,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-panacea",
@@ -6087,13 +6102,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-panacea"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-panacea",
@@ -6107,7 +6123,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherCap",
@@ -6123,13 +6139,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-leatherCap"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-leatherCap",
@@ -6143,7 +6160,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherCap",
@@ -6159,13 +6176,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-featherCap"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-featherCap",
@@ -6179,7 +6197,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-redHood",
@@ -6195,13 +6213,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-redHood"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-redHood",
@@ -6215,7 +6234,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-headband",
@@ -6231,13 +6250,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-headband"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-headband",
@@ -6251,7 +6271,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-triCorn",
@@ -6267,13 +6287,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-triCorn"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-triCorn",
@@ -6287,7 +6308,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-greenCap",
@@ -6303,13 +6324,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-greenCap"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-greenCap",
@@ -6323,7 +6345,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-twistBand",
@@ -6339,13 +6361,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-twistBand"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-twistBand",
@@ -6359,7 +6382,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-miter",
@@ -6375,13 +6398,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-miter"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-miter",
@@ -6395,7 +6419,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-blackHood",
@@ -6411,13 +6435,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-blackHood"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-blackHood",
@@ -6431,7 +6456,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-goldPin",
@@ -6447,13 +6472,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-goldPin"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-goldPin",
@@ -6467,7 +6493,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-flashCap",
@@ -6483,13 +6509,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-flashCap"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-flashCap",
@@ -6503,7 +6530,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-thiefCap",
@@ -6519,13 +6546,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-thiefCap"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-thiefCap",
@@ -6539,7 +6567,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherHelm",
@@ -6555,13 +6583,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-leatherHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-leatherHelm",
@@ -6575,7 +6604,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-bronzeHelm",
@@ -6591,13 +6620,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-bronzeHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-bronzeHelm",
@@ -6611,7 +6641,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-ironHelm",
@@ -6627,13 +6657,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-ironHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-ironHelm",
@@ -6647,7 +6678,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-barbute",
@@ -6663,13 +6694,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-barbute"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-barbute",
@@ -6683,7 +6715,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverHelm",
@@ -6699,13 +6731,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-silverHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-silverHelm",
@@ -6719,7 +6752,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-giltHelm",
@@ -6735,13 +6768,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-giltHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-giltHelm",
@@ -6755,7 +6789,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-crossHelm",
@@ -6771,13 +6805,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-crossHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-crossHelm",
@@ -6791,7 +6826,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondHelm",
@@ -6807,13 +6842,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-diamondHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-diamondHelm",
@@ -6827,7 +6863,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-platinHelm",
@@ -6843,13 +6879,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-platinHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-platinHelm",
@@ -6863,7 +6900,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-crystalHelm",
@@ -6879,13 +6916,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-crystalHelm"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-crystalHelm",
@@ -6899,7 +6937,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-bucklerS",
@@ -6915,13 +6953,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-bucklerS"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-bucklerS",
@@ -6935,7 +6974,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-roundTarge",
@@ -6951,13 +6990,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-roundTarge"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-roundTarge",
@@ -6971,7 +7011,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-bronzeShield",
@@ -6987,13 +7027,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-bronzeShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-bronzeShield",
@@ -7007,7 +7048,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-kiteShield",
@@ -7023,13 +7064,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-kiteShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-kiteShield",
@@ -7043,7 +7085,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverShield",
@@ -7059,13 +7101,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-silverShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-silverShield",
@@ -7079,7 +7122,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-giltShield",
@@ -7095,13 +7138,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-giltShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-giltShield",
@@ -7115,7 +7159,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-rimeShield",
@@ -7131,13 +7175,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-rimeShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-rimeShield",
@@ -7173,7 +7218,7 @@
   "refs": [
    "item-emberShield"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-emberShield",
