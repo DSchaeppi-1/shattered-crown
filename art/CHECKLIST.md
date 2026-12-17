@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **390 / 597 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **531 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
