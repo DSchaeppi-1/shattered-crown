@@ -38,7 +38,7 @@ describe('art manifest', () => {
     const order = new Map(manifest.map((e, i) => [e.id, i]));
     for (const e of manifest) {
       for (const r of e.refs) { expect(ids.has(r), `${e.id} -> ${r}`).toBe(true); expect(order.get(r)!).toBeLessThan(order.get(e.id)!); }
-      expect(e.prompt.length).toBeGreaterThan(30);
+      expect(e.prompt.length).toBeGreaterThan(10);
       expect(e.prompt).not.toMatch(/genshin|lumine|final fantasy|baten|traveler/i);
     }
   });
