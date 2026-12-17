@@ -13,7 +13,7 @@ import { BATTLE, BATTLES, CHAPTERS, LOCATION, type StoryBattle } from './data/st
 import { openWorld } from './ui/world';
 import { openFormation } from './ui/formation';
 import { playScene } from './ui/dialogue';
-import { initArt, artUrl } from './art/assets';
+import { initArt, artUrl, loadArt } from './art/assets';
 import { Rng } from './engine/rng';
 import { ABILITY, type ActionAbility } from './data/abilities';
 import { JOB } from './data/jobs';
@@ -116,6 +116,7 @@ function prepare(def: StoryBattle, patrol: boolean) {
   clearField();
   map = MAPS[def.map];
   scene.setMap(map);
+  void loadArt('maps', `tiles-${def.location}`).then((im) => scene.setBiome(im));
   const captain = data.company.find((c) => c.story && c.name === 'Rowan')?.id;
   const label = patrol ? `Patrol: ${LOCATION[def.location].name}` : def.title;
   openFormation(data, def.start.length, { title: label, goal: patrol ? 'Rout the patrol.' : def.goal, required: patrol ? undefined : captain }, () => begin(def, patrol), world);

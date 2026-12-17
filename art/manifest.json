@@ -2690,7 +2690,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-bladesworn-female",
@@ -2706,7 +2706,8 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -2726,7 +2727,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-shadowblade-male",
@@ -2742,13 +2743,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-shadowblade-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-shadowblade-male",
@@ -2762,7 +2764,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-shadowblade-female",
@@ -2778,13 +2780,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-shadowblade-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-shadowblade-female",
@@ -2798,7 +2801,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-numerist-male",
@@ -2814,13 +2817,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-numerist-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-numerist-male",
@@ -2834,7 +2838,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-numerist-female",
@@ -2850,13 +2854,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-numerist-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-numerist-female",
@@ -2870,7 +2875,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-troubadour-male",
@@ -2886,13 +2891,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-troubadour-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-troubadour-male",
@@ -2906,7 +2912,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-dervish-female",
@@ -2922,13 +2928,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-dervish-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-dervish-female",
@@ -2942,7 +2949,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-mirror-male",
@@ -2958,13 +2965,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-mirror-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-mirror-male",
@@ -2978,7 +2986,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-mirror-female",
@@ -2994,13 +3002,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-mirror-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-mirror-female",
@@ -3014,7 +3023,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-oathknight-female",
@@ -3030,13 +3039,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-oathknight-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-oathknight-female",
@@ -3050,7 +3060,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "map-world",
@@ -3066,11 +3076,12 @@
    "w": 1152,
    "h": 720,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-ashfall",
@@ -3086,11 +3097,12 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "backdrop-ashfall",
@@ -3106,11 +3118,12 @@
    "w": 1152,
    "h": 640,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-marrowford",
@@ -3126,7 +3139,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3150,7 +3164,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-thornwood",
@@ -3166,7 +3180,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3190,7 +3205,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-saltmere",
@@ -3206,7 +3221,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3230,7 +3246,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-ironvale",
@@ -3246,7 +3262,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3270,7 +3287,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-highmoor",
@@ -3286,7 +3303,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3310,7 +3328,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-vell",
@@ -3326,7 +3344,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3350,7 +3369,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-archive",
@@ -3366,7 +3385,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],
@@ -3390,7 +3410,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "tiles-greywater",
@@ -3406,7 +3426,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [],

@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **149 / 597 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **179 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
@@ -62,24 +62,24 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 
 ## 5 Maps (0/19)
 
-- [ ] map-world
-- [ ] tiles-ashfall
-- [ ] backdrop-ashfall
-- [ ] tiles-marrowford
+- [x] map-world
+- [x] tiles-ashfall
+- [x] backdrop-ashfall
+- [x] tiles-marrowford
 - [ ] backdrop-marrowford
-- [ ] tiles-thornwood
+- [x] tiles-thornwood
 - [ ] backdrop-thornwood
-- [ ] tiles-saltmere
+- [x] tiles-saltmere
 - [ ] backdrop-saltmere
-- [ ] tiles-ironvale
+- [x] tiles-ironvale
 - [ ] backdrop-ironvale
-- [ ] tiles-highmoor
+- [x] tiles-highmoor
 - [ ] backdrop-highmoor
-- [ ] tiles-vell
+- [x] tiles-vell
 - [ ] backdrop-vell
-- [ ] tiles-archive
+- [x] tiles-archive
 - [ ] backdrop-archive
-- [ ] tiles-greywater
+- [x] tiles-greywater
 - [ ] backdrop-greywater
 
 ## 6 Item icons (0/205)

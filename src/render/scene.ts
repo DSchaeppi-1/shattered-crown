@@ -66,12 +66,29 @@ export class BattleScene {
     this.shakeLeft = seconds;
   }
 
+  private ground: THREE.Texture | null = null;
+
+  /** Paint the ground with a biome texture (null restores the flat colours). */
+  setBiome(img: HTMLImageElement | null) {
+    this.ground?.dispose();
+    this.ground = null;
+    if (img) { this.ground = new THREE.Texture(img); this.ground.colorSpace = THREE.SRGBColorSpace; this.ground.needsUpdate = true; }
+    this.rebuild();
+  }
+
+  private rebuild() {
+    this.scene.remove(this.terrain);
+    this.terrain.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+    this.terrain = buildTerrain(this.map, this.ground);
+    this.scene.add(this.terrain);
+  }
+
   /** Swap in another battle map. */
   setMap(map: MapData) {
     this.scene.remove(this.terrain);
     this.terrain.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
     this.map = map;
-    this.terrain = buildTerrain(map);
+    this.terrain = buildTerrain(map, this.ground);
     this.scene.add(this.terrain);
     this.center = new THREE.Vector3((map.width - 1) / 2, 0, (map.depth - 1) / 2);
     this.clearHighlights();
