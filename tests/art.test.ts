@@ -32,7 +32,7 @@ describe('item art prompts', () => {
     expect(item('dawnBlade').sd!.p).toMatch(/divine/);
   });
   it('records a QA verdict for every regenerated item', () => {
-    for (const e of manifest.filter((x) => x.kind === 'itemArt' && x.status === 'done')) expect(['pass', 'review', undefined]).toContain(e.qa);
+    for (const e of manifest.filter((x) => x.kind === 'itemArt' && x.status === 'done')) expect(['pass', 'review', 'picked', undefined]).toContain(e.qa);
   });
 });
 

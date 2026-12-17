@@ -51,13 +51,15 @@ def save(manifest, changed):
     check.write_text(md)
 
 
-def load(device):
-    dtype = torch.bfloat16  # AMX/bf16 on modern CPUs; fine on GPUs too
+def load(device, lcm=True):
+    # bf16 suits AMX CPUs like this sandbox; GPUs such as Colab's T4 want fp16
+    dtype = torch.float16 if str(device).startswith("cuda") else torch.bfloat16
     from huggingface_hub import hf_hub_download
     f = hf_hub_download("cagliostrolab/animagine-xl-4.0", "animagine-xl-4.0-opt.safetensors")
     vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=dtype)
     pipe = StableDiffusionXLPipeline.from_single_file(f, torch_dtype=dtype, vae=vae, config="cagliostrolab/animagine-xl-4.0")
-    pipe.load_lora_weights("latent-consistency/lcm-lora-sdxl", weight_name="pytorch_lora_weights.safetensors", adapter_name="lcm")
+    if lcm:
+        pipe.load_lora_weights("latent-consistency/lcm-lora-sdxl", weight_name="pytorch_lora_weights.safetensors", adapter_name="lcm")
     pipe.to(device)
     pipe.set_progress_bar_config(disable=True)
     return pipe, StableDiffusionXLImg2ImgPipeline(**pipe.components).to(device)

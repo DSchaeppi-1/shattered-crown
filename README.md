@@ -57,6 +57,12 @@ right object, a single object, and a look that matches its power (tier 0-1 plain
 re-rolls failures and records the verdicts in `art/qa/ITEMS.md`; `node scripts/art/item-sheets.mjs` draws one review sheet
 per item kind, weakest to strongest, and Dev mode has an Item gallery with the same verdicts.
 
+**Item art with a free GPU, picked by hand.** Open `scripts/art/colab_items.ipynb` in Google Colab (T4 GPU,
+Run all): `scripts/art/candidates.py` draws 4 candidates per item, the checker sorts them best-first and flags
+"several objects?" or "looks like: ...", and the notebook pushes them to the `art-candidates` branch. Once that branch
+is merged, Dev mode → **Pick item art** shows every item's candidates with the checker's choice pre-selected; click to
+change, then **Copy pick code** and run `node scripts/art/apply-picks.mjs <code>` and `node scripts/art/process.mjs`.
+
 Playing: the title screen has Continue, Start new game (opens on a short cold open, then straight into the first fight) and
 Dev mode (jump around the story and map, set character levels, spawn items and coin). In battle the Auto button (or `A`)
 lets the AI play your turns. The Inventory (world map or company screen) is an icon grid in four tabs: Equipment, Usable,

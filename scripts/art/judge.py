@@ -46,9 +46,10 @@ def _feat(o):
 
 
 class Judge:
-    def __init__(self, nouns, groups=None):
+    def __init__(self, nouns, groups=None, device="cpu"):
         from transformers import CLIPModel, CLIPProcessor
-        self.model = CLIPModel.from_pretrained("openai/clip-vit-large-patch14", use_safetensors=True).eval()
+        self.device = device
+        self.model = CLIPModel.from_pretrained("openai/clip-vit-large-patch14", use_safetensors=True).eval().to(device)
         self.proc = CLIPProcessor.from_pretrained("openai/clip-vit-large-patch14")
         self.nouns = sorted({_short(n) for n in nouns})
         self.group = {_short(n): g for n, g in zip(nouns, groups or nouns)}
@@ -59,7 +60,7 @@ class Judge:
     def text(self, prompts):
         key = tuple(prompts)
         if key not in self._text:
-            t = self.proc(text=list(prompts), return_tensors="pt", padding=True)
+            t = self.proc(text=list(prompts), return_tensors="pt", padding=True).to(self.device)
             e = _feat(self.model.get_text_features(**t))
             self._text[key] = e / e.norm(dim=-1, keepdim=True)
         return self._text[key]
@@ -68,7 +69,7 @@ class Judge:
     def image(self, cut):
         bg = Image.new("RGB", cut.size, (255, 255, 255))
         bg.paste(cut, mask=cut.split()[-1] if cut.mode == "RGBA" else None)
-        e = _feat(self.model.get_image_features(**self.proc(images=bg, return_tensors="pt")))
+        e = _feat(self.model.get_image_features(**self.proc(images=bg, return_tensors="pt").to(self.device)))
         return e / e.norm(dim=-1, keepdim=True)
 
     def _probs(self, img, prompts):

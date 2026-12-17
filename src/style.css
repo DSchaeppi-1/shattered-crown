@@ -219,3 +219,12 @@ b.r3, .tsub.r3, h3.r3, .small.r3 { color: #c9a2ff; } b.r4, .tsub.r4, h3.r4, .sma
 .galcell b { font-size: 15px; } .galcell small { color: #b8a77a; font-size: 13px; }
 .galcell .qa { font-style: normal; font-size: 12px; margin-top: 2px; padding: 0 6px; border-radius: 6px; }
 .qa.pass { background: #1f6b3a; color: #c8ffd6; } .qa.review { background: #7a4a12; color: #ffe2b8; } .qa.old { background: #333; color: #aaa; }
+/* item art picker */
+.pkrow { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(216,183,101,.2); }
+.pkname { width: 190px; flex: none; display: flex; flex-direction: column; gap: 4px; } .pkname small { color: #b8a77a; font-size: 13px; }
+.pkcands { display: flex; gap: 10px; flex-wrap: wrap; }
+.pkc { width: 170px; padding: 6px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(4,18,22,.6); border: 2px solid rgba(216,183,101,.3); }
+.pkc img { width: 150px; height: 150px; object-fit: contain; }
+.pkc span { font-size: 12px; line-height: 1.2; color: #b8a77a; } .pkc.bad span { color: #ffb38a; } .pkc.ok span { color: #8fe6a8; }
+.pkc.on, .pknone.on { border-color: var(--gold-l); box-shadow: 0 0 12px rgba(243,220,154,.7); background: linear-gradient(180deg, #1d5659, #0f3b3f); }
+#pk-out { width: 100%; margin: 8px 0; font-family: monospace; font-size: 13px; background: #0a2428; color: var(--parch); border: 1px solid var(--gold); }

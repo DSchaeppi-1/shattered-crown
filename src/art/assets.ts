@@ -8,7 +8,8 @@ export type ArtKind = 'items' | 'icons' | 'classes' | 'portraits' | 'busts' | 'm
 export type ArtIndex = Record<ArtKind, string[]>;
 
 const EMPTY: ArtIndex = { items: [], icons: [], classes: [], portraits: [], busts: [], monsters: [], sprites: [], ui: [], maps: [], backdrops: [] };
-const BASE = `${import.meta.env.BASE_URL}art/`;
+export const ART_BASE = `${import.meta.env.BASE_URL}art/`;
+const BASE = ART_BASE;
 let index: Record<ArtKind, Set<string>> = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, new Set<string>()])) as never;
 /** Content stamp of the art set: added to URLs so a regenerated image replaces the browser's cached copy. */
 let ver = '';

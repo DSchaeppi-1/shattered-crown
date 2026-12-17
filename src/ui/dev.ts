@@ -8,6 +8,7 @@ import { partyLevel, storyCharacter } from '../data/roster';
 import { reset, save, type SaveData } from '../game/save';
 import { artUrl, itemQa } from '../art/assets';
 import { rarityIndex, rarityOf } from './itemview';
+import { openPicker } from './picker';
 
 export interface DevActions {
   /** Open the world map on the current save. */
@@ -108,7 +109,7 @@ export function openDev(data: SaveData, act: DevActions) {
         <section class="devcard wide"><h4>Items</h4>
           <div class="row"><label>Item <select id="dv-item">${slotGroups.map(([label, match]) => `<optgroup label="${label}">${ITEMS.filter(match).map((i) => `<option value="${i.id}" ${i.id === pick ? 'selected' : ''}>${i.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
             <label>Qty <input id="dv-qty" type="number" min="1" max="99" value="${qty}"></label><button id="dv-add">Add to pack</button></div>
-          <div class="row"><button id="dv-supplies">+9 of every usable</button><button id="dv-all">One of every item</button><button id="dv-quest">All quest items</button><button id="dv-chaff">+5 of every chaff</button><button id="dv-gallery">Item gallery (check the art)</button></div>
+          <div class="row"><button id="dv-supplies">+9 of every usable</button><button id="dv-all">One of every item</button><button id="dv-quest">All quest items</button><button id="dv-chaff">+5 of every chaff</button><button id="dv-gallery">Item gallery (check the art)</button><button id="dv-picker">Pick item art</button></div>
         </section>
         <section class="devcard wide"><h4>Characters</h4>
           <div class="devchars">${data.company.map((c, i) => `<div class="devchar"><b>${c.name}</b><small>${JOB[c.job]?.name ?? c.job} · Lv ${c.level}</small>
@@ -141,6 +142,7 @@ export function openDev(data: SaveData, act: DevActions) {
     $('#dv-all').onclick = () => { for (const i of ITEMS) data.pack[i.id] = (data.pack[i.id] ?? 0) + 1; changed(`Added one of every item (${ITEMS.length}).`); };
     $('#dv-quest').onclick = () => { for (const i of ITEMS.filter((x) => x.slot === 'quest')) data.pack[i.id] = Math.max(1, data.pack[i.id] ?? 0); changed('Quest items granted.'); };
     $('#dv-gallery').onclick = () => { gallery = true; render(); root.scrollTop = 0; };
+    $('#dv-picker').onclick = () => { root.scrollTop = 0; void openPicker(root, render); };
     $('#dv-chaff').onclick = () => { for (const i of ITEMS.filter((x) => x.slot === 'chaff')) data.pack[i.id] = (data.pack[i.id] ?? 0) + 5; changed('Added 5 of every chaff item.'); };
     const lv = (i: string) => +root.querySelector<HTMLInputElement>(`[data-lv="${i}"]`)!.value;
     root.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => (b.onclick = () => { const c = data.company[+b.dataset.set!]; setLevel(c, lv(b.dataset.set!)); changed(`${c.name} is now level ${c.level}.`); }));
