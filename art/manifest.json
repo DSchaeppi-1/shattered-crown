@@ -3792,7 +3792,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wardRing",
@@ -3808,7 +3808,8 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
@@ -3828,7 +3829,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondBangle",
@@ -3844,13 +3845,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-diamondBangle"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-diamondBangle",
@@ -3864,7 +3866,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-swiftBoots",
@@ -3880,13 +3882,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-swiftBoots"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-swiftBoots",
@@ -3900,7 +3903,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-elfCape",
@@ -3916,13 +3919,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-elfCape"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-elfCape",
@@ -3936,7 +3940,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorRing",
@@ -3952,13 +3956,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-mirrorRing"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-mirrorRing",
@@ -3972,7 +3977,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-hushRing",
@@ -3988,13 +3993,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-hushRing"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-hushRing",
@@ -4008,7 +4014,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-redSlippers",
@@ -4024,13 +4030,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-redSlippers"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-redSlippers",
@@ -4044,7 +4051,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherCape",
@@ -4060,13 +4067,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-featherCape"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-featherCape",
@@ -4080,7 +4088,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-magicBand",
@@ -4096,13 +4104,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-magicBand"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-magicBand",
@@ -4116,7 +4125,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-angelRing",
@@ -4132,13 +4141,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-angelRing"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-angelRing",
@@ -4152,7 +4162,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-ironBracer",
@@ -4168,13 +4178,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-ironBracer"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-ironBracer",
@@ -4188,7 +4199,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-jewelChain",
@@ -4204,13 +4215,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-jewelChain"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-jewelChain",
@@ -4224,7 +4236,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherMail",
@@ -4240,13 +4252,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-leatherMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-leatherMail",
@@ -4260,7 +4273,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenCuirass",
@@ -4276,13 +4289,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-linenCuirass"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-linenCuirass",
@@ -4296,7 +4310,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-bronzeMail",
@@ -4312,13 +4326,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-bronzeMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-bronzeMail",
@@ -4332,7 +4347,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chainMail",
@@ -4348,13 +4363,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-chainMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-chainMail",
@@ -4368,7 +4384,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverMail",
@@ -4384,13 +4400,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-silverMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-silverMail",
@@ -4404,7 +4421,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-plateMail",
@@ -4420,13 +4437,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-plateMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-plateMail",
@@ -4440,7 +4458,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-giltMail",
@@ -4456,13 +4474,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-giltMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-giltMail",
@@ -4476,7 +4495,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondMail",
@@ -4492,13 +4511,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-diamondMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-diamondMail",
@@ -4512,7 +4532,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-platinMail",
@@ -4528,13 +4548,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-platinMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-platinMail",
@@ -4548,7 +4569,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-carabinMail",
@@ -4564,13 +4585,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-carabinMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-carabinMail",
@@ -4584,7 +4606,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-crystalMail",
@@ -4600,13 +4622,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-crystalMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-crystalMail",
@@ -4620,7 +4643,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorMail",
@@ -4636,13 +4659,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-mirrorMail"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-mirrorMail",
@@ -4656,7 +4680,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tunic",
@@ -4672,13 +4696,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-tunic"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-tunic",
@@ -4692,7 +4717,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherJerkin",
@@ -4708,13 +4733,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-leatherJerkin"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-leatherJerkin",
@@ -4728,7 +4754,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherVest",
@@ -4744,13 +4770,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-leatherVest"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-leatherVest",
@@ -4764,7 +4791,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chainVest",
@@ -4780,13 +4807,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-chainVest"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-chainVest",
@@ -4800,7 +4828,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silverVest",
@@ -4816,13 +4844,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-silverVest"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-silverVest",
@@ -4836,7 +4865,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-adamantVest",
@@ -4852,13 +4881,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-adamantVest"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-adamantVest",
@@ -4872,7 +4902,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wizardGarb",
@@ -4888,13 +4918,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-wizardGarb"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-wizardGarb",
@@ -4908,7 +4939,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-brigandine",
@@ -4924,13 +4955,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-brigandine"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-brigandine",
@@ -4944,7 +4976,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wrestlerGi",
@@ -4960,13 +4992,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-wrestlerGi"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-wrestlerGi",
@@ -4980,7 +5013,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-strongSleeve",
@@ -4996,13 +5029,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-strongSleeve"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-strongSleeve",
@@ -5016,7 +5050,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-nightGarb",
@@ -5032,13 +5066,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-nightGarb"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-nightGarb",
@@ -5052,7 +5087,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-rubberSuit",
@@ -5068,13 +5103,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-rubberSuit"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-rubberSuit",
@@ -5088,7 +5124,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-linenRobe",
@@ -5104,13 +5140,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-linenRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-linenRobe",
@@ -5124,7 +5161,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-silkRobe",
@@ -5140,13 +5177,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-silkRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-silkRobe",
@@ -5160,7 +5198,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-sorcererRobe",
@@ -5176,13 +5214,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-sorcererRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-sorcererRobe",
@@ -5196,7 +5235,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-chameleonRobe",
@@ -5212,13 +5251,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-chameleonRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-chameleonRobe",
@@ -5232,7 +5272,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-whiteRobe",
@@ -5248,13 +5288,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-whiteRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-whiteRobe",
@@ -5268,7 +5309,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-blackRobe",
@@ -5284,13 +5325,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-blackRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-blackRobe",
@@ -5304,7 +5346,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lightRobe",
@@ -5320,13 +5362,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-lightRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-lightRobe",
@@ -5340,7 +5383,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-lordRobe",
@@ -5356,13 +5399,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-lordRobe"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-lordRobe",
@@ -5376,7 +5420,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tonic",
@@ -5392,13 +5436,14 @@
    "w": 768,
    "h": 768,
    "steps": 6
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "item-tonic"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-tonic",
@@ -5434,7 +5479,7 @@
   "refs": [
    "item-manaDraught"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "icon-manaDraught",
