@@ -4563,7 +4563,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondMail",
@@ -4583,7 +4583,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4603,7 +4605,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-platinMail",
@@ -4623,7 +4625,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4643,7 +4647,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-carabinMail",
@@ -4663,7 +4667,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4683,7 +4689,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-crystalMail",
@@ -4703,7 +4709,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4723,7 +4731,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-mirrorMail",
@@ -4743,7 +4751,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4763,7 +4773,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-tunic",
@@ -4783,7 +4793,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -4803,7 +4815,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherJerkin",
@@ -4823,7 +4835,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [

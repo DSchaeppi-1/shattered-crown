@@ -212,17 +212,19 @@
   "top": "sword"
  },
  "item-carabinMail": {
-  "divine": -1.36,
+  "attempts": 4,
+  "divine": 2.02,
   "id": "item-carabinMail",
   "identity": false,
   "noun": "plate armor",
   "one": true,
+  "ornate": 0.36,
   "pass": false,
   "power": true,
-  "rank": 70,
-  "single": 0.801,
+  "rank": 7,
+  "single": 0.994,
   "tier": 5,
-  "top": "bleached skeleton knuckle bone"
+  "top": "shield"
  },
  "item-cashmereScarf": {
   "divine": 1.55,
@@ -359,15 +361,17 @@
   "top": "great helm with a cross visor"
  },
  "item-crystalMail": {
-  "divine": 3.47,
+  "attempts": 4,
+  "divine": 5.0,
   "id": "item-crystalMail",
   "identity": false,
   "noun": "plate armor",
-  "one": true,
+  "one": false,
+  "ornate": -0.25,
   "pass": false,
   "power": true,
-  "rank": 8,
-  "single": 0.913,
+  "rank": 4,
+  "single": 0.591,
   "tier": 6,
   "top": "shield"
  },
@@ -466,15 +470,17 @@
   "top": "plate armor"
  },
  "item-diamondMail": {
-  "divine": 6.16,
+  "attempts": 4,
+  "divine": -2.49,
   "id": "item-diamondMail",
   "identity": false,
   "noun": "plate armor",
   "one": true,
+  "ornate": 2.2,
   "pass": false,
   "power": true,
-  "rank": 23,
-  "single": 0.861,
+  "rank": 24,
+  "single": 0.909,
   "tier": 4,
   "top": "dented brass belt buckle"
  },
@@ -1329,17 +1335,19 @@
   "top": "metal helmet"
  },
  "item-leatherJerkin": {
-  "divine": 1.69,
+  "attempts": 4,
+  "divine": 0.93,
   "id": "item-leatherJerkin",
-  "identity": true,
+  "identity": false,
   "noun": "leather jerkin",
   "one": true,
+  "ornate": -1.88,
   "pass": false,
-  "power": false,
-  "rank": 30,
-  "single": 0.626,
+  "power": true,
+  "rank": 26,
+  "single": 0.987,
   "tier": 0,
-  "top": "dark metal scale vest"
+  "top": "shield"
  },
  "item-leatherMail": {
   "attempts": 3,
@@ -1519,17 +1527,19 @@
   "top": "dagger"
  },
  "item-mirrorMail": {
-  "divine": 1.9,
+  "attempts": 4,
+  "divine": 4.04,
   "id": "item-mirrorMail",
   "identity": false,
   "noun": "mirror-polished armor cuirass",
   "one": true,
+  "ornate": -0.75,
   "pass": false,
-  "power": false,
-  "rank": 66,
-  "single": 0.83,
+  "power": true,
+  "rank": 19,
+  "single": 0.815,
   "tier": 9,
-  "top": "round flask of medicine"
+  "top": "dagger"
  },
  "item-mirrorRing": {
   "attempts": 1,
@@ -1836,17 +1846,19 @@
   "top": "metal helmet"
  },
  "item-platinMail": {
-  "divine": 3.34,
+  "attempts": 4,
+  "divine": 3.67,
   "id": "item-platinMail",
   "identity": false,
   "noun": "plate armor",
   "one": true,
+  "ornate": 1.46,
   "pass": false,
   "power": true,
-  "rank": 26,
-  "single": 0.994,
+  "rank": 17,
+  "single": 0.966,
   "tier": 5,
-  "top": "elixir flask with golden liquid"
+  "top": "shield"
  },
  "item-platinShield": {
   "divine": -1.83,
@@ -2569,17 +2581,19 @@
   "top": "potion bottle with blue liquid"
  },
  "item-tunic": {
-  "divine": 1.21,
+  "attempts": 4,
+  "divine": -1.93,
   "id": "item-tunic",
   "identity": false,
   "noun": "cloth tunic",
   "one": true,
+  "ornate": -6.56,
   "pass": false,
-  "power": false,
-  "rank": 7,
-  "single": 0.997,
+  "power": true,
+  "rank": 13,
+  "single": 0.995,
   "tier": 0,
-  "top": "shield"
+  "top": "long shimmering silk scarf"
  },
  "item-twistBand": {
   "divine": -0.37,

@@ -26,7 +26,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 | elfCape | 4 | cloth cape with a clasp | 36 (cap with a feather plume) | 0.97 | -2.2 | +1.5 | REVIEW: identity |
 | featherCape | 6 | cloth cape with a clasp | 21 (crescent-bladed throwing star) | 0.94 | -1.6 | +1.5 | REVIEW: identity |
 | headband | 2 | cloth headband | 62 (dagger) | 0.99 | +0.0 | +0.7 | REVIEW: identity |
-| tunic | 0 | cloth tunic | 7 (shield) | 1.00 | +0.0 | +1.2 | REVIEW: identity, power |
+| tunic | 0 | cloth tunic | 13 (long shimmering silk scarf) | 0.99 | -6.6 | -1.9 | REVIEW: identity |
 | moonstar | 4 | crescent-bladed throwing star | 47 (elixir flask with golden liquid) | 0.25 | +0.0 | +7.0 | REVIEW: identity, one |
 | gloomBow | 1 | crossbow | 15 (shield) | 0.62 | +0.0 | +7.3 | REVIEW: identity, power |
 | crossbow | 2 | crossbow | 1 (crossbow) | 0.93 | -2.7 | -0.1 | pass |
@@ -79,7 +79,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 | reaver | 5 | large battle axe | 3 (great two-handed axe) | 0.97 | +5.4 | +5.1 | pass |
 | leatherMail | 0 | leather armor cuirass | 1 (leather armor cuirass) | 0.95 | -6.3 | -1.9 | pass |
 | leatherCap | 0 | leather cap | 5 (metal helmet) | 0.89 | +0.0 | -2.4 | REVIEW: identity |
-| leatherJerkin | 0 | leather jerkin | 30 (dark metal scale vest) | 0.63 | +0.0 | +1.7 | REVIEW: power |
+| leatherJerkin | 0 | leather jerkin | 26 (shield) | 0.99 | -1.9 | +0.9 | REVIEW: identity |
 | leatherVest | 1 | leather vest | 12 (mirror-polished armor cuirass) | 0.10 | +0.0 | -3.5 | REVIEW: identity, one |
 | powerBand | 3 | leather wristband | 17 (one ring) | 0.86 | +0.5 | +2.6 | REVIEW: identity |
 | beastLexicon | 3 | leather-bound bestiary book | 4 (thick spell book) | 0.28 | +0.0 | +4.4 | REVIEW: one |
@@ -122,7 +122,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 | platinHelm | 5 | metal helmet | 1 (metal helmet) | 0.01 | +0.0 | +0.5 | REVIEW: one |
 | crystalHelm | 6 | metal helmet | 2 (great helm with a cross visor) | 0.61 | +0.0 | +1.0 | pass |
 | silverVest | 2 | metal scale vest | 27 (cloth cape with a clasp) | 0.99 | +0.0 | +5.1 | REVIEW: identity |
-| mirrorMail | 9 | mirror-polished armor cuirass | 66 (round flask of medicine) | 0.83 | +0.0 | +1.9 | REVIEW: identity, power |
+| mirrorMail | 9 | mirror-polished armor cuirass | 19 (dagger) | 0.81 | -0.8 | +4.0 | REVIEW: identity |
 | shadowKnife | 2 | ninja blade | 2 (dagger) | 0.94 | +0.0 | +2.5 | pass |
 | nightEdge | 3 | ninja blade | 16 (shield) | 0.48 | +0.0 | +0.8 | REVIEW: identity, one |
 | shortFang | 4 | ninja blade | 7 (dagger) | 0.71 | +0.0 | +3.0 | REVIEW: identity |
@@ -147,10 +147,10 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **53 / 209 pass.**
 | silverMail | 2 | plate armor | 3 (shield) | 0.98 | -3.7 | -0.5 | pass |
 | giltMail | 3 | plate armor | 3 (shield) | 0.76 | -2.1 | +0.3 | pass |
 | plateMail | 3 | plate armor | 2 (shield) | 0.98 | -3.3 | -2.1 | pass |
-| diamondMail | 4 | plate armor | 23 (dented brass belt buckle) | 0.86 | +0.0 | +6.2 | REVIEW: identity |
-| carabinMail | 5 | plate armor | 70 (bleached skeleton knuckle bone) | 0.80 | +0.0 | -1.4 | REVIEW: identity |
-| platinMail | 5 | plate armor | 26 (elixir flask with golden liquid) | 0.99 | +0.0 | +3.3 | REVIEW: identity |
-| crystalMail | 6 | plate armor | 8 (shield) | 0.91 | +0.0 | +3.5 | REVIEW: identity |
+| diamondMail | 4 | plate armor | 24 (dented brass belt buckle) | 0.91 | +2.2 | -2.5 | REVIEW: identity |
+| carabinMail | 5 | plate armor | 7 (shield) | 0.99 | +0.4 | +2.0 | REVIEW: identity |
+| platinMail | 5 | plate armor | 17 (shield) | 0.97 | +1.5 | +3.7 | REVIEW: identity |
+| crystalMail | 6 | plate armor | 4 (shield) | 0.59 | -0.2 | +5.0 | REVIEW: identity, one |
 | gremlinEar | 0 | pointed green goblin ear trophy | 1 (pointed green goblin ear trophy) | 1.00 | +0.0 | -2.3 | pass |
 | manaDraught | 0 | potion bottle with blue liquid | 1 (potion bottle with blue liquid) | 0.70 | +0.0 | +2.7 | REVIEW: power |
 | tonic | 0 | potion bottle with red liquid | 1 (potion bottle with red liquid) | 0.56 | +0.0 | +0.1 | pass |
