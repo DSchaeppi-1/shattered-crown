@@ -42,7 +42,10 @@ node scripts/art/process.mjs               # key out backgrounds, slice icon she
 ```
 
 Generation order is menu kit, cast, monsters, job classes, maps, item icons, item art. Sprites are generated from the
-finished portrait or class art (`refs` in the manifest) so they match. The key is read from the environment only; never
+finished portrait or class art (`refs` in the manifest) so they match. In the cloud sandbox use `node scripts/art/generate.mjs --api openai` (the default when `GEMINI_API_KEY` is unset): it talks to
+Gemini's OpenAI-compatible endpoint and the egress proxy injects the saved network secret, so the script never sees the key.
+**Image models need billing enabled on the Google AI project that owns the key**; on the free tier they return 429 with
+`limit: 0` and the run stops cleanly. The key is read from the environment only; never
 commit it. `.mcp.json` also registers `mcp-image` (pinned to 0.20.1) so Claude Code can generate the same entries
 interactively into `assets/generated/`; give it the key as a **network secret** on host `generativelanguage.googleapis.com`
 under header `x-goog-api-key`, or as the `GEMINI_API_KEY` environment variable.
