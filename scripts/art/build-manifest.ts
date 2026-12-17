@@ -86,10 +86,17 @@ for (const l of LOCATIONS) {
 }
 
 const ITEM_WORDS: Record<string, string> = { dagger: 'dagger', sword: 'sword', knightSword: 'great knight sword', katana: 'katana', ninjaBlade: 'ninja blade', axe: 'battle axe', rod: 'magic rod', staff: 'wooden staff', flail: 'flail', gun: 'flintlock pistol', crossbow: 'crossbow', bow: 'longbow', polearm: 'spear', pole: 'long pole', harp: 'golden harp', book: 'spell book', cloth: 'silk scarf', bag: 'bag', knuckle: 'gauntlet', shield: 'shield', helmet: 'metal helmet', hat: 'hat', armor: 'plate armor', clothes: 'cloth outfit on a mannequin', robe: 'long robe', accessory: 'jewelry accessory', consumable: 'potion bottle' };
+const ID_WORDS: Record<string, string> = {
+  ducalSilver: 'small pile of silver coins stamped with a boar', reeveLetter: 'sealed parchment letter with red wax', charterMarrow: 'torn piece of an old royal parchment charter with a half crown seal',
+  charterIron: 'torn piece of an old royal parchment charter in a small lead box', sealedDispatch: 'rolled military dispatch with a ducal wax seal', charterArchive: 'torn piece of an old royal parchment charter with gold ink',
+  stewardSeal: 'heavy brass signet seal stamp with a ducal crest', striderPlume: 'long colourful tail feather', gremlinEar: 'pointed green goblin ear trophy', cinderAsh: 'small glowing pile of warm grey ash in a clay dish',
+  prowlerPelt: 'folded glossy black panther fur pelt', bleachedBone: 'bleached skeleton knuckle bone', gazerLens: 'clouded round crystal lens with an eye pupil', bloatrootPod: 'split green seed pod',
+  wyrmScale: 'large iridescent dragon scale', frayedRope: 'coil of frayed rope', dentedBuckle: 'dented brass belt buckle', tarnishedLocket: 'tarnished silver locket on a chain', crackedSignet: 'gold signet ring with a cracked red stone',
+};
 // 6. Items: large art, then a derived 64px icon
 const order = [...ITEMS].sort((a, b) => a.slot.localeCompare(b.slot) || a.cat.localeCompare(b.cat) || a.tier - b.tier);
 for (const it of order) {
-  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, prompt: `${STYLE_PREFIX} Detailed inspect illustration of one fantasy ${it.cat} item: "${it.name}"${it.element ? `, ${it.element} aligned` : ''}${it.slot === 'weapon' ? ', shown diagonally with ornate detailing' : ''}. Centered on a soft dark teal vignette with faint gold light. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey', sd: { p: `${SD_BASE}, no humans, still life, single object, centered, fantasy rpg ${ITEM_WORDS[it.cat] ?? it.cat}, ${it.name}${it.element ? `, ${it.element} glow` : ''}`, w: 768, h: 768, steps: 6 } });
+  add({ id: `item-${it.id}`, group: '7 Item art', kind: 'itemArt', priority: 70, prompt: `${STYLE_PREFIX} Detailed inspect illustration of one fantasy ${it.cat} item: "${it.name}"${it.element ? `, ${it.element} aligned` : ''}${it.slot === 'weapon' ? ', shown diagonally with ornate detailing' : ''}. Centered on a soft dark teal vignette with faint gold light. No text.`, out: `items/${it.id}.webp`, aspect: '1:1', bg: 'grey', sd: { p: `${SD_BASE}, no humans, still life, single object, centered, fantasy rpg ${ID_WORDS[it.id] ?? ITEM_WORDS[it.cat] ?? it.cat}, ${it.name}${it.element ? `, ${it.element} glow` : ''}`, w: 768, h: 768, steps: 6 } });
   add({ id: `icon-${it.id}`, group: '6 Item icons', kind: 'icon', priority: 71, prompt: `Derived from item-${it.id}`, refs: [`item-${it.id}`], out: `icons/${it.id}.webp`, aspect: '1:1', bg: 'grey', mode: 'derive' });
 }
 

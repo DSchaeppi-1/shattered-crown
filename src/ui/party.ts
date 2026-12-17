@@ -6,7 +6,7 @@ import { JOB_LEVEL_JP } from '../engine/formulas';
 import { FAMILY, MONSTER, skillsOf } from '../data/monsters';
 import type { SaveData } from '../game/save';
 import { imgTag, unitArt, hasArt } from '../art/assets';
-import { inspectItem, itemIcon } from './itemview';
+import { openInventory } from './inventory';
 
 /** Full-screen company screen: change jobs, learn abilities with JP, set ability slots. */
 export function openParty(data: SaveData, onClose: () => void, onChange: () => void) {
@@ -33,7 +33,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       `<label>${name}<select data-slot="${kind}">${opt(null, '—', cur)}${learnedOf(kind).map((id) => opt(id, ABILITY[id].name, cur)).join('')}</select></label>`;
 
     root.innerHTML = `
-      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> <span class="chips">${Object.entries(data.pack).filter(([, n]) => n > 0).map(([k, n]) => `<button class="chip" data-inspect="${k}" title="${ITEM_NAME(k)}">${itemIcon(k)}<span>${ITEM_NAME(k)} ×${n}</span></button>`).join('')}</span></div><button id="pclose">Done</button></div>
+      <div class="ptop"><h2>Company</h2><div class="pack"><b>${data.gil} coin</b> <button id="pinv">Inventory</button></div><button id="pclose">Done</button></div>
       <div class="pbody">
         <div class="plist">${data.company.map((m, i) => `<button class="${i === sel ? 'on' : ''}" data-sel="${i}"><b>${m.name}</b><br><small>${JOB[m.job].name} · Lv ${m.level}</small></button>`).join('')}</div>
         <div class="pdetail">
@@ -82,7 +82,7 @@ export function openParty(data: SaveData, onClose: () => void, onChange: () => v
       sel = 0; browseJob = data.company[0].job; onChange(); render();
     };
     root.querySelector<HTMLButtonElement>('#pclose')!.onclick = () => { root.style.display = 'none'; onClose(); };
-    root.querySelectorAll<HTMLElement>('[data-inspect]').forEach((b) => (b.onclick = () => inspectItem(b.dataset.inspect!, data)));
+    root.querySelector<HTMLButtonElement>('#pinv')!.onclick = () => openInventory(data, render, onChange);
     root.querySelectorAll<HTMLElement>('[data-sel]').forEach((b) => (b.onclick = () => { sel = +b.dataset.sel!; browseJob = data.company[sel].job; render(); }));
     root.querySelectorAll<HTMLElement>('[data-browse]').forEach((b) => (b.onclick = () => { browseJob = b.dataset.browse!; render(); }));
     root.querySelectorAll<HTMLElement>('[data-job]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); changeJob(c, b.dataset.job!); validateEquip(c, data.pack); browseJob = c.job; onChange(); render(); }));

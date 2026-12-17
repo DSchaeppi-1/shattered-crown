@@ -141,3 +141,11 @@ export const MONSTER_ABILITIES: ActionAbility[] = [
 
 /** Skills a species knows (the beast skill included). */
 export const skillsOf = (job: string) => (MONSTER[job] ? [...MONSTER[job].skills, MONSTER[job].beast] : []);
+
+/** Chaff a felled monster of each family may leave behind (sold to vendors for coin). */
+export const FAMILY_CHAFF: Record<FamilyId, string> = {
+  strider: 'striderPlume', gremlin: 'gremlinEar', cinder: 'cinderAsh', prowler: 'prowlerPelt',
+  ossuar: 'bleachedBone', gazer: 'gazerLens', bloatroot: 'bloatrootPod', wyrm: 'wyrmScale',
+};
+/** Scrap carried by human enemies. */
+export const HUMAN_CHAFF = ['frayedRope', 'dentedBuckle', 'tarnishedLocket', 'crackedSignet'];

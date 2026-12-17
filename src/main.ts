@@ -9,7 +9,7 @@ import { planTurn } from './engine/ai';
 import { key, type Tile } from './engine/grid';
 import { has, isActive, uncontrollable, type Unit } from './engine/unit';
 import { hireCost, hireRecruit, layEgg, partyLevel, patrolBattle, storyBattle, storyCharacter, type BattleSetup } from './data/roster';
-import { BATTLE, BATTLES, CHAPTERS, LOCATION, type StoryBattle } from './data/story';
+import { BATTLE, BATTLES, CHAPTERS, LOCATION, OPENING, type StoryBattle } from './data/story';
 import { openWorld } from './ui/world';
 import { openFormation } from './ui/formation';
 import { playScene } from './ui/dialogue';
@@ -20,6 +20,8 @@ import { JOB } from './data/jobs';
 import { load, save, reset, hasSave, type SaveData } from './game/save';
 import { openParty } from './ui/party';
 import { openShop } from './ui/shop';
+import { openInventory } from './ui/inventory';
+import { openDev } from './ui/dev';
 import { ITEM_NAME } from './data/items';
 import * as hud from './ui/hud';
 import { Effects } from './render/fx';
@@ -42,6 +44,8 @@ let mode: Mode = 'prep';
 let current: { def: StoryBattle; patrol: boolean } | null = null;
 let selectable = new Set<string>();
 let targeting: ActionAbility | null = null;
+/** Auto-battle: the AI plays the player's units too, until switched off. */
+let auto = false;
 const anims: Promise<void>[] = [];
 
 scene.onTick(() => { for (const s of sprites.values()) s.refresh(scene.camera); });
@@ -61,12 +65,21 @@ function clearField() {
 
 function title() {
   clearField();
-  const buttons = [
-    ...(hasSave() ? [{ label: 'Continue', onClick: () => { hud.hideBanner(); data = load(); world(); } }] : []),
-    { label: 'New game', onClick: () => { if (!hasSave() || confirm('Start a new game? Your current save will be replaced.')) { hud.hideBanner(); data = reset(); world(); } } },
-  ];
-  hud.banner('Shattered Crown', buttons, 'An original tactics tale of the Marrow Valley.');
+  setAuto(false);
+  const saved = hasSave();
+  hud.banner('Shattered Crown', [
+    { label: 'Continue', disabled: !saved, title: saved ? '' : 'No saved game yet', onClick: () => { hud.hideBanner(); data = load(); world(); } },
+    { label: 'Start new game', onClick: () => { if (!saved || confirm('Start a new game? Your current save will be replaced.')) { hud.hideBanner(); data = reset(); void newGame(); } } },
+    { label: 'Dev mode', title: 'Jump around the story and map, set levels, create items', onClick: () => { hud.hideBanner(); data = load(); openDev(data, { world, battle: (def) => prepare(def, false), title }); } },
+  ], 'An original tactics tale of the Marrow Valley.');
   playMusic('title');
+}
+
+/** A new game opens on a short cold open that sets the world and the mood, then goes straight into the first fight. */
+async function newGame() {
+  playMusic('title');
+  await playScene(OPENING, 'Calder', artUrl('backdrops', 'ashfall') ?? undefined);
+  prepare(BATTLES[0], false);
 }
 
 function world() {
@@ -81,6 +94,7 @@ function world() {
     hire,
     hireLabel: () => `Hiring hall (${hireCost(partyLevel(data.company))} coin)`,
     company: () => openParty(data, world, () => save(data)),
+    inventory: () => openInventory(data, world, () => save(data)),
     title,
   });
 }
@@ -310,7 +324,7 @@ async function advance() {
   if (!u) return finish();
   hud.showActive(u);
   hud.showTurns(battle.turnOrder(10), battle.units.filter((x) => x.charge));
-  if (u.team === 'enemy' || u.guest || uncontrollable(u)) return enemyTurn(u);
+  if (u.team === 'enemy' || u.guest || uncontrollable(u) || auto) return enemyTurn(u);
   sfx('turn');
   playerMenu();
 }
@@ -454,11 +468,25 @@ canvas.addEventListener('mousemove', (e) => {
 canvas.addEventListener('wheel', (e) => scene.zoomBy(e.deltaY > 0 ? 1.1 : 0.9));
 window.addEventListener('keydown', (e) => {
   if (e.key === 'm' || e.key === 'M') toggleMute();
+  if ((e.key === 'a' || e.key === 'A') && !e.ctrlKey && !e.metaKey && gearTop.style.display === 'none' && battle && !battle.outcome && mode !== 'prep' && mode !== 'over') setAuto(!auto);
   if (e.key === 'q' || e.key === 'Q') scene.rotate(-1);
   if (e.key === 'e' || e.key === 'E') scene.rotate(1);
   if (e.key === 'Escape' && !battle.locked && (mode === 'move' || mode === 'target' || mode === 'facing')) playerMenu();
 });
 const gearTop = document.getElementById('gearTop')!;
+const autoBtn = document.getElementById('auto')!;
+function setAuto(on: boolean) {
+  auto = on;
+  autoBtn.classList.toggle('on', on);
+  autoBtn.textContent = on ? 'Auto: on' : 'Auto';
+  // Switching on during the player's own turn hands that turn to the AI at once.
+  const u = battle?.active;
+  if (on && u && u.team === 'player' && !u.guest && !battle.outcome && (mode === 'menu' || mode === 'move' || mode === 'target' || mode === 'facing')) {
+    mode = 'busy'; hud.menu(null); scene.clearHighlights();
+    void enemyTurn(u);
+  }
+}
+autoBtn.onclick = () => setAuto(!auto);
 const muteBtn = document.getElementById('mute')!;
 const syncMute = () => muteBtn.classList.toggle('off', settings.muted);
 onSettings(syncMute); syncMute();

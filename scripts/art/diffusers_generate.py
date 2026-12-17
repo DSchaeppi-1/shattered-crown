@@ -123,14 +123,14 @@ def main():
             break
         sd = e["sd"]; out = RAW / f"{e['id']}.png"
         g = torch.Generator().manual_seed(seed_for(e, a.seed))
-        neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else (NEG + ", mannequin, hands, person, human, face, blurry, cropped, melted, deformed") if e["kind"] == "itemArt" else NEG
+        neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else (NEG + ", mannequin, hands, person, human, face, blurry, cropped, melted, deformed, multiple objects, two, three, pair, set, row, group, collection, lineup, duplicate, repeated") if e["kind"] == "itemArt" else NEG
         hq = e["kind"] in HQ_KINDS
         use_tier(pipe, img2img, hq)
         if e["kind"] in ("map", "backdrop"):
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, very aesthetic")
         elif e["kind"] == "itemArt":
             prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
-                                     "white background, simple background, isolated, no humans, full view, entire object visible, centered, masterpiece, best quality, absurdres, detailed illustration")
+                                     "white background, simple background, isolated, no humans, 1object, single item, full view, entire object visible, centered, masterpiece, best quality, absurdres, detailed illustration")
             prompt = prompt.replace("cloth outfit on a mannequin", "folded cloth outfit")
             sd = {**sd, "w": 640, "h": 640}
         elif hq:

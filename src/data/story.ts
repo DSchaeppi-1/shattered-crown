@@ -59,6 +59,22 @@ export const LOCATION = Object.fromEntries(LOCATIONS.map((l) => [l.id, l])) as R
 const N = (who: string, text: string): Line => ({ who, text });
 const NARR = '';
 
+
+/**
+ * Cold open for a new game: sets the world and the mood, then hands straight to the Ashfall Proving Grounds
+ * (the first fight, whose own scene begins with Ilse spotting the riders).
+ */
+export const OPENING: Line[] = [
+  N(NARR, 'Calder. The ninth winter since Queen Maribel died without an heir.'),
+  N(NARR, 'Her council rules in name. The dukes rule in fact. The free towns of the Marrow Valley keep their liberties by a royal charter that no one has seen since her funeral.'),
+  N(NARR, 'None of this reaches the Ashfall Company, four sellswords at the edge of the valley with a frozen drill yard, a leaking tent and one sack of flour.'),
+  N('Teodor', 'I\'m only saying, if the porridge can hold a spoon upright, it has stopped being porridge.'),
+  N('Mara', 'It\'s holding the spoon because I put salt pork in it. You\'re welcome.'),
+  N('Rowan', 'The Duke\'s payroll is three months late and the Marrow towns hire no one in winter. We drill, we eat, and we wait for work to come to us.'),
+  N('Teodor', 'Work always comes to us. That\'s the trouble with it.'),
+  N(NARR, 'Out on the white ridge above the camp, something moves.'),
+];
+
 export const BATTLES: StoryBattle[] = [
   {
     id: 'prologue', chapter: 1, location: 'ashfall', title: 'Ashfall Proving Grounds', map: 'proving', objective: 'rout',
@@ -66,12 +82,9 @@ export const BATTLES: StoryBattle[] = [
     start: [[1, 1], [2, 0], [0, 2], [2, 2], [1, 3]],
     enemies: [], // the prologue squad lives in roster.ts (PROLOGUE_ENEMIES)
     intro: [
-      N(NARR, 'Calder, the ninth winter after Queen Maribel died without an heir.'),
-      N(NARR, 'Her council rules in name. The dukes rule in fact. The free towns of the river valley keep their liberties by a royal charter no one has seen since her funeral.'),
-      N(NARR, 'None of this concerns the Ashfall Company, four sellswords drilling in the frost and arguing about breakfast.'),
-      N('Teodor', 'I\'m only saying, if the porridge can hold a spoon upright, it has stopped being porridge.'),
-      N('Mara', 'It\'s holding the spoon because I put salt pork in it. You\'re welcome.'),
       N('Ilse', 'Rowan. Riders on the ridge. Six, no colors. They\'re heading for the supply wagon.'),
+      N('Teodor', 'The wagon? That\'s our whole flour ration. And Mara\'s salt pork.'),
+      N('Mara', 'Then they can have it over my dead body, and I\'m not planning to be dead this week.'),
       N('Rowan', 'Brigands, this close to camp? Then they\'re hungry or they\'re paid. Either way, they\'re not having our flour. Form up!'),
     ],
     outro: [
@@ -81,7 +94,7 @@ export const BATTLES: StoryBattle[] = [
       N('Ilse', 'And here\'s a letter that came while you were busy being heroic. Marrowford\'s reeve wants to hire us. Brigands at the bridge, every night this week.'),
       N('Rowan', 'Then we go to Marrowford. Strike camp at dawn.'),
     ],
-    reward: { gil: 0, items: [] },
+    reward: { gil: 0, items: ['ducalSilver', 'reeveLetter'] },
   },
   {
     id: 'bridge', chapter: 1, location: 'marrowford', title: 'Marrowford Bridge', map: 'marrowford', objective: 'rout',
@@ -135,7 +148,7 @@ export const BATTLES: StoryBattle[] = [
       N('Gast', 'The steward wants all three. He\'s hunting someone in Saltmere who knows where the others are. An archivist.'),
       N('Rowan', 'Then we find her first.'),
     ],
-    reward: { gil: 1200, items: ['javelin', 'leatherCape'] },
+    reward: { gil: 1200, items: ['javelin', 'leatherCape', 'charterMarrow'] },
   },
   {
     id: 'saltmere', chapter: 2, location: 'saltmere', title: 'Saltmere Flats', map: 'saltmere', objective: 'protect',
@@ -193,7 +206,7 @@ export const BATTLES: StoryBattle[] = [
       N('Oriel', 'The Oathguard are the Duke\'s sworn knights. Captain Sera Voss leads them. She is said to be honest. That is what worries me.'),
       N('Rowan', 'Then we hold the pass.'),
     ],
-    reward: { gil: 1800, items: ['silverSword', 'powerBand'] },
+    reward: { gil: 1800, items: ['silverSword', 'powerBand', 'charterIron', 'sealedDispatch'] },
   },
   {
     id: 'highmoor', chapter: 2, location: 'highmoor', title: 'Highmoor Pass', map: 'highmoor', objective: 'leader',
@@ -278,7 +291,7 @@ export const BATTLES: StoryBattle[] = [
       N('Isolde', 'You\'re too late anyway. Corvin took the Duke to Greywater. He\'ll have him seal the writ at dawn, before the Moot can sit.'),
       N('Rowan', 'A writ sealed by a dying man\'s hand, held by his steward. Then we go to Greywater, and we end this.'),
     ],
-    reward: { gil: 3000, items: ['sorcererRobe', 'grandTonic'] },
+    reward: { gil: 3000, items: ['sorcererRobe', 'grandTonic', 'charterArchive'] },
   },
   {
     id: 'greywater', chapter: 3, location: 'greywater', title: 'Greywater Keep', map: 'greywater', objective: 'leader',
@@ -308,7 +321,7 @@ export const BATTLES: StoryBattle[] = [
       N('Rowan', 'Now? Now the Ashfall Company goes back to work. The roads are still full of trouble, and we\'re still the people you hire for it.'),
       N(NARR, 'The End. (The valley stays open: patrol cleared lands and keep training the company.)'),
     ],
-    reward: { gil: 5000, items: ['angelRing'] },
+    reward: { gil: 5000, items: ['angelRing', 'stewardSeal'] },
   },
 ];
 export const BATTLE = Object.fromEntries(BATTLES.map((b) => [b.id, b])) as Record<string, StoryBattle>;

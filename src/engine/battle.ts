@@ -8,7 +8,7 @@ import { addJp, derived, jobLevelOf, levelUp, type Character, type GearSlot } fr
 import { ITEM } from '../data/items';
 import { STATUS_TICKS, BAD, GOOD, effPa, elementMod, evadeHit, hitChance, magicDamage, magicHeal, physicalBase, physicalDamage } from './effects';
 import { JOB } from '../data/jobs';
-import { MONSTER, isUndead, skillsOf } from '../data/monsters';
+import { MONSTER, FAMILY_CHAFF, HUMAN_CHAFF, isUndead, skillsOf } from '../data/monsters';
 
 /** The basic Attack command, expressed as an ability so it shares the resolution path. */
 export const ATTACK: ActionAbility = { id: 'attack', name: 'Attack', job: '', kind: 'action', jp: 0, desc: 'Strike with the equipped weapon.', range: 'weapon', aoe: 0, vert: 3, target: 'enemy', evadable: true, effects: [{ kind: 'physical', formula: 'weapon' }] };
@@ -633,6 +633,14 @@ export class Battle {
       this.loot.poached.push(item);
       this.emit({ type: 'poached', unit: t, item });
     }
+    if (t.team === 'enemy' && t.char && !t.poached && !t.guest) this.dropChaff(t);
+  }
+  /** Trophies and scrap: a seeded roll that never touches the battle's own rng, so fights stay reproducible. */
+  private dropChaff(t: Unit) {
+    const r = new Rng((t.id * 7919 + t.level * 104729 + this.units.length * 31) >>> 0);
+    const mon = MONSTER[t.job];
+    if (mon) { if (r.chance(55)) this.loot.items.push(FAMILY_CHAFF[mon.family]); }
+    else if (r.chance(30)) this.loot.items.push(HUMAN_CHAFF[r.int(0, HUMAN_CHAFF.length - 1)]);
   }
   addStatus(t: Unit, s: StatusId): boolean {
     if (t.immune.includes(s)) return false;

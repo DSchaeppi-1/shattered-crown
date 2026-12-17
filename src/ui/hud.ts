@@ -72,12 +72,12 @@ export function popup(text: string, x: number, y: number, color = '#fff') {
   setTimeout(() => d.remove(), 1300);
 }
 
-export function banner(text: string, buttons: { label: string; onClick: () => void }[] = [], sub = '') {
+export function banner(text: string, buttons: { label: string; onClick: () => void; disabled?: boolean; title?: string }[] = [], sub = '') {
   const el = $('banner');
   el.style.display = 'flex';
   const logo = text === 'Shattered Crown' ? artUrl('ui', 'title-logo') : null;
   el.classList.toggle('titlescreen', text === 'Shattered Crown');
   el.innerHTML = `<div>${logo ? `<img class="logo" src="${logo}" alt="${text}" draggable="false">` : `<h1>${text}</h1>`}${sub ? `<p class="bsub">${sub}</p>` : ''}</div>`;
-  for (const btn of buttons) { const b = document.createElement('button'); b.textContent = btn.label; b.onclick = btn.onClick; el.firstElementChild!.append(b); }
+  for (const btn of buttons) { const b = document.createElement('button'); b.textContent = btn.label; b.onclick = btn.onClick; b.disabled = !!btn.disabled; if (btn.title) b.title = btn.title; el.firstElementChild!.append(b); }
 }
 export function hideBanner() { $('banner').style.display = 'none'; }

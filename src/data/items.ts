@@ -6,8 +6,8 @@
 import type { Element, StatusId } from './abilities';
 import type { WeaponCat } from './jobs';
 
-export type Slot = 'weapon' | 'shield' | 'head' | 'body' | 'accessory' | 'consumable';
-export type ArmorCat = 'helmet' | 'hat' | 'armor' | 'clothes' | 'robe' | 'shield' | 'accessory' | 'consumable';
+export type Slot = 'weapon' | 'shield' | 'head' | 'body' | 'accessory' | 'consumable' | 'quest' | 'chaff';
+export type ArmorCat = 'helmet' | 'hat' | 'armor' | 'clothes' | 'robe' | 'shield' | 'accessory' | 'consumable' | 'quest' | 'chaff';
 
 export interface ItemDef {
   id: string; name: string; slot: Slot; cat: WeaponCat | ArmorCat;
@@ -142,6 +142,32 @@ export const ITEMS: ItemDef[] = [
     ['emberFeather', 'Ember Feather', 300, 0, { desc: 'Revive a fallen ally.' }],
     ['shuriken', 'Star', 50, 0, { wp: 4 }], ['fangstar', 'Fangstar', 200, 2, { wp: 7 }], ['moonstar', 'Moonstar', 1000, 4, { wp: 10 }],
     ['firebomb', 'Firebomb', 250, 1, { wp: 8 }], ['frostbomb', 'Frostbomb', 250, 1, { wp: 8 }], ['stormbomb', 'Stormbomb', 250, 1, { wp: 8 }],
+  ]),
+  // ---------------- quest items: story keepsakes, never sold ----------------
+  ...gear('quest', 'quest', [
+    ['ducalSilver', 'Ducal Silver', 0, 0, { desc: 'Fresh coin stamped with the Vell boar, taken from a brigand\'s purse. Someone in the Duke\'s house is paying for trouble.' }],
+    ['reeveLetter', 'Reeve\'s Letter', 0, 0, { desc: 'The reeve of Marrowford asks the Ashfall Company to clear the bridge. The company\'s first honest contract in months.' }],
+    ['charterMarrow', 'Charter Piece: Marrowford', 0, 0, { desc: 'One third of the torn Crown Charter, kept for years in a toll-house shrine. "...shall answer to no lord but the Crown..."' }],
+    ['charterIron', 'Charter Piece: Ironvale', 0, 0, { desc: 'The second third of the Crown Charter, sealed in a lead box behind the Ironvale lift wheel.' }],
+    ['sealedDispatch', 'Sealed Dispatch', 0, 0, { desc: 'Orders from Vell, stamped with the Duke\'s seal: the Oathguard will march on Marrowford and make it an example.' }],
+    ['charterArchive', 'Charter Piece: Archive', 0, 0, { desc: 'The last third of the Crown Charter, held in the Archive of Vell under the Duke\'s own nose.' }],
+    ['stewardSeal', 'Steward\'s Seal', 0, 0, { desc: 'The ducal seal Corvin Hale used to rule in a sick man\'s name. Heavy for its size.' }],
+  ]),
+
+  // ---------------- chaff: trophies and scrap worth coin and nothing else, sold at any outfitter ----------------
+  ...gear('chaff', 'chaff', [
+    ['striderPlume', 'Strider Plume', 80, 0, { desc: 'A long tail feather. Milliners pay for the colour.' }],
+    ['gremlinEar', 'Gremlin Ear', 40, 0, { desc: 'Pointed, notched and surprisingly clean. The bounty office pays per pair.' }],
+    ['cinderAsh', 'Cinder Ash', 120, 0, { desc: 'Warm grey ash that never quite cools. Alchemists like it.' }],
+    ['prowlerPelt', 'Prowler Pelt', 150, 0, { desc: 'Black fur, thick and glossy. Furriers argue over it.' }],
+    ['bleachedBone', 'Bleached Bone', 100, 0, { desc: 'A knuckle bone that rattles on its own when nobody is looking.' }],
+    ['gazerLens', 'Gazer Lens', 200, 0, { desc: 'A clouded crystal lens, still faintly watching.' }],
+    ['bloatrootPod', 'Bloatroot Pod', 90, 0, { desc: 'A split seed pod with a sticky sweet smell. Apothecaries pay by weight.' }],
+    ['wyrmScale', 'Wyrm Scale', 400, 0, { desc: 'A scale the size of a shield boss. Armourers dream about it.' }],
+    ['frayedRope', 'Frayed Rope', 15, 0, { desc: 'Good for nothing but the vendor\'s scale.' }],
+    ['dentedBuckle', 'Dented Buckle', 25, 0, { desc: 'Brass, bent, and off a belt that has seen better days.' }],
+    ['tarnishedLocket', 'Tarnished Locket', 60, 0, { desc: 'Silver plate over lead. The portrait inside has worn away.' }],
+    ['crackedSignet', 'Cracked Signet', 90, 0, { desc: 'A signet ring with a split stone and a crest nobody recognizes.' }],
   ]),
 ];
 

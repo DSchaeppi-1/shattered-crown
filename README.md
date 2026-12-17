@@ -52,6 +52,12 @@ art so they always match. `scripts/art/generate.mjs` is an alternative paid rout
 the key; the key is read from the environment only and never committed). Reference images used for art direction are not
 part of the repo (`art/reference/` is git-ignored).
 
+Playing: the title screen has Continue, Start new game (opens on a short cold open, then straight into the first fight) and
+Dev mode (jump around the story and map, set character levels, spawn items and coin). In battle the Auto button (or `A`)
+lets the AI play your turns. The Inventory (world map or company screen) is an icon grid in four tabs: Equipment, Usable,
+Quest and Chaff. Chaff is trophies and scrap with a value and no other use; it drops from felled enemies and sells at any
+outfitter for its full value.
+
 In the game: cut-scenes show the speaker's portrait on their side with typed text; battle units use the sprite sheet
 (3 frames x 4 facings relative to the camera); company, formation and unit cards show portraits and class art; shops and
 the pack show item icons, and clicking an item opens the large inspect art; the world map and location panel use the

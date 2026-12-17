@@ -10,6 +10,7 @@ export interface WorldActions {
   hire: () => string;
   hireLabel: () => string;
   company: () => void;
+  inventory: () => void;
   title: () => void;
 }
 
@@ -63,7 +64,7 @@ export function openWorld(data: SaveData, act: WorldActions) {
       if (cleared && view.patrol) actions.push(`<button data-act="patrol">Patrol (random battle)</button>`);
       if (view.kind === 'town') actions.push(`<button data-act="shop">Outfitter</button>`, `<button data-act="hire">${act.hireLabel()}</button>`);
     }
-    actions.push(`<button data-act="company">Company</button>`, `<button data-act="title">Title screen</button>`);
+    actions.push(`<button data-act="company">Company</button>`, `<button data-act="inventory">Inventory</button>`, `<button data-act="title">Title screen</button>`);
     const hint = next
       ? (next.location === data.story.at ? `Next: <b>${next.title}</b> — ${next.goal}` : `Next: travel to <b>${LOCATION[next.location].name}</b> (⚔ on the map).`)
       : 'The charter is read. Patrol the valley as you please.';
@@ -90,6 +91,7 @@ export function openWorld(data: SaveData, act: WorldActions) {
         if (a === 'patrol') act.patrol(sel);
         if (a === 'shop') act.shop();
         if (a === 'company') act.company();
+        if (a === 'inventory') act.inventory();
         if (a === 'title') act.title();
       };
     });
