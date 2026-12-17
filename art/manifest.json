@@ -3449,7 +3449,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3553,7 +3555,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-leatherCape",
@@ -3573,7 +3575,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3593,7 +3597,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-featherBoots",
@@ -3613,7 +3617,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -3633,7 +3639,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wizardCape",
@@ -3653,7 +3659,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3673,7 +3681,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wayfarerBoots",
@@ -3693,7 +3701,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -3713,7 +3723,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-powerBand",
@@ -3733,7 +3743,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3753,7 +3765,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-wardRing",
@@ -3773,7 +3785,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [
@@ -3793,7 +3807,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-diamondBangle",
@@ -3813,7 +3827,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "review"
  },
  {
   "refs": [
@@ -3833,7 +3849,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "item-swiftBoots",
@@ -3853,7 +3869,9 @@
    "w": 640,
    "h": 640,
    "steps": 14
-  }
+  },
+  "variant": 1,
+  "qa": "pass"
  },
  {
   "refs": [

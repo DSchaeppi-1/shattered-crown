@@ -1,6 +1,6 @@
 # Item art QA
 
-Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
+Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **47 / 209 pass.**
 
 - identity: the intended object ranks in the top 3 of all item nouns
 - one: probability of a single object >= 0.7 (against two, three or a set)
@@ -20,10 +20,10 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
 | flashCap | 6 | cap with a lightning feather | 27 (forbidden spell tome book) | 0.97 | +0.0 | +3.8 | REVIEW: identity |
 | chainMail | 1 | chain mail shirt | 37 (mirror-polished armor cuirass) | 0.83 | +0.0 | -2.2 | pass |
 | chainVest | 1 | chain mail vest | 33 (tarnished silver locket on a chain) | 0.94 | +0.0 | +7.1 | REVIEW: identity, power |
-| shortCape | 0 | cloth cape with a clasp | 2 (shield) | 0.95 | -9.3 | -4.9 | pass |
-| leatherCape | 1 | cloth cape with a clasp | 39 (golden hairpin) | 0.59 | +0.0 | -0.3 | REVIEW: identity |
-| wizardCape | 2 | cloth cape with a clasp | 7 (shield) | 0.90 | +0.0 | -0.7 | REVIEW: identity |
-| elfCape | 4 | cloth cape with a clasp | 41 (shield) | 0.92 | +0.0 | +4.9 | REVIEW: identity |
+| shortCape | 0 | cloth cape with a clasp | 4 (forbidden spell tome book) | 0.90 | -5.8 | +1.6 | REVIEW: identity |
+| leatherCape | 1 | cloth cape with a clasp | 6 (thick spell book) | 0.93 | -3.9 | +0.6 | REVIEW: identity |
+| wizardCape | 2 | cloth cape with a clasp | 31 (elixir flask with golden liquid) | 0.93 | -8.4 | -1.7 | REVIEW: identity |
+| elfCape | 4 | cloth cape with a clasp | 36 (cap with a feather plume) | 0.97 | -2.2 | +1.5 | REVIEW: identity |
 | featherCape | 6 | cloth cape with a clasp | 91 (clouded round crystal lens with an eye pupil) | 0.90 | +0.0 | -0.0 | REVIEW: identity |
 | headband | 2 | cloth headband | 62 (dagger) | 0.99 | +0.0 | +0.7 | REVIEW: identity |
 | tunic | 0 | cloth tunic | 7 (shield) | 1.00 | +0.0 | +1.2 | REVIEW: identity, power |
@@ -43,7 +43,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
 | widowKnife | 5 | dagger | 1 (dagger) | 0.58 | +0.0 | -0.4 | pass |
 | zephyrKnife | 6 | dagger | 1 (dagger) | 0.30 | +0.0 | -4.3 | REVIEW: one |
 | adamantVest | 2 | dark metal scale vest | 95 (shield) | 1.00 | +0.0 | +5.2 | REVIEW: identity |
-| diamondBangle | 3 | diamond bangle bracelet | 25 (gold signet ring with a cracked red stone) | 0.95 | +0.0 | +3.0 | REVIEW: identity |
+| diamondBangle | 3 | diamond bangle bracelet | 19 (clouded round crystal lens with an eye pupil) | 0.97 | +3.8 | +3.3 | REVIEW: identity |
 | panacea | 9 | elixir flask with golden liquid | 6 (potion bottle with blue liquid) | 0.95 | +0.0 | +3.1 | REVIEW: identity |
 | flail | 1 | flail | 3 (twisted metal circlet) | 0.83 | +0.0 | +2.0 | REVIEW: power |
 | flameLash | 3 | flail | 5 (dagger) | 0.11 | +0.0 | +4.7 | REVIEW: identity, one |
@@ -81,7 +81,7 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
 | leatherCap | 0 | leather cap | 5 (metal helmet) | 0.89 | +0.0 | -2.4 | REVIEW: identity |
 | leatherJerkin | 0 | leather jerkin | 30 (dark metal scale vest) | 0.63 | +0.0 | +1.7 | REVIEW: power |
 | leatherVest | 1 | leather vest | 12 (mirror-polished armor cuirass) | 0.10 | +0.0 | -3.5 | REVIEW: identity, one |
-| powerBand | 3 | leather wristband | 87 (shield) | 0.93 | +0.0 | +1.2 | REVIEW: identity |
+| powerBand | 3 | leather wristband | 17 (one ring) | 0.86 | +0.5 | +2.6 | REVIEW: identity |
 | beastLexicon | 3 | leather-bound bestiary book | 4 (thick spell book) | 0.28 | +0.0 | +4.4 | REVIEW: one |
 | striderPlume | 0 | long colourful tail feather | 1 (long colourful tail feather) | 0.08 | +0.0 | +3.4 | REVIEW: one, power |
 | muskPole | 3 | long fighting pole | 2 (long fighting staff pole) | 0.10 | +0.0 | +1.5 | REVIEW: one |
@@ -129,20 +129,20 @@ Automatic checks with CLIP ViT-L/14 (`scripts/art/judge.py`). **45 / 209 pass.**
 | duskEdge | 5 | ninja blade | 63 (shield) | 0.99 | +0.0 | +1.8 | REVIEW: identity |
 | slumberEdge | 5 | ninja blade | 8 (dagger) | 0.96 | +0.0 | +4.1 | REVIEW: identity |
 | ghostEdge | 6 | ninja blade | 11 (dagger) | 0.89 | +0.0 | +1.2 | REVIEW: identity |
-| featherBoots | 2 | one leather boot | 67 (dagger) | 0.95 | +0.0 | +4.2 | REVIEW: identity |
-| wayfarerBoots | 3 | one leather boot | 70 (thick spell book) | 0.93 | +0.0 | -0.6 | REVIEW: identity |
-| swiftBoots | 4 | one leather boot | 89 (forbidden spell tome book) | 0.93 | +0.0 | +5.9 | REVIEW: identity |
 | redSlippers | 5 | one leather boot | 81 (dagger) | 0.63 | +0.0 | +7.3 | REVIEW: identity |
 | ironBracer | 7 | one metal arm bracer | 15 (dagger) | 0.84 | +0.0 | +8.7 | REVIEW: identity |
-| wardRing | 3 | one ring | 1 (one ring) | 0.96 | +0.0 | -3.2 | pass |
+| wardRing | 3 | one ring | 1 (one ring) | 0.97 | +0.5 | -1.3 | pass |
 | hushRing | 4 | one ring | 8 (shield) | 0.66 | +0.0 | +3.4 | REVIEW: identity |
-| mirrorRing | 4 | one ring | 1 (one ring) | 0.98 | +0.0 | -1.0 | pass |
+| mirrorRing | 4 | one ring | 2 (diamond bangle bracelet) | 0.95 | +1.6 | +0.8 | pass |
 | bloodHarp | 5 | one ring | 36 (golden harp) | 0.36 | +0.0 | +4.9 | REVIEW: identity, one |
 | angelRing | 6 | one ring | 1 (one ring) | 0.81 | +0.0 | -3.6 | pass |
 | katDawn | 9 | one ring | 28 (dagger) | 0.02 | +0.0 | +0.6 | REVIEW: identity, one, power |
 | marchBoots | 0 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -4.5 | +1.1 | pass |
 | rubberBoots | 1 | pair of leather boots | 1 (pair of leather boots) | 0.86 | -5.5 | +0.8 | pass |
 | spikedBoots | 1 | pair of leather boots | 1 (pair of leather boots) | 0.81 | -4.1 | +1.2 | pass |
+| featherBoots | 2 | pair of leather boots | 1 (pair of leather boots) | 0.89 | -3.4 | -0.1 | pass |
+| wayfarerBoots | 3 | pair of leather boots | 1 (pair of leather boots) | 0.96 | +2.6 | +3.2 | pass |
+| swiftBoots | 4 | pair of leather boots | 1 (pair of leather boots) | 0.95 | +5.5 | +8.9 | pass |
 | papyrusCodex | 4 | papyrus codex book | 4 (thick spell book) | 0.70 | +0.0 | -0.7 | pass |
 | silverMail | 2 | plate armor | 6 (shield) | 0.85 | +0.0 | +1.4 | REVIEW: identity |
 | giltMail | 3 | plate armor | 29 (dagger) | 0.04 | +0.0 | +1.6 | REVIEW: identity, one |

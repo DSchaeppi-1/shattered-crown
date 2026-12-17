@@ -434,17 +434,19 @@
   "top": "dagger"
  },
  "item-diamondBangle": {
-  "divine": 2.98,
+  "attempts": 4,
+  "divine": 3.31,
   "id": "item-diamondBangle",
   "identity": false,
   "noun": "diamond bangle bracelet",
   "one": true,
+  "ornate": 3.79,
   "pass": false,
   "power": true,
-  "rank": 25,
-  "single": 0.955,
+  "rank": 19,
+  "single": 0.975,
   "tier": 3,
-  "top": "gold signet ring with a cracked red stone"
+  "top": "clouded round crystal lens with an eye pupil"
  },
  "item-diamondHelm": {
   "divine": 0.86,
@@ -551,17 +553,19 @@
   "top": "shield"
  },
  "item-elfCape": {
-  "divine": 4.92,
+  "attempts": 4,
+  "divine": 1.47,
   "id": "item-elfCape",
   "identity": false,
   "noun": "cloth cape with a clasp",
   "one": true,
+  "ornate": -2.16,
   "pass": false,
   "power": true,
-  "rank": 41,
-  "single": 0.92,
+  "rank": 36,
+  "single": 0.975,
   "tier": 4,
-  "top": "shield"
+  "top": "cap with a feather plume"
  },
  "item-emberFeather": {
   "divine": 2.38,
@@ -629,17 +633,19 @@
   "top": "elixir flask with golden liquid"
  },
  "item-featherBoots": {
-  "divine": 4.21,
+  "attempts": 1,
+  "divine": -0.05,
   "id": "item-featherBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "pass": false,
+  "ornate": -3.44,
+  "pass": true,
   "power": true,
-  "rank": 67,
-  "single": 0.955,
+  "rank": 1,
+  "single": 0.89,
   "tier": 2,
-  "top": "dagger"
+  "top": "pair of leather boots"
  },
  "item-featherCap": {
   "divine": 4.43,
@@ -1281,17 +1287,19 @@
   "top": "metal helmet"
  },
  "item-leatherCape": {
-  "divine": -0.3,
+  "attempts": 4,
+  "divine": 0.55,
   "id": "item-leatherCape",
   "identity": false,
   "noun": "cloth cape with a clasp",
   "one": true,
+  "ornate": -3.88,
   "pass": false,
   "power": true,
-  "rank": 39,
-  "single": 0.587,
+  "rank": 6,
+  "single": 0.933,
   "tier": 1,
-  "top": "golden hairpin"
+  "top": "thick spell book"
  },
  "item-leatherHelm": {
   "divine": 0.01,
@@ -1504,17 +1512,19 @@
   "top": "round flask of medicine"
  },
  "item-mirrorRing": {
-  "divine": -0.96,
+  "attempts": 1,
+  "divine": 0.82,
   "id": "item-mirrorRing",
   "identity": true,
   "noun": "one ring",
   "one": true,
+  "ornate": 1.55,
   "pass": true,
   "power": true,
-  "rank": 1,
-  "single": 0.979,
+  "rank": 2,
+  "single": 0.953,
   "tier": 4,
-  "top": "one ring"
+  "top": "diamond bangle bracelet"
  },
  "item-miter": {
   "divine": 7.74,
@@ -1843,17 +1853,19 @@
   "top": "sword"
  },
  "item-powerBand": {
-  "divine": 1.24,
+  "attempts": 4,
+  "divine": 2.61,
   "id": "item-powerBand",
   "identity": false,
   "noun": "leather wristband",
   "one": true,
+  "ornate": 0.52,
   "pass": false,
   "power": true,
-  "rank": 87,
-  "single": 0.933,
+  "rank": 17,
+  "single": 0.862,
   "tier": 3,
-  "top": "shield"
+  "top": "one ring"
  },
  "item-prismStaff": {
   "divine": 1.62,
@@ -2055,19 +2067,19 @@
   "top": "dagger"
  },
  "item-shortCape": {
-  "attempts": 3,
-  "divine": -4.91,
+  "attempts": 4,
+  "divine": 1.65,
   "id": "item-shortCape",
-  "identity": true,
+  "identity": false,
   "noun": "cloth cape with a clasp",
   "one": true,
-  "ornate": -9.26,
-  "pass": true,
+  "ornate": -5.76,
+  "pass": false,
   "power": true,
-  "rank": 2,
-  "single": 0.951,
+  "rank": 4,
+  "single": 0.9,
   "tier": 0,
-  "top": "shield"
+  "top": "forbidden spell tome book"
  },
  "item-shortFang": {
   "divine": 2.99,
@@ -2437,17 +2449,19 @@
   "top": "potion bottle with red liquid"
  },
  "item-swiftBoots": {
-  "divine": 5.92,
+  "attempts": 2,
+  "divine": 8.89,
   "id": "item-swiftBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "pass": false,
+  "ornate": 5.49,
+  "pass": true,
   "power": true,
-  "rank": 89,
-  "single": 0.93,
+  "rank": 1,
+  "single": 0.947,
   "tier": 4,
-  "top": "forbidden spell tome book"
+  "top": "pair of leather boots"
  },
  "item-thawSalve": {
   "divine": 0.81,
@@ -2607,15 +2621,17 @@
   "top": "thick spell book"
  },
  "item-wardRing": {
-  "divine": -3.23,
+  "attempts": 1,
+  "divine": -1.31,
   "id": "item-wardRing",
   "identity": true,
   "noun": "one ring",
   "one": true,
+  "ornate": 0.48,
   "pass": true,
   "power": true,
   "rank": 1,
-  "single": 0.959,
+  "single": 0.967,
   "tier": 3,
   "top": "one ring"
  },
@@ -2633,17 +2649,19 @@
   "top": "mirror-polished armor cuirass"
  },
  "item-wayfarerBoots": {
-  "divine": -0.59,
+  "attempts": 1,
+  "divine": 3.19,
   "id": "item-wayfarerBoots",
-  "identity": false,
-  "noun": "one leather boot",
+  "identity": true,
+  "noun": "pair of leather boots",
   "one": true,
-  "pass": false,
+  "ornate": 2.61,
+  "pass": true,
   "power": true,
-  "rank": 70,
-  "single": 0.928,
+  "rank": 1,
+  "single": 0.962,
   "tier": 3,
-  "top": "thick spell book"
+  "top": "pair of leather boots"
  },
  "item-whiteRobe": {
   "divine": 5.51,
@@ -2672,17 +2690,19 @@
   "top": "dagger"
  },
  "item-wizardCape": {
-  "divine": -0.72,
+  "attempts": 4,
+  "divine": -1.74,
   "id": "item-wizardCape",
   "identity": false,
   "noun": "cloth cape with a clasp",
   "one": true,
+  "ornate": -8.38,
   "pass": false,
   "power": true,
-  "rank": 7,
-  "single": 0.899,
+  "rank": 31,
+  "single": 0.931,
   "tier": 2,
-  "top": "shield"
+  "top": "elixir flask with golden liquid"
  },
  "item-wizardGarb": {
   "divine": 1.25,
