@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **20 / 597 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **33 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
@@ -22,7 +22,7 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 ## 2 Cast (0/30)
 
 - [x] portrait-rowan
-- [ ] bust-rowan
+- [x] bust-rowan
 - [x] sprite-rowan
 - [x] portrait-ilse
 - [ ] bust-ilse
@@ -33,24 +33,24 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [x] portrait-mara
 - [ ] bust-mara
 - [x] sprite-mara
-- [ ] portrait-oriel
+- [x] portrait-oriel
 - [ ] bust-oriel
-- [ ] sprite-oriel
-- [ ] portrait-sera
+- [x] sprite-oriel
+- [x] portrait-sera
 - [ ] bust-sera
-- [ ] sprite-sera
-- [ ] portrait-hollis
+- [x] sprite-sera
+- [x] portrait-hollis
 - [ ] bust-hollis
-- [ ] sprite-hollis
-- [ ] portrait-gast
+- [x] sprite-hollis
+- [x] portrait-gast
 - [ ] bust-gast
-- [ ] sprite-gast
-- [ ] portrait-corvin
+- [x] sprite-gast
+- [x] portrait-corvin
 - [ ] bust-corvin
-- [ ] sprite-corvin
-- [ ] portrait-isolde
+- [x] sprite-corvin
+- [x] portrait-isolde
 - [ ] bust-isolde
-- [ ] sprite-isolde
+- [x] sprite-isolde
 
 ## 3 Monsters (0/48)
 

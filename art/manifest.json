@@ -190,7 +190,7 @@
   "refs": [
    "portrait-rowan"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "bust",
   "id": "bust-rowan",
@@ -397,7 +397,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-oriel",
@@ -440,7 +440,7 @@
   "refs": [
    "portrait-oriel"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-oriel",
@@ -454,7 +454,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-sera",
@@ -497,7 +497,7 @@
   "refs": [
    "portrait-sera"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-sera",
@@ -511,7 +511,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-hollis",
@@ -554,7 +554,7 @@
   "refs": [
    "portrait-hollis"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-hollis",
@@ -568,7 +568,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-gast",
@@ -611,7 +611,7 @@
   "refs": [
    "portrait-gast"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-gast",
@@ -625,7 +625,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-corvin",
@@ -668,7 +668,7 @@
   "refs": [
    "portrait-corvin"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-corvin",
@@ -682,7 +682,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-isolde",
@@ -725,7 +725,7 @@
   "refs": [
    "portrait-isolde"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-isolde",
