@@ -1617,7 +1617,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-recruit-male",
@@ -1633,13 +1633,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-recruit-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-recruit-male",
@@ -1653,7 +1654,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-recruit-female",
@@ -1669,13 +1670,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-recruit-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-recruit-female",
@@ -1689,7 +1691,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-apothecary-male",
@@ -1705,13 +1707,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-apothecary-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-apothecary-male",
@@ -1725,7 +1728,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-apothecary-female",
@@ -1741,13 +1744,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-apothecary-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-apothecary-female",
@@ -1761,7 +1765,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-vanguard-male",
@@ -1777,13 +1781,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-vanguard-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-vanguard-male",
@@ -1797,7 +1802,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-vanguard-female",
@@ -1813,13 +1818,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-vanguard-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-vanguard-female",
@@ -1833,7 +1839,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-ranger-male",
@@ -1849,13 +1855,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-ranger-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-ranger-male",
@@ -1869,7 +1876,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-ranger-female",
@@ -1885,13 +1892,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-ranger-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-ranger-female",
@@ -1905,7 +1913,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-brawler-male",
@@ -1921,13 +1929,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-brawler-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-brawler-male",
@@ -1941,7 +1950,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-brawler-female",
@@ -1957,13 +1966,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-brawler-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-brawler-female",
@@ -1977,7 +1987,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-cleric-male",
@@ -1993,13 +2003,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-cleric-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-cleric-male",
@@ -2013,7 +2024,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-cleric-female",
@@ -2029,13 +2040,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-cleric-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-cleric-female",
@@ -2049,7 +2061,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-evoker-male",
@@ -2065,13 +2077,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-evoker-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-evoker-male",
@@ -2085,7 +2098,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-evoker-female",
@@ -2101,13 +2114,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-evoker-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-evoker-female",
@@ -2121,7 +2135,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-rogue-male",
@@ -2137,13 +2151,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-rogue-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-rogue-male",
@@ -2157,7 +2172,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-rogue-female",
@@ -2173,13 +2188,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-rogue-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-rogue-female",
@@ -2193,7 +2209,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-chronomancer-male",
@@ -2209,13 +2225,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-chronomancer-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-chronomancer-male",
@@ -2229,7 +2246,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-chronomancer-female",
@@ -2245,13 +2262,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-chronomancer-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-chronomancer-female",
@@ -2265,7 +2283,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-seer-male",
@@ -2281,13 +2299,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-seer-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-seer-male",
@@ -2301,7 +2320,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-seer-female",
@@ -2317,13 +2336,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-seer-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-seer-female",
@@ -2337,7 +2357,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-envoy-male",
@@ -2353,13 +2373,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-envoy-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-envoy-male",
@@ -2373,7 +2394,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-envoy-female",
@@ -2389,13 +2410,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-envoy-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-envoy-female",
@@ -2409,7 +2431,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-conjurer-male",
@@ -2425,13 +2447,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-conjurer-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-conjurer-male",
@@ -2445,7 +2468,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-conjurer-female",
@@ -2461,13 +2484,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-conjurer-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-conjurer-female",
@@ -2481,7 +2505,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-wayshaper-male",
@@ -2497,13 +2521,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-wayshaper-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-wayshaper-male",
@@ -2517,7 +2542,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-wayshaper-female",
@@ -2533,13 +2558,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-wayshaper-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-wayshaper-female",
@@ -2553,7 +2579,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-skylancer-male",
@@ -2569,13 +2595,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-skylancer-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-skylancer-male",
@@ -2589,7 +2616,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-skylancer-female",
@@ -2605,13 +2632,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-skylancer-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-skylancer-female",
@@ -2625,7 +2653,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "class-bladesworn-male",
@@ -2641,13 +2669,14 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 0
  },
  {
   "refs": [
    "class-bladesworn-male"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-bladesworn-male",
@@ -2683,7 +2712,7 @@
   "refs": [
    "class-bladesworn-female"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-bladesworn-female",
