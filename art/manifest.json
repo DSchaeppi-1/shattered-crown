@@ -169,7 +169,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-rowan",
@@ -186,7 +186,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 1
+  "variant": 2
  },
  {
   "refs": [
@@ -227,7 +227,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-ilse",
@@ -244,7 +244,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 1
+  "variant": 2
  },
  {
   "refs": [
@@ -285,7 +285,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-teodor",
@@ -302,7 +302,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 1
+  "variant": 2
  },
  {
   "refs": [
@@ -343,7 +343,7 @@
  },
  {
   "refs": [],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "gen",
   "id": "portrait-mara",
@@ -360,7 +360,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 1
+  "variant": 2
  },
  {
   "refs": [
@@ -418,7 +418,7 @@
    "h": 1152,
    "steps": 8
   },
-  "variant": 1
+  "variant": 2
  },
  {
   "refs": [
@@ -475,7 +475,8 @@
    "w": 768,
    "h": 1152,
    "steps": 8
-  }
+  },
+  "variant": 1
  },
  {
   "refs": [
@@ -502,7 +503,7 @@
   "refs": [
    "portrait-sera"
   ],
-  "status": "todo",
+  "status": "done",
   "attempts": 0,
   "mode": "derive",
   "id": "sprite-sera",

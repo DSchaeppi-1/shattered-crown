@@ -1,6 +1,6 @@
 # Art checklist
 
-Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **17 / 597 done.**
+Generated from `art/manifest.json` by `scripts/art/build-manifest.ts` and updated by `scripts/art/generate.mjs`. **22 / 597 done.**
 
 Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries are skipped), or via the `mcp-image` tool using the prompts and `refs` in the manifest. Then `node scripts/art/process.mjs`.
 
@@ -21,16 +21,16 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 
 ## 2 Cast (0/30)
 
-- [ ] portrait-rowan
+- [x] portrait-rowan
 - [ ] bust-rowan
 - [x] sprite-rowan
-- [ ] portrait-ilse
+- [x] portrait-ilse
 - [ ] bust-ilse
 - [x] sprite-ilse
-- [ ] portrait-teodor
+- [x] portrait-teodor
 - [ ] bust-teodor
 - [x] sprite-teodor
-- [ ] portrait-mara
+- [x] portrait-mara
 - [ ] bust-mara
 - [x] sprite-mara
 - [ ] portrait-oriel
@@ -38,7 +38,7 @@ Resume with `GEMINI_API_KEY=... node scripts/art/generate.mjs` (finished entries
 - [x] sprite-oriel
 - [ ] portrait-sera
 - [ ] bust-sera
-- [ ] sprite-sera
+- [x] sprite-sera
 - [ ] portrait-hollis
 - [ ] bust-hollis
 - [ ] sprite-hollis

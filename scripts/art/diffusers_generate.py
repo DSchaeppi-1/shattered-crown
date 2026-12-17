@@ -27,7 +27,7 @@ RAW = ROOT / "art" / "raw"
 NEG = ("lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, "
        "low score, bad score, average score, signature, watermark, username, blurry, frame, border, multiple views, split screen, "
        "deformed, extra limbs, ugly, drop shadow, shadow, gradient background, jpeg artifacts")
-NEG_CHAR = NEG + ", close-up, out of frame, cut off, floor, ground, 3d, realistic, scenery, background elements, ornate background, decorations, pillars, multiple characters, splash, paint splatter, ribbon, swirl, abstract, particles, magic effects, aura, flowers, bubbles, objects, border"
+NEG_CHAR = NEG + ", close-up, out of frame, cut off, floor, ground, 3d, realistic, scenery, background elements, ornate background, decorations, pillars, tower, forest, trees, building, nature, landscape, multiple characters, splash, paint splatter, ribbon, swirl, abstract, particles, magic effects, aura, flowers, bubbles, objects, border"
 # Quality tiers: "hq" = full Euler-ancestral sampling (about 2 minutes per character on this CPU), "fast" = LCM LoRA (about 30 s).
 HQ_KINDS = {"portrait", "class", "monster", "bust", "map", "backdrop"}
 HQ_STEPS = 18
@@ -126,7 +126,14 @@ def main():
         neg = NEG_CHAR if e["kind"] in ("portrait", "class", "monster", "bust") else NEG
         hq = e["kind"] in HQ_KINDS
         use_tier(pipe, img2img, hq)
-        prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, sharp focus, solo, clean lineart, flat colors" if e["kind"] != "map" and e["kind"] != "backdrop" else "masterpiece, best quality, absurdres, vibrant colors, very aesthetic")
+        if e["kind"] in ("map", "backdrop"):
+            prompt = sd["p"].replace("masterpiece, high score, great score, absurdres", "masterpiece, best quality, absurdres, very aesthetic")
+        elif hq:
+            # background tags first: CLIP only reads 77 tokens and scenery creeps in otherwise
+            prompt = sd["p"].replace("masterpiece, high score, great score, absurdres, white background, simple background",
+                                     "solo, white background, simple background, isolated, masterpiece, best quality, absurdres, detailed anime illustration, soft cel shading, beautiful")
+        else:
+            prompt = sd["p"]
         guide = 5.0 if hq else 1.5
         t = time.time()
         try:
