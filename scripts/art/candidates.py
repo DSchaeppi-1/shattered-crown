@@ -33,6 +33,20 @@ def flags(r):
     return f
 
 
+def push(note):
+    """Save progress to GitHub so a disconnect (or running out of free GPU time) loses nothing."""
+    import os, subprocess
+    url = os.environ.get("PUSH_URL")
+    if not url:
+        return
+    run = lambda *c: subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
+    run("git", "checkout", "-B", "art-candidates")
+    run("git", "add", "public/art/candidates")
+    run("git", "commit", "-q", "-m", f"Item art candidates ({note})")
+    r = run("git", "push", "-q", "-f", url, "art-candidates")
+    print(f"  saved to the art-candidates branch ({note})" if r.returncode == 0 else "  push failed: " + r.stderr.replace(url, "***"), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=4)
@@ -40,6 +54,7 @@ def main():
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--push-every", type=int, default=0, help="commit and push the candidates every N items (needs PUSH_URL in the environment)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     index_path = OUT / "index.json"
@@ -78,7 +93,11 @@ def main():
         index[e["id"]] = {"name": e["id"][5:], "tier": e.get("tier", 0), "noun": e.get("noun"), "cands": cands}
         index_path.write_text(json.dumps(index, indent=1, sort_keys=True) + "\n")
         eta = (time.time() - t0) / n * (len(todo) - n)
+        if a.push_every and n % a.push_every == 0:
+            push(f"{n}/{len(todo)}")
         print(f"{n}/{len(todo)} {e['id']}: best {'pass' if cands[0]['pass'] else 'review'} | about {eta / 60:.0f} min left", flush=True)
+    if a.push_every:
+        push("all")
     print("done", flush=True)
 
 
