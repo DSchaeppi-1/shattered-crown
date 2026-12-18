@@ -42,7 +42,7 @@ def push(note):
     run = lambda *c: subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
     run("git", "checkout", "-B", "art-candidates")
     run("git", "add", "public/art/candidates")
-    run("git", "commit", "-q", "-m", f"Item art candidates ({note})")
+    run("git", "commit", "-q", "-m", f"Item art candidates ({note})" + os.environ.get("COMMIT_TRAILER", ""))
     r = run("git", "push", "-q", "-f", url, "art-candidates")
     print(f"  saved to the art-candidates branch ({note})" if r.returncode == 0 else "  push failed: " + r.stderr.replace(url, "***"), flush=True)
 
