@@ -1,0 +1,279 @@
+{
+ "item-leatherCape": {
+  "cands": [
+   {
+    "divine": -0.7,
+    "flags": [
+     "looks like: long robe"
+    ],
+    "k": 3,
+    "ornate": -3.77,
+    "pass": false,
+    "rank": 7,
+    "score": 20.873,
+    "single": 0.943,
+    "top": "long robe"
+   },
+   {
+    "divine": 1.61,
+    "flags": [
+     "looks like: shield"
+    ],
+    "k": 1,
+    "ornate": -8.54,
+    "pass": false,
+    "rank": 41,
+    "score": 20.534,
+    "single": 0.944,
+    "top": "shield"
+   },
+   {
+    "divine": 1.15,
+    "flags": [
+     "looks like: round flask of medicine"
+    ],
+    "k": 2,
+    "ornate": -7.24,
+    "pass": false,
+    "rank": 36,
+    "score": 20.472,
+    "single": 0.832,
+    "top": "round flask of medicine"
+   },
+   {
+    "divine": 3.64,
+    "flags": [
+     "looks like: thick spell book"
+    ],
+    "k": 0,
+    "ornate": -4.78,
+    "pass": false,
+    "rank": 67,
+    "score": 20.247,
+    "single": 0.917,
+    "top": "thick spell book"
+   }
+  ],
+  "name": "leatherCape",
+  "noun": "cloth cape with a clasp",
+  "tier": 1
+ },
+ "item-marchBoots": {
+  "cands": [
+   {
+    "divine": -0.32,
+    "flags": [],
+    "k": 3,
+    "ornate": -3.78,
+    "pass": true,
+    "rank": 1,
+    "score": 30.942,
+    "single": 0.952,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": -0.51,
+    "flags": [],
+    "k": 0,
+    "ornate": -0.19,
+    "pass": true,
+    "rank": 1,
+    "score": 30.869,
+    "single": 0.879,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 5.44,
+    "flags": [],
+    "k": 1,
+    "ornate": -1.93,
+    "pass": true,
+    "rank": 1,
+    "score": 30.728,
+    "single": 0.738,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": -2.29,
+    "flags": [
+     "several objects?"
+    ],
+    "k": 2,
+    "ornate": -6.31,
+    "pass": false,
+    "rank": 2,
+    "score": 20.175,
+    "single": 0.195,
+    "top": "leather jerkin"
+   }
+  ],
+  "name": "marchBoots",
+  "noun": "pair of leather boots",
+  "tier": 0
+ },
+ "item-rubberBoots": {
+  "cands": [
+   {
+    "divine": -1.72,
+    "flags": [],
+    "k": 3,
+    "ornate": -5.57,
+    "pass": true,
+    "rank": 1,
+    "score": 30.966,
+    "single": 0.976,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 1.11,
+    "flags": [],
+    "k": 2,
+    "ornate": -4.99,
+    "pass": true,
+    "rank": 1,
+    "score": 30.902,
+    "single": 0.912,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 2.58,
+    "flags": [],
+    "k": 1,
+    "ornate": -4.02,
+    "pass": true,
+    "rank": 1,
+    "score": 30.861,
+    "single": 0.871,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 5.71,
+    "flags": [
+     "several objects?"
+    ],
+    "k": 0,
+    "ornate": -1.05,
+    "pass": false,
+    "rank": 1,
+    "score": 20.783,
+    "single": 0.793,
+    "top": "pair of leather boots"
+   }
+  ],
+  "name": "rubberBoots",
+  "noun": "pair of leather boots",
+  "tier": 1
+ },
+ "item-shortCape": {
+  "cands": [
+   {
+    "divine": -3.92,
+    "flags": [],
+    "k": 3,
+    "ornate": -7.63,
+    "pass": true,
+    "rank": 2,
+    "score": 30.927,
+    "single": 0.947,
+    "top": "dagger"
+   },
+   {
+    "divine": -1.42,
+    "flags": [
+     "looks like: twisted metal circlet"
+    ],
+    "k": 1,
+    "ornate": -5.5,
+    "pass": false,
+    "rank": 6,
+    "score": 20.712,
+    "single": 0.772,
+    "top": "twisted metal circlet"
+   },
+   {
+    "divine": 1.94,
+    "flags": [
+     "looks like: tarnished silver locket on a chain"
+    ],
+    "k": 2,
+    "ornate": -1.44,
+    "pass": false,
+    "rank": 26,
+    "score": 20.708,
+    "single": 0.968,
+    "top": "tarnished silver locket on a chain"
+   },
+   {
+    "divine": 1.4,
+    "flags": [
+     "looks like: shield"
+    ],
+    "k": 0,
+    "ornate": -1.33,
+    "pass": false,
+    "rank": 28,
+    "score": 20.583,
+    "single": 0.863,
+    "top": "shield"
+   }
+  ],
+  "name": "shortCape",
+  "noun": "cloth cape with a clasp",
+  "tier": 0
+ },
+ "item-spikedBoots": {
+  "cands": [
+   {
+    "divine": -1.85,
+    "flags": [],
+    "k": 2,
+    "ornate": -7.97,
+    "pass": true,
+    "rank": 1,
+    "score": 30.951,
+    "single": 0.961,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 6.6,
+    "flags": [],
+    "k": 0,
+    "ornate": -3.12,
+    "pass": true,
+    "rank": 1,
+    "score": 30.891,
+    "single": 0.901,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": 0.8,
+    "flags": [
+     "several objects?"
+    ],
+    "k": 1,
+    "ornate": -4.23,
+    "pass": false,
+    "rank": 1,
+    "score": 20.454,
+    "single": 0.464,
+    "top": "pair of leather boots"
+   },
+   {
+    "divine": -0.84,
+    "flags": [
+     "several objects?"
+    ],
+    "k": 3,
+    "ornate": -5.76,
+    "pass": false,
+    "rank": 1,
+    "score": 20.25,
+    "single": 0.26,
+    "top": "pair of leather boots"
+   }
+  ],
+  "name": "spikedBoots",
+  "noun": "pair of leather boots",
+  "tier": 1
+ }
+}
